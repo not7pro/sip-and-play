@@ -77,6 +77,9 @@ jobs:
             fi
           done
 
+          # Remove OS/cloud sync temporary metadata files from the built artifact
+          find _site -type f \( -name "Thumbs.db" -o -name ".DS_Store" -o -name "*.baiduyun.uploading.cfg" -o -name "*.textClipping" -o -name "WeDrive*" \) -delete
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 

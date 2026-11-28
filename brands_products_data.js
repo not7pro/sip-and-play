@@ -29,7 +29,7 @@ var brandProducts = [
     confidence: "high",
     sourceLanguage: "en",
     featured: true,
-    image: "brands/evobot/Pro%20Coffee%20printer.jpg.jpeg",
+    image: "brands/evobot/Pro%20Coffee%20printer.webp",
     imageStatus: "manufacturer-verified",
     imageSource: "brands/evobot/Pro Coffee printer.jpg.jpeg",
     imageVerified: true
@@ -54,7 +54,7 @@ var brandProducts = [
     confidence: "high",
     sourceLanguage: "en",
     featured: true,
-    image: "brands/evobot/White.jpg.jpeg",
+    image: "brands/evobot/White.webp",
     imageStatus: "manufacturer-verified",
     imageSource: "brands/evobot/White.jpg.jpeg",
     imageVerified: true
@@ -79,7 +79,7 @@ var brandProducts = [
     confidence: "high",
     sourceLanguage: "en",
     featured: false,
-    image: "brands/evobot/Black.jpg.jpeg",
+    image: "brands/evobot/Black.webp",
     imageStatus: "manufacturer-verified",
     imageSource: "brands/evobot/Black.jpg.jpeg",
     imageVerified: true
@@ -104,7 +104,7 @@ var brandProducts = [
     confidence: "high",
     sourceLanguage: "en",
     featured: false,
-    image: "brands/evobot/White.jpg.jpeg",
+    image: "brands/evobot/White.webp",
     imageStatus: "manufacturer-verified",
     imageSource: "brands/evobot/White.jpg.jpeg",
     imageVerified: true
@@ -129,7 +129,7 @@ var brandProducts = [
     confidence: "high",
     sourceLanguage: "en",
     featured: false,
-    image: "brands/evobot/PrintPen%20Page/P1.jpg",
+    image: "brands/evobot/PrintPen%20Page/P1.webp",
     imageStatus: "manufacturer-verified",
     imageSource: "brands/evobot/PrintPen Page/P1.jpg",
     imageVerified: true
@@ -154,7 +154,7 @@ var brandProducts = [
     confidence: "high",
     sourceLanguage: "en",
     featured: false,
-    image: "brands/evobot/PrintPen%20Page/P6.jpg",
+    image: "brands/evobot/PrintPen%20Page/P6.webp",
     imageStatus: "manufacturer-verified",
     imageSource: "brands/evobot/PrintPen Page/P6.jpg",
     imageVerified: true
@@ -179,7 +179,7 @@ var brandProducts = [
     confidence: "high",
     sourceLanguage: "en",
     featured: false,
-    image: "brands/evobot/PrintPen%20Page/P8.jpg",
+    image: "brands/evobot/PrintPen%20Page/P8.webp",
     imageStatus: "manufacturer-verified",
     imageSource: "brands/evobot/PrintPen Page/P8.jpg",
     imageVerified: true
@@ -208,7 +208,7 @@ var brandProducts = [
     confidence: "high",
     sourceLanguage: "en",
     featured: true,
-    image: "brands/insong/2.2563.png",
+    image: "brands/insong/2.2563.webp",
     imageStatus: "manufacturer-verified",
     imageSource: "brands/insong/2.2563.png",
     imageVerified: true
@@ -233,7 +233,7 @@ var brandProducts = [
     confidence: "high",
     sourceLanguage: "en",
     featured: true,
-    image: "brands/insong/1.2438.png",
+    image: "brands/insong/1.2438.webp",
     imageStatus: "manufacturer-verified",
     imageSource: "brands/insong/1.2438.png",
     imageVerified: true
@@ -258,7 +258,7 @@ var brandProducts = [
     confidence: "high",
     sourceLanguage: "en",
     featured: false,
-    image: "brands/insong/1.2598.png",
+    image: "brands/insong/1.2598.webp",
     imageStatus: "manufacturer-verified",
     imageSource: "brands/insong/1.2598.png",
     imageVerified: true
@@ -283,7 +283,7 @@ var brandProducts = [
     confidence: "high",
     sourceLanguage: "en",
     featured: true,
-    image: "brands/insong/41.2604.png",
+    image: "brands/insong/41.2604.webp",
     imageStatus: "manufacturer-verified",
     imageSource: "brands/insong/41.2604.png",
     imageVerified: true
@@ -308,7 +308,7 @@ var brandProducts = [
     confidence: "high",
     sourceLanguage: "en",
     featured: false,
-    image: "brands/insong/41.2604.png",
+    image: "brands/insong/41.2604.webp",
     imageStatus: "manufacturer-verified",
     imageSource: "brands/insong/41.2604.png",
     imageVerified: true
@@ -333,7 +333,7 @@ var brandProducts = [
     confidence: "high",
     sourceLanguage: "en",
     featured: false,
-    image: "brands/insong/2.2563.png",
+    image: "brands/insong/2.2563.webp",
     imageStatus: "manufacturer-verified",
     imageSource: "brands/insong/2.2563.png",
     imageVerified: true
@@ -358,7 +358,7 @@ var brandProducts = [
     confidence: "high",
     sourceLanguage: "en",
     featured: false,
-    image: "brands/insong/4.2578.png",
+    image: "brands/insong/4.2578.webp",
     imageStatus: "manufacturer-verified",
     imageSource: "brands/insong/4.2578.png",
     imageVerified: true
@@ -471,7 +471,7 @@ var brandProducts = [
     confidence: "high",
     sourceLanguage: "en",
     featured: true,
-    image: "brands/t%20and%20z/VK-2/VK-2/800-4.jpg",
+    image: "brands/t%20and%20z/VK-2/VK-2/800-4.webp",
     imageStatus: "manufacturer-verified",
     imageSource: "brands/t and z/VK-2/VK-2/800-4.jpg",
     imageVerified: true
@@ -496,7 +496,7 @@ var brandProducts = [
     confidence: "high",
     sourceLanguage: "en",
     featured: true,
-    image: "brands/t%20and%20z/VK-2/VK-2/800-2.png",
+    image: "brands/t%20and%20z/VK-2/VK-2/800-2.webp",
     imageStatus: "manufacturer-verified",
     imageSource: "brands/t and z/VK-2/VK-2/800-2.png",
     imageVerified: true
@@ -521,7 +521,7 @@ var brandProducts = [
     confidence: "high",
     sourceLanguage: "en",
     featured: true,
-    image: "brands/t%20and%20z/Detail%20Desc/Detail%20Desc/KT3-2%20-O%C2%A6T/KT3-2%208.4.165.png",
+    image: "images/kt3-2-flagship.webp",
     imageStatus: "manufacturer-verified",
     imageSource: "brands/t and z/Detail Desc/Detail Desc/KT3-2 -O¦T/KT3-2 8.4.165.png",
     imageVerified: true
@@ -546,7 +546,7 @@ var brandProducts = [
     confidence: "high",
     sourceLanguage: "en",
     featured: false,
-    image: "brands/t%20and%20z/Detail%20Desc/Detail%20Desc/KT3-2%20-O%C2%A6T/KT3-2%208.4.166.png",
+    image: "images/kt3-2-std.webp",
     imageStatus: "manufacturer-verified",
     imageSource: "brands/t and z/Detail Desc/Detail Desc/KT3-2 -O¦T/KT3-2 8.4.166.png",
     imageVerified: true
@@ -571,7 +571,7 @@ var brandProducts = [
     confidence: "high",
     sourceLanguage: "en",
     featured: true,
-    image: "brands/t%20and%20z/VK-2/VK-2/2.446.png",
+    image: "brands/t%20and%20z/VK-2/VK-2/2.446.webp",
     imageStatus: "manufacturer-verified",
     imageSource: "brands/t and z/VK-2/VK-2/2.446.png",
     imageVerified: true
@@ -596,7 +596,7 @@ var brandProducts = [
     confidence: "high",
     sourceLanguage: "en",
     featured: false,
-    image: "brands/t%20and%20z/VK-2/VK-2/2.448.png",
+    image: "brands/t%20and%20z/VK-2/VK-2/2.448.webp",
     imageStatus: "manufacturer-verified",
     imageSource: "brands/t and z/VK-2/VK-2/2.448.png",
     imageVerified: true
@@ -621,7 +621,7 @@ var brandProducts = [
     confidence: "high",
     sourceLanguage: "en",
     featured: false,
-    image: "brands/t%20and%20z/VK-2/VK-2/Installation.jpg",
+    image: "brands/t%20and%20z/VK-2/VK-2/Installation.webp",
     imageStatus: "manufacturer-verified",
     imageSource: "brands/t and z/VK-2/VK-2/Installation.jpg",
     imageVerified: true
