@@ -825,24 +825,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    // 1. Mount subtle inline footer consent toggle (Zero floating popup overlay covering content)
-    const footerBottomP = document.querySelector('.footer-bottom p');
-    if (footerBottomP && !footerBottomP.querySelector('[data-sip-consent-toggle]')) {
-      const sep = document.createTextNode(' • ');
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'footer-legal-link';
-      btn.setAttribute('data-sip-consent-toggle', 'true');
-      btn.style.cssText = 'background:none;border:none;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;';
-      btn.addEventListener('click', () => {
-        applyConsentDecision(hasAnalyticsConsent() ? 'denied' : 'granted');
-      });
-      footerBottomP.appendChild(sep);
-      footerBottomP.appendChild(btn);
-      updateFooterConsentToggleUI();
-    }
-
-    // 2. Fire initial page context events only if prior opt-in consent is granted
+    // Fire initial page context events only if prior opt-in consent is granted
     if (hasAnalyticsConsent()) {
       fireInitialPageContextEvents();
     }
