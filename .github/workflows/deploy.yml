@@ -41,10 +41,31 @@ jobs:
             catalogue.js \
             products-data.js \
             brands_products_data.js \
-            catalog_products_normalized.js
+            catalog_products_normalized.js \
+            about.html \
+            brands.html \
+            commercial-kitchen-design.html \
+            commercial-kitchen-equipment.html \
+            contact.html \
+            equipment.html \
+            espresso-machines.html \
+            privacy.html \
+            projects.html \
+            restaurant-equipment.html \
+            restaurant-kitchen-design.html \
+            services.html \
+            solutions.html \
+            terms.html
           do
             if [ -f "$file" ]; then
               cp "$file" "_site/$file"
+            fi
+          done
+
+          # Preserve search engine verification files if added at repository root
+          for vf in google*.html BingSiteAuth.xml; do
+            if [ -f "$vf" ]; then
+              cp "$vf" "_site/$vf"
             fi
           done
 
