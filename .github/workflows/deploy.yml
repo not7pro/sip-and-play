@@ -62,8 +62,8 @@ jobs:
             fi
           done
 
-          # Preserve search engine verification files if added at repository root
-          for vf in google*.html BingSiteAuth.xml; do
+          # Preserve search engine verification & IndexNow key files at repository root
+          for vf in google*.html BingSiteAuth.xml d8781be879a94b5b908414ecbf30151b.txt; do
             if [ -f "$vf" ]; then
               cp "$vf" "_site/$vf"
             fi

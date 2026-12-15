@@ -258,6 +258,41 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   /* ----------------------------------------------------------
+     CATEGORY GROUP ALIASES FOR ?category=xxx DEEP LINKS
+     Ensures URL parameters like ?category=coffee or ?category=bakery
+     surface all relevant units across related catalog categories & subCategories.
+  ---------------------------------------------------------- */
+  const CATEGORY_GROUP_MATCHERS = {
+    '__group_coffee': {
+      label: 'Coffee, Espresso & Beverage Systems',
+      test: p => {
+        const cat = (p.category || '').trim();
+        return cat === 'Commercial Coffee Systems' || cat === 'Specialty Beverage Equipment' || cat === 'Beverage and Coffee' || cat === 'Bar & Beverage Equipment';
+      }
+    },
+    '__group_bakery': {
+      label: 'Bakery Ovens, Mixers & Proofers',
+      test: p => {
+        const cat = (p.category || '').trim();
+        const sub = (p.subCategory || '').trim();
+        return cat === 'Ovens & Bakery Equipment' ||
+          sub === 'Spiral Dough Mixers' ||
+          sub === 'Planetary Mixers' ||
+          sub === 'Horizontal Dough Mixers' ||
+          sub === 'Dough Dividers & Rounders' ||
+          sub === 'Stand Mixers';
+      }
+    },
+    '__group_preparation': {
+      label: 'Food Preparation & Stainless Fabrication',
+      test: p => {
+        const cat = (p.category || '').trim();
+        return cat === 'Food Preparation' || cat === 'Food Preparation Equipment' || cat === 'Stainless Fabrication' || cat === 'Stainless Steel Equipment';
+      }
+    }
+  };
+
+  /* ----------------------------------------------------------
      DYNAMIC CATEGORY TABS
      Build from real category values. Never show a tab with 0
      matching products. "All Equipment" always comes first.
@@ -289,6 +324,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     // "All Equipment" pill first
     frag.appendChild(makePill('all', 'All Equipment', allProducts.length));
 
+    // If a grouped URL parameter filter is active, render its active pill cleanly
+    if (CATEGORY_GROUP_MATCHERS[currentCategory]) {
+      const grp = CATEGORY_GROUP_MATCHERS[currentCategory];
+      const grpCount = allProducts.filter(grp.test).length;
+      if (grpCount > 0) {
+        frag.appendChild(makePill(currentCategory, grp.label, grpCount));
+      }
+    }
+
     // One pill per real category (skip zero-count, already excluded by construction)
     sortedCategories.forEach(cat => {
       frag.appendChild(makePill(cat, cat, categoryCounts[cat]));
@@ -315,8 +359,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     const q = searchQuery.toLowerCase().trim();
 
     filteredProducts = allProducts.filter(p => {
-      // Category
-      if (currentCategory !== 'all' && p.category !== currentCategory) return false;
+      // Category (supports exact category or grouped URL parameter aliases)
+      if (currentCategory !== 'all') {
+        if (CATEGORY_GROUP_MATCHERS[currentCategory]) {
+          if (!CATEGORY_GROUP_MATCHERS[currentCategory].test(p)) return false;
+        } else if (p.category !== currentCategory) {
+          return false;
+        }
+      }
 
       // Brand
       if (currentBrand !== 'all' && p.brand !== currentBrand) return false;
@@ -1155,11 +1205,19 @@ document.addEventListener('DOMContentLoaded', async () => {
   const urlParams = new URLSearchParams(window.location.search);
   const urlCat = (urlParams.get('category') || '').trim().toLowerCase();
   if (urlCat) {
-    // Find the first real category whose label matches the URL param (case-insensitive)
-    const match = allProducts
-      .map(p => p.category)
-      .find(cat => cat && cat.toLowerCase().includes(urlCat));
-    if (match) { currentCategory = match; }
+    if (urlCat === 'coffee' || urlCat === 'espresso' || urlCat === 'beverage') {
+      currentCategory = '__group_coffee';
+    } else if (urlCat === 'bakery' || urlCat === 'oven' || urlCat === 'ovens') {
+      currentCategory = '__group_bakery';
+    } else if (urlCat === 'preparation' || urlCat === 'prep' || urlCat === 'stainless') {
+      currentCategory = '__group_preparation';
+    } else {
+      // Find the first real category whose label matches the URL param (case-insensitive)
+      const match = allProducts
+        .map(p => p.category)
+        .find(cat => cat && cat.toLowerCase().includes(urlCat));
+      if (match) { currentCategory = match; }
+    }
   }
 
   const urlBrand = (urlParams.get('brand') || '').trim().toLowerCase();

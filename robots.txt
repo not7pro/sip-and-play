@@ -28,6 +28,7 @@ User-agent: Applebot
 Allow: /
 Disallow: /portal/
 Disallow: /seo/
+Disallow: /docs/
 Disallow: /admin.html
 Disallow: /login.html
 Disallow: /audit_tool.html
@@ -47,6 +48,7 @@ User-agent: *
 Allow: /
 Disallow: /portal/
 Disallow: /seo/
+Disallow: /docs/
 Disallow: /admin.html
 Disallow: /login.html
 Disallow: /audit_tool.html
