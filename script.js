@@ -344,6 +344,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const urlParams = new URLSearchParams(window.location.search);
     const itemParam = (urlParams.get('item') || '').trim();
     const brandParam = (urlParams.get('brand') || '').trim();
+    const serviceParam = (urlParams.get('service') || '').trim().toLowerCase();
     const scopeSelect = contactForm.querySelector('select[name="scope"]');
     const detailsTextarea = contactForm.querySelector('textarea[name="details"]');
 
@@ -367,7 +368,46 @@ document.addEventListener('DOMContentLoaded', () => {
       if (detailsTextarea && !detailsTextarea.value) {
         detailsTextarea.value = `Requesting commercial quotation & specification sheet for unit: ${itemParam}\n`;
       }
+    } else if (serviceParam && scopeSelect) {
+      const targetMatch =
+        serviceParam === 'kitchen-design' || serviceParam === 'design' ? 'Layout Planning' :
+        serviceParam === 'turnkey' ? 'Turnkey Design' :
+        serviceParam === 'interiors' ? 'Restaurant Interiors' :
+        serviceParam === 'cloud-kitchen' ? 'Cloud Kitchen' :
+        serviceParam === 'single-machine' ? 'Equipment Sourcing' : '';
+      if (targetMatch) {
+        for (let i = 0; i < scopeSelect.options.length; i++) {
+          if (scopeSelect.options[i].value.includes(targetMatch) || scopeSelect.options[i].text.includes(targetMatch)) {
+            scopeSelect.selectedIndex = i;
+            break;
+          }
+        }
+      }
+      if (detailsTextarea && !detailsTextarea.value && (serviceParam === 'kitchen-design' || serviceParam === 'design')) {
+        detailsTextarea.value = 'Requesting a commercial kitchen design & layout consultation:\n• Venue type & location:\n• Floor dimensions / plan status:\n• Menu & peak covers:\n• Target timeline:\n';
+      }
     }
+
+    // Contact page quick-path buttons (Single Machine vs Full Kitchen Project)
+    document.querySelectorAll('[data-quote-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-quote-mode');
+        if (!scopeSelect) return;
+        const matchStr = mode === 'single-machine' ? 'Authorized Brand' : 'Full Commercial Kitchen';
+        for (let i = 0; i < scopeSelect.options.length; i++) {
+          if (scopeSelect.options[i].text.includes(matchStr)) {
+            scopeSelect.selectedIndex = i;
+            break;
+          }
+        }
+        if (detailsTextarea) {
+          detailsTextarea.placeholder = mode === 'single-machine'
+            ? 'Share model/SKU (e.g. INNOSONG ZS3202, T&Z VK-1/VK-2), quantity, daily cup/order volume, and Sri Lanka delivery location...'
+            : 'Share venue type, floor dimensions or DWG/PDF plan, menu, peak covers, utilities (gas/3-phase), location, and timeline...';
+          detailsTextarea.focus();
+        }
+      });
+    });
 
     const ALLOWED_SCOPES = new Set([
       'Full Commercial Kitchen Turnkey Design & Build',
@@ -377,7 +417,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'Restaurant Interiors & Front-of-House Pass',
       'Cloud Kitchen Expansion / Production Plant'
     ]);
-    const safeToken = (val) => (/^[A-Za-z0-9\-_ ]{1,45}$/.test(val || '') && !/\d{7,}/.test(val || '')) ? val : undefined;
+    const safeToken = (val) => (/^[A-Za-z0-9\-_& ]{1,45}$/.test(val || '') && !/\d{7,}/.test(val || '')) ? val : undefined;
 
     let lastContactSubmitTs = 0;
     contactForm.addEventListener('submit', async (e) => {
@@ -594,6 +634,9 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (p.includes('/commercial-coffee-machines')) {
       pageType = 'commercial_landing_page';
       contentCategory = 'commercial_coffee_machines';
+    } else if (p.includes('/commercial-tea-machines')) {
+      pageType = 'commercial_landing_page';
+      contentCategory = 'commercial_tea_machines';
     } else if (p.includes('/commercial-refrigeration')) {
       pageType = 'commercial_landing_page';
       contentCategory = 'commercial_refrigeration';
@@ -924,6 +967,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let commercialLinkType = '';
         if (lowerHref.includes('commercial-kitchen-design/')) commercialLinkType = 'to_commercial_kitchen_design';
         else if (lowerHref.includes('commercial-coffee-machines/')) commercialLinkType = 'to_commercial_coffee_machines';
+        else if (lowerHref.includes('commercial-tea-machines/')) commercialLinkType = 'to_commercial_tea_machines';
         else if (lowerHref.includes('commercial-refrigeration/')) commercialLinkType = 'to_commercial_refrigeration';
         else if (lowerHref.includes('commercial-cooking-equipment/')) commercialLinkType = 'to_commercial_cooking_equipment';
         else if (lowerHref.includes('commercial-bakery-equipment/')) commercialLinkType = 'to_commercial_bakery_equipment';
@@ -950,15 +994,19 @@ document.addEventListener('DOMContentLoaded', () => {
       if (isQuoteHref || (lowerHref.includes('contact') && isQuoteText)) {
         let eqName = undefined;
         let brName = undefined;
-        const itemMatch = rawHref.match(/[?&]item=([A-Za-z0-9\-_%]+)/i);
-        const brandMatch = rawHref.match(/[?&]brand=([A-Za-z0-9\-_%]+)/i);
+        const itemMatch = rawHref.match(/[?&]item=([^&#]+)/i);
+        const brandMatch = rawHref.match(/[?&]brand=([^&#]+)/i);
         if (itemMatch && itemMatch[1]) {
-          const decoded = decodeURIComponent(itemMatch[1]);
-          if (/^[A-Za-z0-9\-_ ]{1,45}$/.test(decoded) && !/\d{7,}/.test(decoded)) eqName = decoded;
+          try {
+            const decoded = decodeURIComponent(itemMatch[1]);
+            if (/^[A-Za-z0-9\-_& ]{1,45}$/.test(decoded) && !/\d{7,}/.test(decoded)) eqName = decoded;
+          } catch (err) { }
         }
         if (brandMatch && brandMatch[1]) {
-          const decodedB = decodeURIComponent(brandMatch[1]);
-          if (/^[A-Za-z0-9\-_ ]{1,45}$/.test(decodedB) && !/\d{7,}/.test(decodedB)) brName = decodedB;
+          try {
+            const decodedB = decodeURIComponent(brandMatch[1]);
+            if (/^[A-Za-z0-9\-_& ]{1,45}$/.test(decodedB) && !/\d{7,}/.test(decodedB)) brName = decodedB;
+          } catch (err) { }
         }
 
         trackEvent('quote_request_click', {
