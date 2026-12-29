@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description" content="Sip &amp; Play AI Specialist Demo Preview." />
   <meta name="robots" content="noindex, nofollow" />
   <title>Sip &amp; Play — AI Specialist Demo</title>
@@ -17,12 +17,439 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
     rel="stylesheet" />
   <style>
+    /* ============================================================
+       DEMO PAGE BASE & STRICT HORIZONTAL OVERFLOW PROTECTION
+       ============================================================ */
+    html,
+    body {
+      max-width: 100% !important;
+      width: 100%;
+      overflow-x: clip !important;
+    }
+
+    #mainContent,
+    #mainContent > section,
+    #mainContent > div {
+      max-width: 100% !important;
+      overflow-x: clip;
+    }
+
     /* Keep all demo cards rendering cleanly and disable outgoing navigation cues */
     .cat-card {
       content-visibility: visible !important;
     }
+
     #mainContent a {
       cursor: default;
+    }
+
+    .grid-12 > * {
+      min-width: 0;
+    }
+
+    .hero-cinematic__bg {
+      overflow: hidden;
+    }
+
+    .marquee-banner {
+      max-width: 100%;
+      overflow: hidden !important;
+      contain: layout paint;
+    }
+
+    .demo-hero {
+      padding-top: clamp(4rem, 8vw, 7rem);
+    }
+
+    .demo-project-collage {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-rows: 75% 25%;
+      gap: 4px;
+      height: clamp(280px, 45vh, 500px);
+      background: var(--border-dark);
+      width: 100%;
+    }
+
+    .demo-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: var(--sp-4);
+    }
+
+    .demo-final-section {
+      border-top: 1px solid var(--border-light);
+      padding-bottom: calc(clamp(4rem, 8vw, 8rem) + 4.5rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    body.snp-chat-open-mobile {
+      overflow: hidden !important;
+      touch-action: none;
+    }
+
+    /* ============================================================
+       TABLET & MOBILE RESPONSIVE ARCHITECTURE (<= 1024px)
+       Fixes 12-column grid gap overflow & optimizes every section
+       ============================================================ */
+    @media (max-width: 1024px) {
+      .grid-12 {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: clamp(1.25rem, 3.5vw, 2rem) !important;
+      }
+
+      .grid-12 > [class*="col-"] {
+        grid-column: 1 / -1 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      :root {
+        --gutter: clamp(1rem, 4.5vw, 1.5rem);
+      }
+
+      .section-pad {
+        padding-block: clamp(3rem, 9vw, 4.5rem);
+      }
+
+      .section-tag {
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        margin-bottom: 0.85rem;
+        padding-bottom: 6px;
+        max-width: 100%;
+        flex-wrap: wrap;
+      }
+
+      /* 01 — HERO (no header on /demo/) */
+      .demo-hero {
+        min-height: 100svh;
+        min-height: 100dvh;
+        align-items: center;
+        padding-top: clamp(2.5rem, 8vw, 4rem) !important;
+        padding-bottom: clamp(5.5rem, 12vw, 6.5rem) !important;
+      }
+
+      .hero-cinematic__tagline {
+        font-size: 0.68rem;
+        letter-spacing: 0.15em;
+        margin-bottom: 0.85rem;
+        line-height: 1.5;
+      }
+
+      .hero-cinematic__title {
+        font-size: clamp(1.85rem, 8.2vw, 2.85rem) !important;
+        line-height: 1.06 !important;
+        margin-bottom: 1.15rem !important;
+      }
+
+      .hero-cinematic__bottom {
+        grid-template-columns: 1fr !important;
+        gap: 1.25rem !important;
+        padding-top: 1.15rem !important;
+        margin-top: 0.5rem !important;
+      }
+
+      .hero-cinematic__desc {
+        font-size: clamp(0.92rem, 3.6vw, 1.05rem) !important;
+        line-height: 1.62 !important;
+      }
+
+      .hero-cinematic__actions {
+        width: 100%;
+        flex-direction: column;
+        gap: 0.65rem;
+      }
+
+      .hero-cinematic__actions .btn {
+        width: 100%;
+        justify-content: center;
+        padding: 0.88rem 1.25rem;
+        font-size: 0.86rem;
+      }
+
+      /* 02 — BRAND MATRIX (2x2 compact architectural grid on mobile) */
+      .demo-partners-container {
+        padding-block: 2rem !important;
+      }
+
+      .brand-matrix {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+
+      .brand-matrix__item {
+        padding: 1.65rem 0.85rem !important;
+        gap: 0.65rem !important;
+      }
+
+      .brand-matrix__item .badge {
+        font-size: 0.56rem !important;
+        letter-spacing: 0.08em !important;
+        padding: 3px 7px !important;
+        text-align: center;
+      }
+
+      .brand-matrix__item svg {
+        width: 34px !important;
+        height: 34px !important;
+        margin-top: 0.15rem !important;
+      }
+
+      .brand-matrix__name {
+        font-size: clamp(1.05rem, 4.4vw, 1.35rem) !important;
+        letter-spacing: 0.05em !important;
+      }
+
+      .brand-matrix__label {
+        font-size: 0.58rem !important;
+        letter-spacing: 0.12em !important;
+        line-height: 1.4;
+      }
+
+      /* 03 — ABOUT */
+      .demo-about-heading {
+        font-size: clamp(1.65rem, 7vw, 2.25rem) !important;
+        line-height: 1.08 !important;
+      }
+
+      .demo-about-lead {
+        font-size: clamp(0.98rem, 3.8vw, 1.12rem) !important;
+        line-height: 1.65 !important;
+        margin-bottom: 0.85rem !important;
+      }
+
+      .demo-about-body {
+        font-size: 0.92rem !important;
+        line-height: 1.65 !important;
+        margin-bottom: 1.5rem !important;
+      }
+
+      .img-frame__badge {
+        bottom: 0.6rem;
+        right: 0.6rem;
+        left: auto;
+        font-size: 0.58rem;
+        letter-spacing: 0.1em;
+        padding: 5px 8px;
+        max-width: calc(100% - 1.2rem);
+      }
+
+      /* 04 — CORE DISCIPLINES */
+      .demo-section-heading {
+        font-size: clamp(1.6rem, 6.8vw, 2.2rem) !important;
+        line-height: 1.1 !important;
+      }
+
+      .demo-disciplines-head {
+        margin-bottom: 1.75rem !important;
+      }
+
+      .arch-panel {
+        padding: 1.35rem 1.15rem !important;
+      }
+
+      .arch-card__title {
+        font-size: clamp(1.25rem, 5.2vw, 1.55rem) !important;
+        margin-bottom: 0.65rem !important;
+      }
+
+      .arch-card__desc {
+        font-size: 0.92rem !important;
+        line-height: 1.62 !important;
+        margin-bottom: 1.15rem !important;
+      }
+
+      .arch-card__action {
+        font-size: 0.68rem;
+        letter-spacing: 0.1em;
+        line-height: 1.4;
+        white-space: normal;
+      }
+
+      /* 04.5 — EXECUTION ROADMAP (2-column compact grid on mobile) */
+      .demo-roadmap-head {
+        margin-bottom: 1.75rem !important;
+      }
+
+      .roadmap-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 1rem !important;
+      }
+
+      .roadmap-step {
+        padding: 1rem;
+        border: 1px solid var(--border-dark);
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .roadmap-step .step-num {
+        font-size: 1.85rem !important;
+        margin-bottom: 0.45rem !important;
+        line-height: 1 !important;
+      }
+
+      .roadmap-step h4 {
+        font-size: 1rem !important;
+        margin-bottom: 0.35rem !important;
+      }
+
+      .roadmap-step p {
+        font-size: 0.82rem !important;
+        line-height: 1.5 !important;
+      }
+
+      /* 05 — WHY CHOOSE US */
+      .ambient-num {
+        display: none;
+      }
+
+      .luxe-list {
+        grid-template-columns: 1fr !important;
+        gap: 1.25rem !important;
+        padding-top: 1.25rem !important;
+      }
+
+      .luxe-list li .text {
+        font-size: 0.9rem;
+        line-height: 1.55;
+        min-width: 0;
+      }
+
+      /* MARQUEE */
+      .marquee-banner {
+        padding-block: 0.9rem;
+      }
+
+      .marquee-content {
+        font-size: clamp(1rem, 4.4vw, 1.35rem);
+        gap: 1.25rem;
+      }
+
+      /* 05 — PROJECTS */
+      .demo-project-title {
+        font-size: clamp(1.4rem, 6vw, 1.75rem) !important;
+      }
+
+      .demo-stats-grid .stat-card {
+        padding: 0.85rem 0.75rem !important;
+      }
+
+      .demo-stats-grid .stat-card__num {
+        font-size: clamp(1.2rem, 5.2vw, 1.45rem) !important;
+        display: block;
+      }
+
+      .demo-stats-grid .stat-card__label {
+        font-size: 0.62rem;
+        letter-spacing: 0.08em;
+      }
+
+      .demo-project-collage {
+        height: clamp(240px, 68vw, 340px);
+        grid-template-rows: 72% 28%;
+      }
+
+      /* 06 — EQUIPMENT CATALOGUE (2-col mobile grid) */
+      .demo-equip-header {
+        margin-bottom: 1.5rem !important;
+        gap: 1rem !important;
+      }
+
+      .cat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 0.75rem !important;
+        margin-top: 1rem !important;
+      }
+
+      .cat-card {
+        padding: 0.6rem !important;
+        border-radius: 6px;
+      }
+
+      .cat-card__body {
+        padding: 0.7rem 0.15rem 0.15rem 0.15rem !important;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.35rem;
+      }
+
+      .cat-card__title {
+        font-size: 0.9rem !important;
+        line-height: 1.25 !important;
+        min-height: 0 !important;
+        margin-bottom: 0 !important;
+      }
+
+      .cat-card__arrow {
+        font-size: 0.64rem !important;
+        letter-spacing: 0.08em !important;
+      }
+
+      /* 07 — GLOBAL BRANDS */
+      .hambach-editorial__title {
+        font-size: clamp(1.6rem, 6.8vw, 2.2rem) !important;
+        line-height: 1.1 !important;
+      }
+
+      /* 08 — START YOUR PROJECT CTA */
+      .demo-cta-panel {
+        padding: 2rem 1.25rem !important;
+      }
+
+      .demo-cta-panel h2 {
+        font-size: clamp(1.55rem, 6.5vw, 2.1rem) !important;
+        line-height: 1.12 !important;
+      }
+
+      .demo-cta-panel p {
+        font-size: 0.94rem !important;
+        margin-bottom: 1.5rem !important;
+      }
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+        white-space: normal;
+        text-align: center;
+        padding: 0.88rem 1.15rem;
+        font-size: 0.85rem;
+      }
+    }
+
+    /* Ultra-narrow screens (280px – 359px, e.g. Galaxy Fold / 283px responsive) */
+    @media (max-width: 359px) {
+      :root {
+        --gutter: 0.75rem;
+      }
+
+      .hero-cinematic__title {
+        font-size: 1.65rem !important;
+      }
+
+      .brand-matrix,
+      .roadmap-grid,
+      .cat-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+
+      .brand-matrix__item {
+        padding: 1.35rem 0.85rem !important;
+      }
+
+      .demo-stats-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .arch-panel {
+        padding: 1.1rem 0.95rem !important;
+      }
+
+      .demo-project-collage {
+        height: 220px;
+      }
     }
   </style>
 </head>
@@ -36,7 +463,7 @@
     <!-- ============================================================
          01 — HERO
          ============================================================ -->
-    <section class="hero-cinematic theme-charcoal" id="heroSection" style="padding-top: clamp(4rem, 8vw, 7rem);">
+    <section class="hero-cinematic theme-charcoal demo-hero" id="heroSection">
       <div class="hero-cinematic__bg">
         <img width="1024" height="768" class="hero-cinematic__img" src="../images/factory_5.webp" srcset="../images/factory_5-600w.webp 600w, ../images/factory_5.webp 1024w" sizes="(max-width: 768px) 100vw, 50vw" fetchpriority="high" decoding="async"
           alt="High performance commercial culinary kitchen architecture by Sip &amp; Play" />
@@ -84,7 +511,7 @@
         </defs>
       </svg>
 
-      <div class="container" style="padding-block:var(--sp-12);">
+      <div class="container demo-partners-container" style="padding-block:var(--sp-12);">
         <div class="brand-matrix reveal-on-scroll">
 
           <div class="brand-matrix__item">
@@ -160,14 +587,14 @@
 
           <div class="col-5 reveal-on-scroll">
             <span class="section-tag">03 — ABOUT SIP &amp; PLAY</span>
-            <h2 class="editorial" style="font-size:var(--t-4xl); margin-bottom:var(--sp-4); line-height:1.02;">
+            <h2 class="editorial demo-about-heading" style="font-size:var(--t-4xl); margin-bottom:var(--sp-4); line-height:1.02;">
               Functional. Durable. <em>Aesthetically refined culinary spaces.</em>
             </h2>
-            <p style="font-size:var(--t-xl); line-height:1.75; max-width:680px; font-weight:300;">
+            <p class="demo-about-lead" style="font-size:var(--t-xl); line-height:1.75; max-width:680px; font-weight:300;">
               With over a decade of commercial culinary engineering, Sip &amp; Play designs, supplies, and supports
               high-performance commercial facilities across the region.
             </p>
-            <p style="font-size:1.1rem; line-height:1.7; margin-bottom:var(--sp-8);">
+            <p class="demo-about-body" style="font-size:1.1rem; line-height:1.7; margin-bottom:var(--sp-8);">
               We combine Chinese-engineered professional solutions with reliable local execution, backed by our strong
               frontline culinary and engineering experience. Our primary focus is delivering functional, durable, and
               aesthetically refined culinary spaces.
@@ -198,9 +625,9 @@
       style="border-top:1px solid var(--border-light); border-bottom:1px solid var(--border-light);">
       <div class="container">
 
-        <div style="text-align:left; margin-bottom:var(--sp-10);" class="reveal-on-scroll">
+        <div class="demo-disciplines-head reveal-on-scroll" style="text-align:left; margin-bottom:var(--sp-10);">
           <span class="section-tag">04 — CORE DISCIPLINES</span>
-          <h2 class="editorial" style="font-size:var(--t-3xl);">
+          <h2 class="editorial demo-section-heading" style="font-size:var(--t-3xl);">
             Four pillars of kitchen execution.
           </h2>
         </div>
@@ -273,9 +700,9 @@
       style="border-bottom:1px solid var(--border-dark); overflow:hidden; position:relative;">
       <div class="container">
 
-        <div style="text-align:left; margin-bottom:var(--sp-12);" class="reveal-fade-up">
+        <div class="demo-roadmap-head reveal-fade-up" style="text-align:left; margin-bottom:var(--sp-12);">
           <span class="section-tag">04.5 — METHODOLOGY</span>
-          <h2 class="editorial" style="font-size:var(--t-3xl);">
+          <h2 class="editorial demo-section-heading" style="font-size:var(--t-3xl);">
             The execution roadmap.
           </h2>
         </div>
@@ -367,7 +794,7 @@
 
         <div style="text-align:left; margin-bottom:var(--sp-8);" class="reveal-on-scroll">
           <span class="section-tag">05 — WHY CHOOSE US?</span>
-          <h2 class="editorial" style="font-size:var(--t-3xl);">
+          <h2 class="editorial demo-section-heading" style="font-size:var(--t-3xl);">
             Uncompromising standards.
           </h2>
         </div>
@@ -436,7 +863,7 @@
 
         <div style="text-align:left; margin-bottom:var(--sp-8);" class="reveal-on-scroll">
           <span class="section-tag">05 — PROJECT EVIDENCE</span>
-          <h2 class="editorial" style="font-size:var(--t-3xl);">
+          <h2 class="editorial demo-section-heading" style="font-size:var(--t-3xl);">
             Flagship culinary developments.
           </h2>
         </div>
@@ -447,9 +874,9 @@
             <div class="arch-card__top">
               <span class="arch-card__num">01 / CASE STUDY</span>
             </div>
-            <h3 class="arch-card__title" style="font-size:2rem; margin-bottom:1rem;">The Chinese Mega Kitchen</h3>
+            <h3 class="arch-card__title demo-project-title" style="font-size:2rem; margin-bottom:1rem;">The Chinese Mega Kitchen</h3>
 
-            <div class="stats-grid" style="margin-bottom:var(--sp-4);">
+            <div class="stats-grid demo-stats-grid">
               <div class="stat-card" style="padding:1rem; border:1px solid var(--border-dark); background:transparent;">
                 <span class="stat-card__num" style="font-size:1.5rem;">33,000</span>
                 <span class="stat-card__label">SQ FT</span>
@@ -470,8 +897,7 @@
 
           <!-- Image Split -->
           <div class="col-7 reveal-on-scroll">
-            <div
-              style="display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 75% 25%; gap: 4px; height: clamp(280px, 45vh, 500px); background: var(--border-dark);">
+            <div class="demo-project-collage">
               <div class="img-frame" style="grid-column: 1 / 5; border-radius:0;">
                 <img width="768" height="1024" src="../images/factory_1.webp" srcset="../images/factory_1-600w.webp 600w, ../images/factory_1.webp 768w" sizes="(max-width: 768px) 100vw, 600px" decoding="async" alt="The Chinese Mega Kitchen Main" />
               </div>
@@ -500,11 +926,11 @@
     <section class="section-pad theme-paper" style="border-top:1px solid var(--border-light);">
       <div class="container">
 
-        <div
+        <div class="demo-equip-header"
           style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:var(--sp-8); flex-wrap:wrap; gap:1.5rem;">
           <div>
             <span class="section-tag">06 — EQUIPMENT CATALOGUE</span>
-            <h2 class="editorial" style="font-size:var(--t-3xl);">
+            <h2 class="editorial demo-section-heading" style="font-size:var(--t-3xl);">
               Precision commercial machinery.
             </h2>
           </div>
@@ -621,9 +1047,9 @@
     <!-- ============================================================
          08 — START YOUR PROJECT
          ============================================================ -->
-    <section class="section-pad theme-paper" style="border-top:1px solid var(--border-light);">
+    <section class="section-pad theme-paper demo-final-section">
       <div class="container">
-        <div class="arch-panel reveal-on-scroll" style="padding:clamp(3rem, 6vw, 6rem); text-align:center;">
+        <div class="arch-panel demo-cta-panel reveal-on-scroll" style="padding:clamp(3rem, 6vw, 6rem); text-align:center;">
           <span class="section-tag" style="justify-content:center;">08 — START YOUR PROJECT</span>
           <h2 class="editorial" style="font-size:var(--t-4xl); margin-bottom:var(--sp-4);">
             Consult with our engineering team.
@@ -670,27 +1096,32 @@
               --snp-shadow: 0 20px 50px rgba(26, 23, 21, 0.18), 0 4px 12px rgba(26, 23, 21, 0.08);
             }
             .snp-chat-launcher {
-              position: fixed; bottom: 24px; right: 24px; z-index: 99999;
+              position: fixed;
+              bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+              right: calc(20px + env(safe-area-inset-right, 0px));
+              z-index: 99998;
               display: flex; align-items: center; gap: 10px;
               background: var(--snp-espresso); color: var(--snp-paper);
-              border: 1px solid rgba(184, 125, 75, 0.4); border-radius: 999px;
+              border: 1px solid rgba(184, 125, 75, 0.45); border-radius: 999px;
               padding: 12px 20px 12px 16px; font-family: inherit; font-size: 14px;
               font-weight: 500; letter-spacing: 0.02em; cursor: pointer;
               box-shadow: var(--snp-shadow);
-              transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, border-color 0.2s ease;
+              max-width: calc(100vw - 24px);
+              -webkit-tap-highlight-color: transparent;
+              transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
             }
             .snp-chat-launcher:hover {
               transform: translateY(-2px); border-color: var(--snp-bronze); background: var(--snp-charcoal);
             }
             .snp-launcher-dot {
               width: 8px; height: 8px; border-radius: 50%; background: #22C55E;
-              box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2); animation: snpPulse 2s infinite;
+              box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2); animation: snpPulse 2s infinite; flex-shrink: 0;
             }
             @keyframes snpPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
             .snp-launcher-icon { width: 18px; height: 18px; stroke: var(--snp-bronze); flex-shrink: 0; }
             .snp-chat-window {
-              position: fixed; bottom: 84px; right: 24px; width: 375px;
-              max-width: calc(100vw - 32px); height: 530px; max-height: calc(100vh - 115px);
+              position: fixed; bottom: 84px; right: 20px; width: 375px;
+              max-width: calc(100vw - 24px); height: 530px; max-height: calc(100dvh - 110px);
               background: var(--snp-paper); color: var(--snp-espresso);
               border: 1px solid var(--snp-border); border-radius: 16px;
               box-shadow: var(--snp-shadow); display: flex; flex-direction: column;
@@ -698,34 +1129,46 @@
               transform: translateY(14px) scale(0.98); transform-origin: bottom right;
               transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
               font-family: inherit;
+              box-sizing: border-box;
             }
             .snp-chat-window.is-open { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
             .snp-chat-header {
-              background: var(--snp-espresso); color: var(--snp-paper); padding: 16px 18px;
-              display: flex; align-items: center; justify-content: space-between;
+              background: var(--snp-espresso); color: var(--snp-paper); padding: 15px 16px;
+              display: flex; align-items: center; justify-content: space-between; gap: 10px;
               border-bottom: 1px solid rgba(184, 125, 75, 0.25);
+              flex-shrink: 0;
             }
-            .snp-header-info { display: flex; align-items: center; gap: 11px; }
+            .snp-header-info { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+            .snp-header-info > div:last-child { min-width: 0; }
             .snp-header-badge {
-              width: 34px; height: 34px; border-radius: 9px;
+              width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0;
               background: rgba(184, 125, 75, 0.16); border: 1px solid rgba(184, 125, 75, 0.4);
               display: flex; align-items: center; justify-content: center;
               color: var(--snp-bronze); font-weight: 600; font-size: 13px;
             }
-            .snp-header-title { font-size: 14px; font-weight: 600; margin: 0; color: var(--snp-paper); }
-            .snp-header-subtitle { font-size: 11.5px; color: rgba(250, 247, 242, 0.68); margin: 2px 0 0 0; }
+            .snp-header-title {
+              font-size: 14px; font-weight: 600; margin: 0; color: var(--snp-paper);
+              white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            }
+            .snp-header-subtitle {
+              font-size: 11.5px; color: rgba(250, 247, 242, 0.68); margin: 2px 0 0 0;
+              white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            }
             .snp-close-btn {
-              background: transparent; border: none; color: rgba(250, 247, 242, 0.7);
-              cursor: pointer; padding: 6px; border-radius: 6px; display: flex;
+              background: transparent; border: none; color: rgba(250, 247, 242, 0.78);
+              cursor: pointer; padding: 8px; border-radius: 8px; display: flex;
+              align-items: center; justify-content: center; flex-shrink: 0;
+              min-width: 36px; min-height: 36px;
             }
             .snp-close-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
             .snp-chat-messages {
-              flex: 1; padding: 16px; overflow-y: auto; display: flex;
-              flex-direction: column; gap: 12px; scroll-behavior: smooth;
+              flex: 1; min-height: 0; padding: 14px; overflow-y: auto;
+              -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+              display: flex; flex-direction: column; gap: 10px; scroll-behavior: smooth;
             }
             .snp-msg {
-              max-width: 84%; padding: 11px 14px; border-radius: 13px;
-              font-size: 13.5px; line-height: 1.5; word-wrap: break-word;
+              max-width: 86%; padding: 10px 13px; border-radius: 13px;
+              font-size: 13.5px; line-height: 1.5; overflow-wrap: anywhere; word-break: break-word;
               animation: snpFadeIn 0.2s ease-out;
             }
             @keyframes snpFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
@@ -737,11 +1180,12 @@
               align-self: flex-end; background: var(--snp-espresso);
               color: var(--snp-paper); border-bottom-right-radius: 4px;
             }
-            .snp-quick-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+            .snp-quick-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
             .snp-chip {
               background: #fff; color: var(--snp-espresso); border: 1px solid var(--snp-border);
-              border-radius: 999px; padding: 6px 11px; font-size: 12px; font-family: inherit;
-              cursor: pointer; transition: all 0.15s ease;
+              border-radius: 999px; padding: 8px 12px; font-size: 12.5px; font-family: inherit;
+              cursor: pointer; transition: all 0.15s ease; text-align: left;
+              max-width: 100%; line-height: 1.3;
             }
             .snp-chip:hover { border-color: var(--snp-bronze); background: var(--snp-espresso); color: var(--snp-paper); }
             .snp-typing { display: inline-flex; align-items: center; gap: 4px; padding: 12px 15px; }
@@ -753,25 +1197,92 @@
             .snp-typing span:nth-child(3) { animation-delay: 0.3s; }
             @keyframes snpBounce { 0%, 80%, 100% { transform: scale(0.7); opacity: 0.45; } 40% { transform: scale(1.1); opacity: 1; } }
             .snp-chat-input-bar {
-              padding: 12px 14px; background: #fff; border-top: 1px solid var(--snp-border);
-              display: flex; align-items: center; gap: 8px;
+              padding: 10px 12px; background: #fff; border-top: 1px solid var(--snp-border);
+              display: flex; align-items: center; gap: 8px; flex-shrink: 0; width: 100%;
+              box-sizing: border-box;
             }
             .snp-chat-input {
-              flex: 1; border: 1px solid var(--snp-border); background: var(--snp-paper);
-              color: var(--snp-espresso); border-radius: 999px; padding: 10px 15px;
-              font-size: 13.5px; font-family: inherit; outline: none;
+              flex: 1 1 auto; min-width: 0; width: 100%;
+              border: 1px solid var(--snp-border); background: var(--snp-paper);
+              color: var(--snp-espresso); border-radius: 999px; padding: 10px 14px;
+              font-size: 14px; font-family: inherit; outline: none;
+              box-sizing: border-box;
             }
             .snp-chat-input:focus { border-color: var(--snp-bronze); }
             .snp-send-btn {
-              width: 38px; height: 38px; border-radius: 50%; background: var(--snp-bronze);
+              width: 40px; height: 40px; border-radius: 50%; background: var(--snp-bronze);
               color: #fff; border: none; display: flex; align-items: center;
               justify-content: center; cursor: pointer; flex-shrink: 0;
             }
             .snp-send-btn:hover:not(:disabled) { background: var(--snp-bronze-hover); }
             .snp-send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-            @media (max-width: 480px) {
-              .snp-chat-window { right: 12px; bottom: 78px; width: calc(100vw - 24px); height: 72vh; }
-              .snp-chat-launcher { right: 16px; bottom: 16px; padding: 11px 16px; }
+
+            /* Mobile Full-Screen Concierge Experience (<= 640px, down to 280px) */
+            @media (max-width: 640px) {
+              .snp-chat-launcher {
+                right: 12px;
+                bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+                padding: 10px 15px 10px 13px;
+                font-size: 13px;
+                gap: 8px;
+              }
+              .snp-chat-window {
+                inset: 0 !important;
+                left: 0 !important;
+                right: 0 !important;
+                top: 0 !important;
+                bottom: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                height: 100vh !important;
+                height: 100dvh !important;
+                max-height: 100dvh !important;
+                border-radius: 0 !important;
+                border: none !important;
+                transform: translateY(20px);
+                transform-origin: bottom center;
+              }
+              .snp-chat-window.is-open {
+                transform: translateY(0);
+              }
+              .snp-chat-header {
+                padding: calc(14px + env(safe-area-inset-top, 0px)) 14px 14px 14px;
+              }
+              .snp-chat-input-bar {
+                padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)) 12px;
+              }
+              .snp-chat-input {
+                font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
+                padding: 10px 13px;
+              }
+              .snp-msg {
+                max-width: 88%;
+                font-size: 14px;
+              }
+              .snp-chip {
+                font-size: 13px;
+                padding: 9px 13px;
+              }
+            }
+
+            @media (max-width: 340px) {
+              .snp-chat-launcher {
+                right: 10px;
+                bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+                padding: 9px 13px 9px 11px;
+                font-size: 12.5px;
+              }
+              .snp-header-badge {
+                width: 30px;
+                height: 30px;
+                font-size: 11.5px;
+              }
+              .snp-header-title {
+                font-size: 13px;
+              }
+              .snp-header-subtitle {
+                font-size: 10.5px;
+              }
             }
           </style>
 
@@ -909,12 +1420,44 @@
           }
         }
 
-        toggleBtn.addEventListener("click", () => {
-          chatWindow.classList.toggle("is-open");
-          if (chatWindow.classList.contains("is-open")) chatInput.focus();
+        function syncMobileChatState(isOpen) {
+          if (window.innerWidth <= 640) {
+            document.body.classList.toggle("snp-chat-open-mobile", isOpen);
+          } else {
+            document.body.classList.remove("snp-chat-open-mobile");
+          }
+        }
+
+        function updateVisualViewportHeight() {
+          if (window.innerWidth <= 640 && window.visualViewport) {
+            chatWindow.style.height = window.visualViewport.height + "px";
+            chatWindow.style.top = window.visualViewport.offsetTop + "px";
+          } else {
+            chatWindow.style.height = "";
+            chatWindow.style.top = "";
+          }
+        }
+
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener("resize", updateVisualViewportHeight);
+          window.visualViewport.addEventListener("scroll", updateVisualViewportHeight);
+        }
+        window.addEventListener("resize", () => {
+          syncMobileChatState(chatWindow.classList.contains("is-open"));
+          updateVisualViewportHeight();
         });
 
-        closeBtn.addEventListener("click", () => chatWindow.classList.remove("is-open"));
+        toggleBtn.addEventListener("click", () => {
+          const isOpen = chatWindow.classList.toggle("is-open");
+          syncMobileChatState(isOpen);
+          updateVisualViewportHeight();
+          if (isOpen && window.innerWidth > 640) chatInput.focus();
+        });
+
+        closeBtn.addEventListener("click", () => {
+          chatWindow.classList.remove("is-open");
+          syncMobileChatState(false);
+        });
 
         chatForm.addEventListener("submit", (e) => {
           e.preventDefault();
