@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sip &amp; Play AI Specialist Demo Preview." />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Sip &amp; Play — AI Specialist Demo</title>
+  <link rel="icon" type="image/png" href="/images/favicon/favicon-192.png" />
+  <link rel="apple-touch-icon" href="/images/favicon/favicon-192.png" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="preload" as="image" href="../images/factory_5.webp" fetchpriority="high" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* Keep all demo cards rendering cleanly and disable outgoing navigation cues */
+    .cat-card {
+      content-visibility: visible !important;
+    }
+    #mainContent a {
+      cursor: default;
+    }
+  </style>
+</head>
+
+<body class="theme-paper">
+  <!-- Scroll Progress Indicator Line -->
+  <div id="scrollProgress"></div>
+
+  <main id="mainContent">
+
+    <!-- ============================================================
+         01 — HERO
+         ============================================================ -->
+    <section class="hero-cinematic theme-charcoal" id="heroSection" style="padding-top: clamp(4rem, 8vw, 7rem);">
+      <div class="hero-cinematic__bg">
+        <img width="1024" height="768" class="hero-cinematic__img" src="../images/factory_5.webp" srcset="../images/factory_5-600w.webp 600w, ../images/factory_5.webp 1024w" sizes="(max-width: 768px) 100vw, 50vw" fetchpriority="high" decoding="async"
+          alt="High performance commercial culinary kitchen architecture by Sip &amp; Play" />
+        <div class="hero-cinematic__overlay"></div>
+      </div>
+
+      <div class="hero-stamp reveal-fade-up stagger-1" style="top: 40px;">
+        <span>11A/1 Rathnawali Rd • Colombo</span>
+        <span>MEP Engineering &amp; Design</span>
+      </div>
+
+      <div class="container hero-cinematic__content">
+        <span class="hero-cinematic__tagline reveal-fade-up stagger-2">01 — COMMERCIAL KITCHEN SOLUTIONS</span>
+        <h1 class="hero-cinematic__title editorial reveal-fade-up stagger-3" style="max-width:1200px;">
+          Designed around how your kitchen <em>actually works.</em>
+        </h1>
+
+        <div class="hero-cinematic__bottom reveal-fade-up stagger-4">
+          <p class="hero-cinematic__desc">
+            Sip &amp; Play supplies commercial kitchen equipment, coffee &amp; tea machines, and 2D/3D turnkey kitchen design for caf&eacute;s, restaurants, bakeries, hotels, and resorts across Sri Lanka.
+          </p>
+          <div class="hero-cinematic__actions">
+            <a class="btn btn--primary" href="#demo" aria-disabled="true">Request a quote <span class="arrow">→</span></a>
+            <a class="btn btn--outline-light" href="#demo" aria-disabled="true">Browse equipment</a>
+            <a class="btn btn--outline-light" href="#demo" aria-disabled="true">Plan a kitchen</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         02 — PROOF (PREMIUM PARTNERS)
+         ============================================================ -->
+    <section class="theme-paper"
+      style="border-top:1px solid var(--border-dark); border-bottom:1px solid var(--border-dark); position: relative;">
+
+      <!-- Hidden SVG Defs for Gold Gradient -->
+      <svg width="0" height="0" style="position:absolute; display:none;">
+        <defs>
+          <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#c5a059" />
+            <stop offset="50%" stop-color="#fdfbf7" />
+            <stop offset="100%" stop-color="#c5a059" />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <div class="container" style="padding-block:var(--sp-12);">
+        <div class="brand-matrix reveal-on-scroll">
+
+          <div class="brand-matrix__item">
+            <span class="badge"
+              style="margin-bottom:0; border-color:rgba(197, 160, 89, 0.3); color:var(--accent-brand); background:transparent;">AUTHORIZED
+              PARTNER</span>
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="url(#goldGradient)" stroke-width="0.5"
+              stroke-linecap="round" stroke-linejoin="round" style="margin-top:var(--sp-2);">
+              <path d="M4 4h16v16H4z" />
+              <path d="M4 12h16" />
+              <path d="M12 4v16" />
+            </svg>
+            <div>
+              <div class="brand-matrix__name">EVEBOT</div>
+              <div class="brand-matrix__label">Edible Printing Systems</div>
+            </div>
+          </div>
+
+          <div class="brand-matrix__item">
+            <span class="badge"
+              style="margin-bottom:0; border-color:rgba(197, 160, 89, 0.3); color:var(--accent-brand); background:transparent;">AUTHORIZED
+              PARTNER</span>
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="url(#goldGradient)" stroke-width="0.5"
+              stroke-linecap="round" stroke-linejoin="round" style="margin-top:var(--sp-2);">
+              <path d="M12 2l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" />
+            </svg>
+            <div>
+              <div class="brand-matrix__name">INNOSONG</div>
+              <div class="brand-matrix__label">Commercial Espresso Systems</div>
+            </div>
+          </div>
+
+          <div class="brand-matrix__item">
+            <span class="badge"
+              style="margin-bottom:0; border-color:rgba(197, 160, 89, 0.3); color:var(--accent-brand); background:transparent;">AUTHORIZED
+              PARTNER</span>
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="url(#goldGradient)" stroke-width="0.5"
+              stroke-linecap="round" stroke-linejoin="round" style="margin-top:var(--sp-2);">
+              <circle cx="12" cy="12" r="8" />
+              <path d="M12 2v20M2 12h20" />
+            </svg>
+            <div>
+              <div class="brand-matrix__name">T&amp;Z Galaxy</div>
+              <div class="brand-matrix__label">Under-Counter Tea &amp; Coffee</div>
+            </div>
+          </div>
+
+          <div class="brand-matrix__item">
+            <span class="badge"
+              style="margin-bottom:0; border-color:rgba(197, 160, 89, 0.3); color:var(--accent-brand); background:transparent;">AUTHORIZED
+              PARTNER</span>
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="url(#goldGradient)" stroke-width="0.5"
+              stroke-linecap="round" stroke-linejoin="round" style="margin-top:var(--sp-2);">
+              <path d="M12 2L2 22h20L12 2z" />
+              <path d="M12 22V10" />
+            </svg>
+            <div>
+              <div class="brand-matrix__name">LEHEHE</div>
+              <div class="brand-matrix__label">Embedded Steam Stations</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         03 — ABOUT
+         ============================================================ -->
+    <section class="section-pad theme-charcoal">
+      <div class="container">
+        <div class="grid-12" style="align-items:center;">
+
+          <div class="col-5 reveal-on-scroll">
+            <span class="section-tag">03 — ABOUT SIP &amp; PLAY</span>
+            <h2 class="editorial" style="font-size:var(--t-4xl); margin-bottom:var(--sp-4); line-height:1.02;">
+              Functional. Durable. <em>Aesthetically refined culinary spaces.</em>
+            </h2>
+            <p style="font-size:var(--t-xl); line-height:1.75; max-width:680px; font-weight:300;">
+              With over a decade of commercial culinary engineering, Sip &amp; Play designs, supplies, and supports
+              high-performance commercial facilities across the region.
+            </p>
+            <p style="font-size:1.1rem; line-height:1.7; margin-bottom:var(--sp-8);">
+              We combine Chinese-engineered professional solutions with reliable local execution, backed by our strong
+              frontline culinary and engineering experience. Our primary focus is delivering functional, durable, and
+              aesthetically refined culinary spaces.
+            </p>
+            <a href="#demo" aria-disabled="true" class="btn btn--outline"
+              style="color: #ffffff; border-color: rgba(255, 255, 255, 0.4);">Learn more about us <span
+                class="arrow">→</span></a>
+          </div>
+
+          <div class="col-7 reveal-on-scroll">
+            <div class="img-frame img-frame--16-9">
+              <img width="768" height="1024" src="../images/factory_2.webp" srcset="../images/factory_2-600w.webp 600w, ../images/factory_2.webp 768w" sizes="(max-width: 768px) 100vw, 600px" decoding="async"
+                alt="Chef operational mastery and precision commercial fabrication" />
+              <div class="img-frame__badge">
+                <span>Authorized Equipment Partner</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         04 — SERVICES
+         ============================================================ -->
+    <section class="section-pad theme-paper"
+      style="border-top:1px solid var(--border-light); border-bottom:1px solid var(--border-light);">
+      <div class="container">
+
+        <div style="text-align:left; margin-bottom:var(--sp-10);" class="reveal-on-scroll">
+          <span class="section-tag">04 — CORE DISCIPLINES</span>
+          <h2 class="editorial" style="font-size:var(--t-3xl);">
+            Four pillars of kitchen execution.
+          </h2>
+        </div>
+
+        <div class="grid-12" style="gap:2rem;">
+          <!-- 01 Kitchen Design -->
+          <div class="col-7 reveal-on-scroll arch-panel">
+            <div class="arch-card__top">
+              <span class="arch-card__num">01 / DISCIPLINE</span>
+            </div>
+            <h3 class="arch-card__title" style="font-size:1.8rem; margin-bottom:1rem;">Kitchen Design</h3>
+            <p class="arch-card__desc" style="font-size:1.05rem; line-height:1.6; margin-bottom:1.5rem;">
+              From bare concrete floors to high-performance kitchens. Complete layout blueprints, CAD technical
+              schematics, 3D visualizations, and turnkey commercial fabrication.
+            </p>
+            <a href="#demo" aria-disabled="true" class="arch-card__action">Explore Kitchen Design →</a>
+          </div>
+
+          <!-- 02 Workflow Optimization -->
+          <div class="col-5 reveal-on-scroll arch-panel">
+            <div class="arch-card__top">
+              <span class="arch-card__num">02 / DISCIPLINE</span>
+            </div>
+            <h3 class="arch-card__title" style="font-size:1.8rem; margin-bottom:1rem;">Workflow Optimization</h3>
+            <p class="arch-card__desc" style="font-size:1.05rem; line-height:1.6; margin-bottom:1.5rem;">
+              Designed around how your brigade actually moves. We audit kitchen traffic paths, prep stations,
+              refrigeration zones, and wash-up flow to eliminate bottlenecks and optimize throughput.
+            </p>
+            <a href="#demo" aria-disabled="true" class="arch-card__action">Explore service →</a>
+          </div>
+
+          <!-- 03 Restaurant Interiors -->
+          <div class="col-5 reveal-on-scroll arch-panel">
+            <div class="arch-card__top">
+              <span class="arch-card__num">03 / DISCIPLINE</span>
+            </div>
+            <h3 class="arch-card__title" style="font-size:1.8rem; margin-bottom:1rem;">Restaurant Interiors</h3>
+            <p class="arch-card__desc" style="font-size:1.05rem; line-height:1.6; margin-bottom:1.5rem;">
+              Harmonizing front-of-house guest elegance with back-of-house culinary functionality. We design chef
+              passes, bar counters, and source heavy-duty commercial furnishings.
+            </p>
+            <a href="#demo" aria-disabled="true" class="arch-card__action">Explore service →</a>
+          </div>
+
+          <!-- 04 Espresso Machines -->
+          <div class="col-7 reveal-on-scroll arch-panel">
+            <div class="arch-card__top">
+              <span class="arch-card__num">04 / DISCIPLINE</span>
+            </div>
+            <h3 class="arch-card__title" style="font-size:1.8rem; margin-bottom:1rem;">Espresso <span
+                class="amp">&amp;</span> Beverage Systems</h3>
+            <p class="arch-card__desc" style="font-size:1.05rem; line-height:1.6; margin-bottom:1.5rem;">
+              Authorized agent for commercial espresso machinery, under-counter tea extraction, and beverage printers
+              across Sri Lanka, Maldives, and Thailand. Official factory warranty and local maintenance.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:1.25rem; align-items:center;">
+              <a href="#demo" aria-disabled="true" class="arch-card__action">Explore Coffee &amp; Espresso Machines →</a>
+              <a href="#demo" aria-disabled="true" class="arch-card__action">Compare Commercial Tea Machines →</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         HOW WE WORK ROADMAP
+         ============================================================ -->
+    <section class="section-pad theme-charcoal"
+      style="border-bottom:1px solid var(--border-dark); overflow:hidden; position:relative;">
+      <div class="container">
+
+        <div style="text-align:left; margin-bottom:var(--sp-12);" class="reveal-fade-up">
+          <span class="section-tag">04.5 — METHODOLOGY</span>
+          <h2 class="editorial" style="font-size:var(--t-3xl);">
+            The execution roadmap.
+          </h2>
+        </div>
+
+        <div class="roadmap-grid"
+          style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: clamp(1.5rem, 3vw, 3rem); position:relative;">
+
+          <div class="roadmap-step reveal-fade-up stagger-1">
+            <div class="step-num"
+              style="font-family:var(--font-display); font-size:3rem; font-weight:700; color:var(--stone-light); margin-bottom:1rem;">
+              01</div>
+            <h4 style="font-size:1.3rem; margin-bottom:0.5rem; font-family:var(--font-display);">Consultation</h4>
+            <p style="font-size:0.95rem; color:var(--stone-mid);">Understand the business, kitchen requirements and
+              operational goals.</p>
+          </div>
+
+          <div class="roadmap-step reveal-fade-up stagger-2">
+            <div class="step-num"
+              style="font-family:var(--font-display); font-size:3rem; font-weight:700; color:var(--stone-light); margin-bottom:1rem;">
+              02</div>
+            <h4 style="font-size:1.3rem; margin-bottom:0.5rem; font-family:var(--font-display);">Site Assessment</h4>
+            <p style="font-size:0.95rem; color:var(--stone-mid);">Evaluate the location, workflow and technical
+              requirements.</p>
+          </div>
+
+          <div class="roadmap-step reveal-fade-up stagger-3">
+            <div class="step-num"
+              style="font-family:var(--font-display); font-size:3rem; font-weight:700; color:var(--stone-light); margin-bottom:1rem;">
+              03</div>
+            <h4 style="font-size:1.3rem; margin-bottom:0.5rem; font-family:var(--font-display);">Design</h4>
+            <p style="font-size:0.95rem; color:var(--stone-mid);">Develop layouts, kitchen planning and spatial
+              concepts.</p>
+          </div>
+
+          <div class="roadmap-step reveal-fade-up stagger-4">
+            <div class="step-num"
+              style="font-family:var(--font-display); font-size:3rem; font-weight:700; color:var(--stone-light); margin-bottom:1rem;">
+              04</div>
+            <h4 style="font-size:1.3rem; margin-bottom:0.5rem; font-family:var(--font-display);">Engineering</h4>
+            <p style="font-size:0.95rem; color:var(--stone-mid);">Develop MEP requirements and technical planning.</p>
+          </div>
+
+          <div class="roadmap-step reveal-fade-up stagger-1">
+            <div class="step-num"
+              style="font-family:var(--font-display); font-size:3rem; font-weight:700; color:var(--stone-light); margin-bottom:1rem;">
+              05</div>
+            <h4 style="font-size:1.3rem; margin-bottom:0.5rem; font-family:var(--font-display);">Equipment</h4>
+            <p style="font-size:0.95rem; color:var(--stone-mid);">Select equipment based on performance, workflow and
+              budget.</p>
+          </div>
+
+          <div class="roadmap-step reveal-fade-up stagger-2">
+            <div class="step-num"
+              style="font-family:var(--font-display); font-size:3rem; font-weight:700; color:var(--stone-light); margin-bottom:1rem;">
+              06</div>
+            <h4 style="font-size:1.3rem; margin-bottom:0.5rem; font-family:var(--font-display);">Installation</h4>
+            <p style="font-size:0.95rem; color:var(--stone-mid);">Coordinate delivery, installation and commissioning.
+            </p>
+          </div>
+
+          <div class="roadmap-step reveal-fade-up stagger-3">
+            <div class="step-num"
+              style="font-family:var(--font-display); font-size:3rem; font-weight:700; color:var(--stone-light); margin-bottom:1rem;">
+              07</div>
+            <h4 style="font-size:1.3rem; margin-bottom:0.5rem; font-family:var(--font-display);">Handover</h4>
+            <p style="font-size:0.95rem; color:var(--stone-mid);">Testing, training and final project handover.</p>
+          </div>
+
+          <div class="roadmap-step reveal-fade-up stagger-4">
+            <div class="step-num"
+              style="font-family:var(--font-display); font-size:3rem; font-weight:700; color:var(--stone-light); margin-bottom:1rem;">
+              08</div>
+            <h4 style="font-size:1.3rem; margin-bottom:0.5rem; font-family:var(--font-display);">Support</h4>
+            <p style="font-size:0.95rem; color:var(--stone-mid);">Maintenance, technical support and long-term
+              assistance.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         04.5 — WHY CHOOSE US
+         ============================================================ -->
+    <section class="section-pad theme-paper"
+      style="border-bottom:1px solid var(--border-light); position:relative; overflow:hidden;">
+      <span class="ambient-num" style="left:0; opacity:0.02;">W</span>
+      <div class="container">
+
+        <div style="text-align:left; margin-bottom:var(--sp-8);" class="reveal-on-scroll">
+          <span class="section-tag">05 — WHY CHOOSE US?</span>
+          <h2 class="editorial" style="font-size:var(--t-3xl);">
+            Uncompromising standards.
+          </h2>
+        </div>
+
+        <ul class="luxe-list">
+          <li class="reveal-on-scroll">
+            <span class="bullet">01</span>
+            <div class="text">
+              <strong
+                style="display:block; margin-bottom:0.25rem; font-family:var(--font-display); font-size:1.1rem;">Transparent
+                Prices</strong>
+              We offer exceptional quality commercial kitchen equipment at completely fair, direct-sourced prices.
+            </div>
+          </li>
+          <li class="reveal-on-scroll">
+            <span class="bullet">02</span>
+            <div class="text">
+              <strong
+                style="display:block; margin-bottom:0.25rem; font-family:var(--font-display); font-size:1.1rem;">Deep
+                Expertise</strong>
+              Decades of active experience across culinary operations, MEP engineering, global sourcing, and enterprise
+              sales.
+            </div>
+          </li>
+          <li class="reveal-on-scroll">
+            <span class="bullet">03</span>
+            <div class="text">
+              <strong
+                style="display:block; margin-bottom:0.25rem; font-family:var(--font-display); font-size:1.1rem;">Quality
+                Equipment with Warranty</strong>
+              All commercial equipment is supplied with full manufacturer warranties and rigorous after-sales support.
+            </div>
+          </li>
+          <li class="reveal-on-scroll">
+            <span class="bullet">04</span>
+            <div class="text">
+              <strong
+                style="display:block; margin-bottom:0.25rem; font-family:var(--font-display); font-size:1.1rem;">On-Time
+                Execution</strong>
+              We deliver projects promptly, with all technical deliverables and MEP parameters strictly checked before
+              completion.
+            </div>
+          </li>
+        </ul>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         04.5 — GLOBAL PARTNERS MARQUEE
+         ============================================================ -->
+    <div class="marquee-banner theme-dark">
+      <div class="marquee-content">
+        <span>EVEBOT EDIBLE PRINTING</span> • <span>INNOSONG ESPRESSO</span> • <span>T&amp;Z GALAXY U8</span> •
+        <span>LEHEHE STEAM STATIONS</span> • <span>ZHONG QUN KITCHENWARE</span> • <span>WESTERN KITCHEN SERIES</span> •
+        <span>EVEBOT EDIBLE PRINTING</span> • <span>INNOSONG ESPRESSO</span> • <span>T&amp;Z GALAXY U8</span> •
+        <span>LEHEHE STEAM STATIONS</span> • <span>ZHONG QUN KITCHENWARE</span> • <span>WESTERN KITCHEN SERIES</span>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         05 — PROJECTS
+         ============================================================ -->
+    <section class="section-pad theme-charcoal">
+      <div class="container">
+
+        <div style="text-align:left; margin-bottom:var(--sp-8);" class="reveal-on-scroll">
+          <span class="section-tag">05 — PROJECT EVIDENCE</span>
+          <h2 class="editorial" style="font-size:var(--t-3xl);">
+            Flagship culinary developments.
+          </h2>
+        </div>
+
+        <div class="grid-12" style="align-items:center;">
+          <!-- Content Split -->
+          <div class="col-5 reveal-on-scroll">
+            <div class="arch-card__top">
+              <span class="arch-card__num">01 / CASE STUDY</span>
+            </div>
+            <h3 class="arch-card__title" style="font-size:2rem; margin-bottom:1rem;">The Chinese Mega Kitchen</h3>
+
+            <div class="stats-grid" style="margin-bottom:var(--sp-4);">
+              <div class="stat-card" style="padding:1rem; border:1px solid var(--border-dark); background:transparent;">
+                <span class="stat-card__num" style="font-size:1.5rem;">33,000</span>
+                <span class="stat-card__label">SQ FT</span>
+              </div>
+              <div class="stat-card" style="padding:1rem; border:1px solid var(--border-dark); background:transparent;">
+                <span class="stat-card__num" style="font-size:1.5rem;">6,000</span>
+                <span class="stat-card__label">MEALS / DAY</span>
+              </div>
+            </div>
+
+            <p style="font-size:1.05rem; line-height:1.7; margin-bottom:var(--sp-6);">
+              Sip &amp; Play is currently building one of Sri Lanka's largest commercial mega kitchens. A landmark
+              engineering project featuring multi-station cooking suites and automated walk-in refrigeration lines.
+            </p>
+
+            <a href="#demo" aria-disabled="true" class="btn btn--outline-light">View project details <span class="arrow">→</span></a>
+          </div>
+
+          <!-- Image Split -->
+          <div class="col-7 reveal-on-scroll">
+            <div
+              style="display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 75% 25%; gap: 4px; height: clamp(280px, 45vh, 500px); background: var(--border-dark);">
+              <div class="img-frame" style="grid-column: 1 / 5; border-radius:0;">
+                <img width="768" height="1024" src="../images/factory_1.webp" srcset="../images/factory_1-600w.webp 600w, ../images/factory_1.webp 768w" sizes="(max-width: 768px) 100vw, 600px" decoding="async" alt="The Chinese Mega Kitchen Main" />
+              </div>
+              <div class="img-frame" style="border-radius:0;">
+                <img width="768" height="1024" src="../images/factory_2.webp" srcset="../images/factory_2-600w.webp 600w, ../images/factory_2.webp 768w" sizes="(max-width: 768px) 100vw, 600px" decoding="async" alt="Mega Kitchen Detail 1" />
+              </div>
+              <div class="img-frame" style="border-radius:0;">
+                <img width="768" height="1024" src="../images/factory_3.webp" srcset="../images/factory_3-600w.webp 600w, ../images/factory_3.webp 768w" sizes="(max-width: 768px) 100vw, 600px" decoding="async" alt="Mega Kitchen Detail 2" />
+              </div>
+              <div class="img-frame" style="border-radius:0;">
+                <img width="768" height="1024" src="../images/factory_4.webp" srcset="../images/factory_4-600w.webp 600w, ../images/factory_4.webp 768w" sizes="(max-width: 768px) 100vw, 600px" decoding="async" alt="Mega Kitchen Detail 3" />
+              </div>
+              <div class="img-frame" style="border-radius:0;">
+                <img width="1024" height="768" src="../images/factory_5.webp" srcset="../images/factory_5-600w.webp 600w, ../images/factory_5.webp 1024w" sizes="(max-width: 768px) 100vw, 600px" decoding="async" alt="Mega Kitchen Detail 4" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         06 — EQUIPMENT
+         ============================================================ -->
+    <section class="section-pad theme-paper" style="border-top:1px solid var(--border-light);">
+      <div class="container">
+
+        <div
+          style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:var(--sp-8); flex-wrap:wrap; gap:1.5rem;">
+          <div>
+            <span class="section-tag">06 — EQUIPMENT CATALOGUE</span>
+            <h2 class="editorial" style="font-size:var(--t-3xl);">
+              Precision commercial machinery.
+            </h2>
+          </div>
+          <a href="#demo" aria-disabled="true" class="btn btn--outline" style="color: #131518; border-color: rgba(0, 0, 0, 0.3);">Browse
+            full 500+ catalogue <span class="arrow">→</span></a>
+        </div>
+
+        <div class="cat-grid reveal-on-scroll">
+
+          <!-- Card 1: Coffee -->
+          <a href="#demo" aria-disabled="true" class="cat-card arch-panel arch-card--dark" style="padding:1rem;">
+            <div class="img-frame img-frame--4-3">
+              <img width="1024" height="768" src="../images/factory_6.webp" srcset="../images/factory_6-600w.webp 600w, ../images/factory_6.webp 1024w" sizes="(max-width: 768px) 100vw, 600px" decoding="async" alt="Coffee &amp; Beverage Systems" />
+            </div>
+            <div class="cat-card__body" style="padding:1rem 0 0 0;">
+              <span class="cat-card__title">Coffee &amp; Espresso</span>
+              <span class="cat-card__arrow">EXPLORE →</span>
+            </div>
+          </a>
+
+          <!-- Card 2: Thermal Processing -->
+          <a href="#demo" aria-disabled="true" class="cat-card arch-panel arch-card--dark" style="padding:1rem;">
+            <div class="img-frame img-frame--4-3">
+              <img width="1200" height="896" src="../images/thermal_processing.webp" srcset="../images/thermal_processing-600w.webp 600w, ../images/thermal_processing.webp 1200w" sizes="(max-width: 768px) 100vw, 600px" decoding="async" alt="Thermal Cooking Ranges" />
+            </div>
+            <div class="cat-card__body" style="padding:1rem 0 0 0;">
+              <span class="cat-card__title">Thermal Processing</span>
+              <span class="cat-card__arrow">EXPLORE →</span>
+            </div>
+          </a>
+
+          <!-- Card 3: Cold Storage -->
+          <a href="#demo" aria-disabled="true" class="cat-card arch-panel arch-card--dark" style="padding:1rem;">
+            <div class="img-frame img-frame--4-3">
+              <img width="1200" height="896" src="../images/cold_storage.webp" srcset="../images/cold_storage-600w.webp 600w, ../images/cold_storage.webp 1200w" sizes="(max-width: 768px) 100vw, 600px" decoding="async" alt="Cold Storage &amp; Freezers" />
+            </div>
+            <div class="cat-card__body" style="padding:1rem 0 0 0;">
+              <span class="cat-card__title">Cold Storage</span>
+              <span class="cat-card__arrow">EXPLORE →</span>
+            </div>
+          </a>
+
+          <!-- Card 4: Bakery & Prep -->
+          <a href="#demo" aria-disabled="true" class="cat-card arch-panel arch-card--dark" style="padding:1rem;">
+            <div class="img-frame img-frame--4-3">
+              <img width="1200" height="896" src="../images/bakery_prep.webp" srcset="../images/bakery_prep-600w.webp 600w, ../images/bakery_prep.webp 1200w" sizes="(max-width: 768px) 100vw, 600px" decoding="async" alt="Bakery &amp; Prep Equipment" />
+            </div>
+            <div class="cat-card__body" style="padding:1rem 0 0 0;">
+              <span class="cat-card__title">Bakery &amp; Prep</span>
+              <span class="cat-card__arrow">EXPLORE →</span>
+            </div>
+          </a>
+
+          <!-- Card 5: Warewashing Systems -->
+          <a href="#demo" aria-disabled="true" class="cat-card arch-panel arch-card--dark" style="padding:1rem;">
+            <div class="img-frame img-frame--4-3">
+              <img width="1200" height="896" src="../images/warewashing.webp" srcset="../images/warewashing-600w.webp 600w, ../images/warewashing.webp 1200w" sizes="(max-width: 768px) 100vw, 600px" decoding="async" alt="Warewashing Systems" />
+            </div>
+            <div class="cat-card__body" style="padding:1rem 0 0 0;">
+              <span class="cat-card__title">Warewashing</span>
+              <span class="cat-card__arrow">EXPLORE →</span>
+            </div>
+          </a>
+
+          <!-- Card 6: Stainless Fabrication -->
+          <a href="#demo" aria-disabled="true" class="cat-card arch-panel arch-card--dark"
+            style="padding:1rem;">
+            <div class="img-frame img-frame--4-3">
+              <img width="1200" height="896" src="../images/stainless_fabrication.webp" srcset="../images/stainless_fabrication-600w.webp 600w, ../images/stainless_fabrication.webp 1200w" sizes="(max-width: 768px) 100vw, 600px" decoding="async"
+                alt="Stainless Modular Fabrication" />
+            </div>
+            <div class="cat-card__body" style="padding:1rem 0 0 0;">
+              <span class="cat-card__title">Stainless Fabrication</span>
+              <span class="cat-card__arrow">EXPLORE →</span>
+            </div>
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         07 — AUTHORIZED GLOBAL BRANDS
+         ============================================================ -->
+    <section class="hambach-editorial section-pad theme-charcoal">
+      <div class="container">
+        <div class="grid-12" style="align-items:center;">
+
+          <div class="col-5 reveal-on-scroll">
+            <span class="section-tag">07 — AUTHORIZED GLOBAL BRANDS</span>
+            <h2 class="hambach-editorial__title editorial" style="font-size:var(--t-4xl); margin-bottom:var(--sp-4);">
+              Authorized agent for <em>commercial equipment</em> brands.
+            </h2>
+            <p style="font-size:1.05rem; line-height:1.7; margin-bottom:var(--sp-6);">
+              Sip &amp; Play holds official distribution and warranty rights across Sri Lanka, Maldives, and Thailand
+              for EVEBOT, INNOSONG, T&amp;Z, and LEHEHE. Factory-direct supply, OEM spare parts stock, and certified
+              technical support.
+            </p>
+            <a class="btn btn--primary" href="#demo" aria-disabled="true">Explore Brands →</a>
+          </div>
+
+          <div class="col-7 reveal-on-scroll">
+            <div class="img-frame img-frame--4-3">
+              <img width="768" height="1024" src="../images/factory_1.webp" srcset="../images/factory_1-600w.webp 600w, ../images/factory_1.webp 768w" sizes="(max-width: 768px) 100vw, 600px" decoding="async"
+                alt="Commercial Beverage and Kitchen Machinery" />
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         08 — START YOUR PROJECT
+         ============================================================ -->
+    <section class="section-pad theme-paper" style="border-top:1px solid var(--border-light);">
+      <div class="container">
+        <div class="arch-panel reveal-on-scroll" style="padding:clamp(3rem, 6vw, 6rem); text-align:center;">
+          <span class="section-tag" style="justify-content:center;">08 — START YOUR PROJECT</span>
+          <h2 class="editorial" style="font-size:var(--t-4xl); margin-bottom:var(--sp-4);">
+            Consult with our engineering team.
+          </h2>
+          <p style="font-size:1.1rem; max-width:600px; margin:0 auto var(--sp-8); line-height:1.7;">
+            Receive a comprehensive CAD layout proposal, MEP utility schedule, and factory-direct equipment pricing for
+            your facility.
+          </p>
+          <a href="#demo" aria-disabled="true" class="btn btn--primary">Request a project quote →</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="../script.js" defer></script>
+
+  <!-- DEMO LOCKDOWN & AI CONCIERGE CHATBOT (ONLY ON /demo/) -->
+  <script>
+    // Prevent any navigation clicks inside the duplicated landing page so the client stays on /demo/
+    document.addEventListener('click', function (e) {
+      var mainLink = e.target && typeof e.target.closest === 'function' ? e.target.closest('#mainContent a') : null;
+      if (mainLink) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+    }, true);
+
+    (function initSipAndPlayChatbot() {
+      function mountChatbot() {
+        if (document.getElementById("snpChatRoot")) return;
+
+        const wrapper = document.createElement("div");
+        wrapper.innerHTML = `
+          <style>
+            :root {
+              --snp-paper: #FAF7F2;
+              --snp-paper-alt: #F1ECE3;
+              --snp-espresso: #1A1715;
+              --snp-charcoal: #2C2724;
+              --snp-bronze: #B87D4B;
+              --snp-bronze-hover: #9E683B;
+              --snp-border: rgba(26, 23, 21, 0.12);
+              --snp-shadow: 0 20px 50px rgba(26, 23, 21, 0.18), 0 4px 12px rgba(26, 23, 21, 0.08);
+            }
+            .snp-chat-launcher {
+              position: fixed; bottom: 24px; right: 24px; z-index: 99999;
+              display: flex; align-items: center; gap: 10px;
+              background: var(--snp-espresso); color: var(--snp-paper);
+              border: 1px solid rgba(184, 125, 75, 0.4); border-radius: 999px;
+              padding: 12px 20px 12px 16px; font-family: inherit; font-size: 14px;
+              font-weight: 500; letter-spacing: 0.02em; cursor: pointer;
+              box-shadow: var(--snp-shadow);
+              transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, border-color 0.2s ease;
+            }
+            .snp-chat-launcher:hover {
+              transform: translateY(-2px); border-color: var(--snp-bronze); background: var(--snp-charcoal);
+            }
+            .snp-launcher-dot {
+              width: 8px; height: 8px; border-radius: 50%; background: #22C55E;
+              box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2); animation: snpPulse 2s infinite;
+            }
+            @keyframes snpPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+            .snp-launcher-icon { width: 18px; height: 18px; stroke: var(--snp-bronze); flex-shrink: 0; }
+            .snp-chat-window {
+              position: fixed; bottom: 84px; right: 24px; width: 375px;
+              max-width: calc(100vw - 32px); height: 530px; max-height: calc(100vh - 115px);
+              background: var(--snp-paper); color: var(--snp-espresso);
+              border: 1px solid var(--snp-border); border-radius: 16px;
+              box-shadow: var(--snp-shadow); display: flex; flex-direction: column;
+              overflow: hidden; z-index: 99999; opacity: 0; pointer-events: none;
+              transform: translateY(14px) scale(0.98); transform-origin: bottom right;
+              transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+              font-family: inherit;
+            }
+            .snp-chat-window.is-open { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+            .snp-chat-header {
+              background: var(--snp-espresso); color: var(--snp-paper); padding: 16px 18px;
+              display: flex; align-items: center; justify-content: space-between;
+              border-bottom: 1px solid rgba(184, 125, 75, 0.25);
+            }
+            .snp-header-info { display: flex; align-items: center; gap: 11px; }
+            .snp-header-badge {
+              width: 34px; height: 34px; border-radius: 9px;
+              background: rgba(184, 125, 75, 0.16); border: 1px solid rgba(184, 125, 75, 0.4);
+              display: flex; align-items: center; justify-content: center;
+              color: var(--snp-bronze); font-weight: 600; font-size: 13px;
+            }
+            .snp-header-title { font-size: 14px; font-weight: 600; margin: 0; color: var(--snp-paper); }
+            .snp-header-subtitle { font-size: 11.5px; color: rgba(250, 247, 242, 0.68); margin: 2px 0 0 0; }
+            .snp-close-btn {
+              background: transparent; border: none; color: rgba(250, 247, 242, 0.7);
+              cursor: pointer; padding: 6px; border-radius: 6px; display: flex;
+            }
+            .snp-close-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+            .snp-chat-messages {
+              flex: 1; padding: 16px; overflow-y: auto; display: flex;
+              flex-direction: column; gap: 12px; scroll-behavior: smooth;
+            }
+            .snp-msg {
+              max-width: 84%; padding: 11px 14px; border-radius: 13px;
+              font-size: 13.5px; line-height: 1.5; word-wrap: break-word;
+              animation: snpFadeIn 0.2s ease-out;
+            }
+            @keyframes snpFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+            .snp-msg-bot {
+              align-self: flex-start; background: var(--snp-paper-alt);
+              color: var(--snp-espresso); border: 1px solid var(--snp-border); border-bottom-left-radius: 4px;
+            }
+            .snp-msg-user {
+              align-self: flex-end; background: var(--snp-espresso);
+              color: var(--snp-paper); border-bottom-right-radius: 4px;
+            }
+            .snp-quick-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+            .snp-chip {
+              background: #fff; color: var(--snp-espresso); border: 1px solid var(--snp-border);
+              border-radius: 999px; padding: 6px 11px; font-size: 12px; font-family: inherit;
+              cursor: pointer; transition: all 0.15s ease;
+            }
+            .snp-chip:hover { border-color: var(--snp-bronze); background: var(--snp-espresso); color: var(--snp-paper); }
+            .snp-typing { display: inline-flex; align-items: center; gap: 4px; padding: 12px 15px; }
+            .snp-typing span {
+              width: 6px; height: 6px; background: var(--snp-bronze); border-radius: 50%;
+              animation: snpBounce 1.2s infinite ease-in-out;
+            }
+            .snp-typing span:nth-child(2) { animation-delay: 0.15s; }
+            .snp-typing span:nth-child(3) { animation-delay: 0.3s; }
+            @keyframes snpBounce { 0%, 80%, 100% { transform: scale(0.7); opacity: 0.45; } 40% { transform: scale(1.1); opacity: 1; } }
+            .snp-chat-input-bar {
+              padding: 12px 14px; background: #fff; border-top: 1px solid var(--snp-border);
+              display: flex; align-items: center; gap: 8px;
+            }
+            .snp-chat-input {
+              flex: 1; border: 1px solid var(--snp-border); background: var(--snp-paper);
+              color: var(--snp-espresso); border-radius: 999px; padding: 10px 15px;
+              font-size: 13.5px; font-family: inherit; outline: none;
+            }
+            .snp-chat-input:focus { border-color: var(--snp-bronze); }
+            .snp-send-btn {
+              width: 38px; height: 38px; border-radius: 50%; background: var(--snp-bronze);
+              color: #fff; border: none; display: flex; align-items: center;
+              justify-content: center; cursor: pointer; flex-shrink: 0;
+            }
+            .snp-send-btn:hover:not(:disabled) { background: var(--snp-bronze-hover); }
+            .snp-send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+            @media (max-width: 480px) {
+              .snp-chat-window { right: 12px; bottom: 78px; width: calc(100vw - 24px); height: 72vh; }
+              .snp-chat-launcher { right: 16px; bottom: 16px; padding: 11px 16px; }
+            }
+          </style>
+
+          <div id="snpChatRoot">
+            <button class="snp-chat-launcher" id="snpChatToggle" aria-label="Open Equipment &amp; Kitchen Design Specialist">
+              <span class="snp-launcher-dot"></span>
+              <svg class="snp-launcher-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              <span>Ask Specialist</span>
+            </button>
+
+            <div class="snp-chat-window" id="snpChatWindow" role="dialog" aria-label="Sip &amp; Play AI Concierge">
+              <div class="snp-chat-header">
+                <div class="snp-header-info">
+                  <div class="snp-header-badge">S&amp;P</div>
+                  <div>
+                    <h4 class="snp-header-title">Sip &amp; Play Specialist</h4>
+                    <p class="snp-header-subtitle">Kitchen Design &amp; Commercial Equipment</p>
+                  </div>
+                </div>
+                <button class="snp-close-btn" id="snpChatClose" aria-label="Close chat">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="snp-chat-messages" id="snpChatMessages">
+                <div class="snp-msg snp-msg-bot">
+                  Welcome to Sip &amp; Play. Looking for commercial kitchen design, restaurant equipment, or espresso machines?
+                </div>
+                <div class="snp-quick-chips" id="snpQuickChips">
+                  <button class="snp-chip" data-prompt="Tell me about your Commercial Kitchen Design services.">Kitchen Design</button>
+                  <button class="snp-chip" data-prompt="What commercial espresso machines do you offer?">Espresso Machines</button>
+                  <button class="snp-chip" data-prompt="What partner brands (Evobot, Insong, T&amp;Z) do you carry?">Partner Brands</button>
+                  <button class="snp-chip" data-prompt="How can I request a quote or consultation?">Get a Quote</button>
+                </div>
+              </div>
+
+              <form class="snp-chat-input-bar" id="snpChatForm">
+                <input type="text" class="snp-chat-input" id="snpChatInput" placeholder="Ask about equipment, layout design, brands..." autocomplete="off" required />
+                <button type="submit" class="snp-send-btn" id="snpSendBtn" aria-label="Send message">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        `;
+
+        document.body.appendChild(wrapper);
+
+        const API_URL = "https://sip-and-play-chat-api.ucodelk26.workers.dev";
+        const STORAGE_KEY = "snp_chat_history_v1";
+
+        const toggleBtn = document.getElementById("snpChatToggle");
+        const closeBtn = document.getElementById("snpChatClose");
+        const chatWindow = document.getElementById("snpChatWindow");
+        const messagesEl = document.getElementById("snpChatMessages");
+        const chatForm = document.getElementById("snpChatForm");
+        const chatInput = document.getElementById("snpChatInput");
+        const sendBtn = document.getElementById("snpSendBtn");
+        const quickChips = document.getElementById("snpQuickChips");
+
+        let history = [];
+        try {
+          const saved = sessionStorage.getItem(STORAGE_KEY);
+          if (saved) history = JSON.parse(saved);
+        } catch (e) { }
+
+        function appendMessage(text, sender, scroll = true) {
+          const div = document.createElement("div");
+          div.className = "snp-msg " + (sender === "user" ? "snp-msg-user" : "snp-msg-bot");
+          div.textContent = text;
+          messagesEl.appendChild(div);
+          if (scroll) messagesEl.scrollTop = messagesEl.scrollHeight;
+          return div;
+        }
+
+        function showTyping() {
+          const div = document.createElement("div");
+          div.className = "snp-msg snp-msg-bot snp-typing";
+          div.innerHTML = "<span></span><span></span><span></span>";
+          messagesEl.appendChild(div);
+          messagesEl.scrollTop = messagesEl.scrollHeight;
+          return div;
+        }
+
+        if (history.length) {
+          if (quickChips) quickChips.style.display = "none";
+          history.forEach(item => {
+            const text = item?.parts?.[0]?.text;
+            if (text) appendMessage(text, item.role === "user" ? "user" : "bot", false);
+          });
+        }
+
+        async function sendMessage(userText) {
+          const trimmed = (userText || "").trim();
+          if (!trimmed) return;
+
+          if (quickChips) quickChips.style.display = "none";
+          appendMessage(trimmed, "user");
+          chatInput.value = "";
+          sendBtn.disabled = true;
+
+          history.push({ role: "user", parts: [{ text: trimmed }] });
+          if (history.length > 6) history = history.slice(-6);
+
+          const typingEl = showTyping();
+
+          try {
+            const res = await fetch(API_URL, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ history })
+            });
+            const data = await res.json();
+            typingEl.remove();
+
+            const reply = data?.reply || "Please reach out via our Contact page for direct assistance.";
+            appendMessage(reply, "bot");
+
+            history.push({ role: "model", parts: [{ text: reply }] });
+            try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(history)); } catch (e) { }
+          } catch (err) {
+            typingEl.remove();
+            appendMessage("Connection hiccup—please try again or visit our Contact page.", "bot");
+          } finally {
+            sendBtn.disabled = false;
+            chatInput.focus();
+          }
+        }
+
+        toggleBtn.addEventListener("click", () => {
+          chatWindow.classList.toggle("is-open");
+          if (chatWindow.classList.contains("is-open")) chatInput.focus();
+        });
+
+        closeBtn.addEventListener("click", () => chatWindow.classList.remove("is-open"));
+
+        chatForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          sendMessage(chatInput.value);
+        });
+
+        if (quickChips) {
+          quickChips.addEventListener("click", (e) => {
+            const chip = e.target.closest(".snp-chip");
+            if (chip) sendMessage(chip.getAttribute("data-prompt"));
+          });
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", mountChatbot);
+      } else {
+        mountChatbot();
+      }
+    })();
+  </script>
+</body>
+
+</html>
