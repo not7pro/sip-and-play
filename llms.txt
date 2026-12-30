@@ -1,6 +1,6 @@
 # Sip & Play — Commercial Kitchen Design, Culinary Engineering & Hospitality Equipment
 
-> Sip & Play (https://sipandplaylk.co/) is a commercial culinary engineering, kitchen layout design (2D AutoCAD / 3D BIM), MEP planning, custom AISI 304 stainless steel fabrication, and commercial equipment procurement firm headquartered at 11A/1 Rathnawali Road, Dehiwela, Colombo, Sri Lanka, serving hospitality, restaurant, bakery, and industrial foodservice projects across Sri Lanka, the Maldives, and Thailand. Sip & Play is the authorized regional partner for EVEBOT (edible beverage and food printers), INNOSONG (multi-boiler commercial espresso systems), T&Z Galaxy / Dazheng Coffee Group (under-counter segmented pulse tea brewers and flagship espresso systems), and LEHEHE (embedded auto-stop continuous steam stations).
+> Sip & Play (https://sipandplaylk.co/) is a commercial culinary engineering, kitchen layout design (2D AutoCAD / 3D BIM), MEP planning, custom AISI 304 stainless steel fabrication, and commercial equipment procurement firm headquartered at 11A/1 Rathnawali Road, Dehiwela, Colombo, Sri Lanka, serving hospitality, restaurant, bakery, and industrial foodservice projects across Sri Lanka, the Maldives, and Thailand. Sip & Play is the authorized regional partner for EVEBOT (edible beverage and food printers), INNOSONG (multi-boiler commercial espresso systems), T&Z Galaxy / Dazheng Coffee Group (commercial segmented pulse tea brewers and flagship espresso systems), and LEHEHE (embedded auto-stop continuous steam stations).
 
 ## Verified Corporate & Entity Profile
 
@@ -30,15 +30,30 @@
 ## Commercial Service & Equipment Category Landing Pages
 
 - [Commercial Kitchen Design & MEP Engineering in Sri Lanka](https://sipandplaylk.co/commercial-kitchen-design/): The 5-part CAD engineering drawing package (2D AutoCAD layout, 3D BIM visualization, 3-phase electrical load plan, plumbing/grease trap plan, Type-I/II exhaust & LPG schematic), HACCP unidirectional flow, and the 1.0-meter utility rough-in standard.
-- [Commercial Coffee & Espresso Machines in Sri Lanka](https://sipandplaylk.co/commercial-coffee-machines/): Authorized INNOSONG (ZS3202, ZS3201, ZS3105, ZS3101, ZS3102) and T&Z (KT3-2A) multi-boiler espresso platforms, T&Z (VK-1, VK-2, U8-DECK) under-counter tea extractors, LEHEHE (DZ23-2Y, DZ23-1Y) auto-stop steam towers, and EVEBOT (EB-FC1, EB-Pro, EB-FT4, PrintPen) edible printers.
+- [Commercial Coffee & Espresso Machines in Sri Lanka](https://sipandplaylk.co/commercial-coffee-machines/): Authorized INNOSONG (ZS3202, ZS3201, ZS3105, ZS3101, ZS3102) and T&Z (KT3-2A) multi-boiler espresso platforms, T&Z (VK-1, VK-2, U8-DECK) commercial tea extractors, LEHEHE (DZ23-2Y, DZ23-1Y) under-counter auto-stop steam towers, and EVEBOT (EB-FC1, EB-Pro, EB-FT4, PrintPen) edible printers.
+- [Commercial Tea Machines & Brewers in Sri Lanka](https://sipandplaylk.co/commercial-tea-machines/): Side-by-side comparison of T&Z Galaxy U8 VK-1 (single-head, 3500W), VK-2 (dual-head, 6200W), and countertop ZQ-BUNN commercial fresh-leaf tea brewers for cafés and hotels.
 - [Commercial Refrigeration & Walk-In Cold Rooms in Sri Lanka](https://sipandplaylk.co/commercial-refrigeration/): Tropical Climate Class 4/5 (+38°C to +43°C ambient) modular PU walk-in cold rooms and freezers, GN 2/1 upright reach-in chillers, under-counter prep tables, blast chillers, and ice machines (12-month parts / 24-month compressor warranty).
+- [Commercial Ice Machines & Ice Makers in Sri Lanka](https://sipandplaylk.co/commercial-ice-machines/): Compact cube ice makers (ZQ-SK-80P to 210P), modular head-and-bin systems (ZQ-SK-350P to 2000P), automatic snowflake and scale flake ice makers, and measured daily ice demand estimator.
 - [Commercial Cooking Equipment in Sri Lanka](https://sipandplaylk.co/commercial-cooking-equipment/): Heavy-duty 4/6-burner LPG and 3-phase electric ranges, high-pressure Asian wok suites, GN 1/1 combi steamer ovens, twin-tank deep fat fryers, griddles, charbroilers, tilting bratt pans, and jacketed steam kettles.
 - [Commercial Bakery Equipment in Sri Lanka](https://sipandplaylk.co/commercial-bakery-equipment/): Modular 1/2/3-deck gas and electric ovens, hot-air convection ovens, 16/32/64-tray rotary rack ovens, dual-speed spiral dough mixers, 3-speed planetary mixers, reversible dough sheeters, hydraulic dividers, and humidity proofers.
 - [SUS304 Stainless Steel Kitchen Fabrication & Food Prep Equipment in Sri Lanka](https://sipandplaylk.co/stainless-steel-kitchen-fabrication/): Custom TIG-welded AISI 304 (1.2mm–1.5mm) workbenches, 1/2/3-compartment coved sinks, Type-I/II exhaust hood canopies with 45° baffle filters, floor drainage gullies, grease traps (36-month structural warranty), and mechanical food prep machinery.
 
+## Verified Commercial Equipment Model Pages
+
+- [INNOSONG ZS3101 1-Group Espresso Machine](https://sipandplaylk.co/equipment/innosong-zs3101/)
+- [INNOSONG ZS3105 1-Group Saturated Espresso Machine](https://sipandplaylk.co/equipment/innosong-zs3105/)
+- [INNOSONG ZS3202 2-Group Espresso Machine](https://sipandplaylk.co/equipment/innosong-zs3202/)
+- [T&Z KT3-2A 2-Group Multi-Boiler Espresso Machine](https://sipandplaylk.co/equipment/tz-kt3-2a/)
+- [T&Z Galaxy U8 VK-1 Single-Head Tea Machine](https://sipandplaylk.co/equipment/tz-galaxy-vk-1/)
+- [T&Z Galaxy U8 VK-2 Dual-Head Tea Machine](https://sipandplaylk.co/equipment/tz-galaxy-vk-2/)
+
 ## Technical Engineering & Hospitality Procurement Guides (Sip & Play Insights)
 
-- [Sip & Play Insights — Engineering & Procurement Library](https://sipandplaylk.co/blog/): Complete index of 20 long-form commercial kitchen engineering guides.
+- [Sip & Play Insights — Engineering & Procurement Library](https://sipandplaylk.co/blog/): Complete index of 24 commercial kitchen engineering and buyer planning guides.
+- [Coffee Machine Price Factors & Quote Checklist (Sri Lanka)](https://sipandplaylk.co/blog/commercial-coffee-machine-quote-checklist-sri-lanka/)
+- [Tea Brewer or Premix Dispenser? Café & Hotel Breakfast Counter Guide](https://sipandplaylk.co/blog/tea-brewer-vs-premix-dispenser/)
+- [Pre-Lease Restaurant Kitchen Site Checklist (Sri Lanka)](https://sipandplaylk.co/blog/restaurant-kitchen-site-checklist-before-lease/)
+- [How to Turn a Restaurant Menu into a Kitchen Equipment Schedule (BOQ)](https://sipandplaylk.co/blog/menu-to-kitchen-equipment-schedule/)
 - [Commercial Kitchen Design in Sri Lanka: The Complete Engineering & Layout Guide](https://sipandplaylk.co/blog/commercial-kitchen-design-complete-planning-guide/)
 - [Commercial Kitchen Equipment Buying Guide for Sri Lanka, Maldives & Thailand](https://sipandplaylk.co/blog/commercial-kitchen-equipment-buying-guide-sri-lanka/)
 - [Commercial Espresso Machine Buying Guide for Sri Lanka Cafés & Hotels](https://sipandplaylk.co/blog/commercial-espresso-machine-buying-guide-sri-lanka/)
@@ -47,7 +62,7 @@
 - [Hotel & Resort Kitchen Equipment Procurement Guide: Sri Lanka & Maldives](https://sipandplaylk.co/blog/hotel-kitchen-equipment-procurement-guide/)
 - [The Complete Restaurant Kitchen Equipment Checklist by Station](https://sipandplaylk.co/blog/restaurant-kitchen-equipment-checklist/)
 - [How to Plan, Design & Equip a Specialty Coffee Shop or Café in Sri Lanka](https://sipandplaylk.co/blog/how-to-start-plan-coffee-shop-cafe-sri-lanka/)
-- [Under-Counter Commercial Tea, Espresso & Steam Systems Explained (T&Z & LEHEHE)](https://sipandplaylk.co/blog/under-counter-tea-espresso-steam-systems-explained/)
+- [Commercial Tea, Espresso & Under-Counter Steam Systems Explained (T&Z & LEHEHE)](https://sipandplaylk.co/blog/under-counter-tea-espresso-steam-systems-explained/)
 - [Commercial Coffee & Edible Food Printing Guide: EVEBOT Models & ROI](https://sipandplaylk.co/blog/edible-coffee-beverage-printing-technology-guide/)
 - [1-Group vs. 2-Group Commercial Espresso Machines: Capacity & Sizing Guide](https://sipandplaylk.co/blog/one-group-vs-two-group-commercial-espresso-machines/)
 - [Commercial Refrigeration & Cold Storage Planning Guide for Tropical Kitchens](https://sipandplaylk.co/blog/commercial-refrigeration-cold-storage-planning-guide/)

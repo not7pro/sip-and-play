@@ -5,38 +5,43 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  // 0. Universal Ampersand Normalization
-  // Normalizes the ampersand (&) in headings, display titles, and card headers
-  // across all pages so it always renders with the clean standard modern ampersand.
-  const ampersandTargets = document.querySelectorAll(
-    'h1, h2, h3, h4, h5, h6, .arch-card__title, .legal-section-title, .brand-matrix__label, .cat-card__title, .section-tag, .headline-editorial'
-  );
-  ampersandTargets.forEach((el) => {
-    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
-    const nodesToReplace = [];
-    let node;
-    while ((node = walker.nextNode())) {
-      if (node.parentElement && !node.parentElement.classList.contains('amp') && node.nodeValue && node.nodeValue.includes('&')) {
-        nodesToReplace.push(node);
+  // 0. Universal Ampersand Normalization (deferred to idle; CSS NormalAmpersand @font-face handles first paint)
+  const normalizeAmpersands = () => {
+    const ampersandTargets = document.querySelectorAll(
+      'h1, h2, h3, h4, h5, h6, .arch-card__title, .legal-section-title, .brand-matrix__label, .cat-card__title, .section-tag, .headline-editorial'
+    );
+    ampersandTargets.forEach((el) => {
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
+      const nodesToReplace = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.parentElement && !node.parentElement.classList.contains('amp') && node.nodeValue && node.nodeValue.includes('&')) {
+          nodesToReplace.push(node);
+        }
       }
-    }
-    nodesToReplace.forEach((textNode) => {
-      const parts = textNode.nodeValue.split('&');
-      const fragment = document.createDocumentFragment();
-      parts.forEach((part, index) => {
-        if (index > 0) {
-          const span = document.createElement('span');
-          span.className = 'amp';
-          span.textContent = '&';
-          fragment.appendChild(span);
-        }
-        if (part) {
-          fragment.appendChild(document.createTextNode(part));
-        }
+      nodesToReplace.forEach((textNode) => {
+        const parts = textNode.nodeValue.split('&');
+        const fragment = document.createDocumentFragment();
+        parts.forEach((part, index) => {
+          if (index > 0) {
+            const span = document.createElement('span');
+            span.className = 'amp';
+            span.textContent = '&';
+            fragment.appendChild(span);
+          }
+          if (part) {
+            fragment.appendChild(document.createTextNode(part));
+          }
+        });
+        textNode.parentNode.replaceChild(fragment, textNode);
       });
-      textNode.parentNode.replaceChild(fragment, textNode);
     });
-  });
+  };
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(normalizeAmpersands, { timeout: 1500 });
+  } else {
+    setTimeout(normalizeAmpersands, 250);
+  }
 
   // 1. Hero Entrance Animation Sequence
   const heroSection = document.getElementById('heroSection');
@@ -59,7 +64,6 @@ document.addEventListener('DOMContentLoaded', () => {
     cachedMaxScroll = Math.max(0, document.documentElement.scrollHeight - document.documentElement.clientHeight);
   };
 
-  updateScrollHeight();
   window.addEventListener('resize', updateScrollHeight, { passive: true });
   window.addEventListener('load', updateScrollHeight, { passive: true });
 
@@ -286,13 +290,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
   });
 
-  // 4. Line-by-Line Text Reveals (SplitText alternative)
+  // 4. Line-by-Line Text Reveals (skip above-the-fold H1 so hero LCP renders without DOM teardown or TBT)
   const editorialHeadings = document.querySelectorAll('.editorial');
   editorialHeadings.forEach(heading => {
-    // Basic word split for demo purposes. In production, a proper line-splitter like GSAP SplitText is preferred.
+    if (heading.tagName === 'H1') return;
     const text = heading.innerHTML;
     if (!text.includes('<span class="split-word">')) {
-      // We only split if not already split
       const words = text.split(/(<[^>]+>|\s+)/).filter(Boolean);
       let newHTML = '';
       let delay = 0;
@@ -342,50 +345,108 @@ document.addEventListener('DOMContentLoaded', () => {
   const contactForm = document.getElementById('contactForm');
   if (contactForm) {
     const urlParams = new URLSearchParams(window.location.search);
-    const itemParam = (urlParams.get('item') || '').trim();
-    const brandParam = (urlParams.get('brand') || '').trim();
-    const serviceParam = (urlParams.get('service') || '').trim().toLowerCase();
+    const sanitizeParamText = (val) => String(val || '').replace(/[\r\n<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
+    const itemParam = sanitizeParamText(urlParams.get('item'));
+    const brandParam = sanitizeParamText(urlParams.get('brand'));
+    const serviceParam = sanitizeParamText(urlParams.get('service')).toLowerCase();
     const scopeSelect = contactForm.querySelector('select[name="scope"]');
     const detailsTextarea = contactForm.querySelector('textarea[name="details"]');
+    const selectionBanner = document.getElementById('quoteSelectionBanner');
+    const selectionText = document.getElementById('quoteSelectionText');
+    const selectionClear = document.getElementById('quoteSelectionClear');
 
-    if (brandParam && scopeSelect) {
+    function selectScopeOption(substring) {
+      if (!scopeSelect || !substring) return;
       for (let i = 0; i < scopeSelect.options.length; i++) {
-        if (scopeSelect.options[i].value.includes('Authorized Brand') || scopeSelect.options[i].text.includes('Authorized Brand')) {
+        if (scopeSelect.options[i].value.includes(substring) || scopeSelect.options[i].text.includes(substring)) {
           scopeSelect.selectedIndex = i;
           break;
         }
       }
-      if (detailsTextarea && !detailsTextarea.value) {
-        detailsTextarea.value = `Inquiring about Authorized Brand Equipment: ${brandParam}\n`;
+    }
+
+    function showSelectionSummary(label) {
+      if (selectionBanner && selectionText && label) {
+        selectionText.textContent = label;
+        selectionBanner.hidden = false;
       }
+    }
+
+    // Check for locally prepared brief draft (kept in sessionStorage so notes never leak into URLs)
+    let briefDraftText = '';
+    let briefDraftScope = '';
+    try {
+      briefDraftText = sessionStorage.getItem('sip_kitchen_brief_draft') || '';
+      briefDraftScope = sessionStorage.getItem('sip_kitchen_brief_scope') || '';
+      if (briefDraftText) {
+        sessionStorage.removeItem('sip_kitchen_brief_draft');
+        sessionStorage.removeItem('sip_kitchen_brief_scope');
+      }
+    } catch (e) { }
+
+    if (briefDraftText) {
+      selectScopeOption(briefDraftScope || 'Layout Planning');
+      if (detailsTextarea) detailsTextarea.value = briefDraftText;
+      showSelectionSummary('Loaded your locally prepared brief below — review or edit before opening WhatsApp.');
+    } else if (brandParam && scopeSelect) {
+      selectScopeOption('Authorized Brand');
+      if (detailsTextarea && !detailsTextarea.value) {
+        detailsTextarea.value = `Inquiring about specific brand/model: ${brandParam}\n• Quantity:\n• Daily cup / order volume:\n• Delivery location in Sri Lanka:\n`;
+      }
+      showSelectionSummary(`Selected brand / model: ${brandParam}`);
     } else if (itemParam && scopeSelect) {
-      for (let i = 0; i < scopeSelect.options.length; i++) {
-        if (scopeSelect.options[i].value.includes('Equipment Sourcing') || scopeSelect.options[i].text.includes('Equipment Sourcing')) {
-          scopeSelect.selectedIndex = i;
-          break;
-        }
-      }
+      selectScopeOption('Equipment Sourcing');
       if (detailsTextarea && !detailsTextarea.value) {
-        detailsTextarea.value = `Requesting commercial quotation & specification sheet for unit: ${itemParam}\n`;
+        detailsTextarea.value = `Requesting commercial quotation & specification sheet for SKU/unit: ${itemParam}\n• Quantity:\n• Venue type & city in Sri Lanka:\n• Confirm inclusions (delivery / installation / filtration / AVR):\n`;
       }
+      showSelectionSummary(`Selected equipment SKU: ${itemParam}`);
     } else if (serviceParam && scopeSelect) {
-      const targetMatch =
-        serviceParam === 'kitchen-design' || serviceParam === 'design' ? 'Layout Planning' :
-        serviceParam === 'turnkey' ? 'Turnkey Design' :
-        serviceParam === 'interiors' ? 'Restaurant Interiors' :
-        serviceParam === 'cloud-kitchen' ? 'Cloud Kitchen' :
-        serviceParam === 'single-machine' ? 'Equipment Sourcing' : '';
-      if (targetMatch) {
-        for (let i = 0; i < scopeSelect.options.length; i++) {
-          if (scopeSelect.options[i].value.includes(targetMatch) || scopeSelect.options[i].text.includes(targetMatch)) {
-            scopeSelect.selectedIndex = i;
-            break;
-          }
+      if (serviceParam === 'tea-machine' || serviceParam === 'tea-help') {
+        selectScopeOption('Commercial Tea Machine');
+        if (detailsTextarea && !detailsTextarea.value) {
+          detailsTextarea.value = 'Help me choose a commercial tea machine (undecided on model):\n• Tea menu (loose leaf / iced / milk tea):\n• Peak simultaneous orders:\n• Counter space & water/power access:\n• Location in Sri Lanka:\n';
+        }
+        showSelectionSummary('Scope: Commercial Tea Machine Enquiry (Help me choose — no model locked)');
+      } else if (serviceParam === 'coffee-machine' || serviceParam === 'coffee-station') {
+        selectScopeOption('Commercial Coffee');
+        const isStation = serviceParam === 'coffee-station';
+        if (detailsTextarea && !detailsTextarea.value) {
+          detailsTextarea.value = isStation
+            ? 'Requesting a complete commercial coffee station quote (machine + grinder/filtration/AVR scope to confirm):\n• Venue type & peak cups/hour:\n• Preferred group size (1-group / 2-group / help me choose):\n• Counter space & electrical supply:\n• Location in Sri Lanka:\n'
+            : 'Requesting a commercial coffee / espresso machine quote:\n• Venue type & daily cup volume:\n• Machine-only or complete station scope:\n• Preferred model (or help me choose):\n• Location in Sri Lanka:\n';
+        }
+        showSelectionSummary(isStation ? 'Scope: Complete Coffee Station Quote' : 'Scope: Commercial Coffee & Espresso Machine Quote');
+      } else if (serviceParam === 'kitchen-design' || serviceParam === 'design') {
+        selectScopeOption('Layout Planning');
+        if (detailsTextarea && !detailsTextarea.value) {
+          detailsTextarea.value = 'Requesting a commercial kitchen design & layout consultation:\n• Venue type & location:\n• Floor dimensions / plan status:\n• Menu & peak covers:\n• Target timeline:\n';
+        }
+        showSelectionSummary('Scope: Commercial Kitchen Layout Planning (2D/3D CAD)');
+      } else if (serviceParam === 'turnkey') {
+        selectScopeOption('Turnkey Design');
+        showSelectionSummary('Scope: Full Commercial Kitchen Turnkey Design & Build');
+      } else if (serviceParam === 'interiors') {
+        selectScopeOption('Restaurant Interiors');
+        showSelectionSummary('Scope: Restaurant Interiors & Front-of-House Pass');
+      } else if (serviceParam === 'cloud-kitchen') {
+        selectScopeOption('Cloud Kitchen');
+        showSelectionSummary('Scope: Cloud Kitchen Expansion / Production Plant');
+      } else if (serviceParam === 'single-machine' || serviceParam === 'ice-machine') {
+        selectScopeOption('Equipment Sourcing');
+        if (serviceParam === 'ice-machine' && detailsTextarea && !detailsTextarea.value) {
+          detailsTextarea.value = 'Requesting a commercial ice machine quotation:\n• Ice format needed (cube / flake / bar ice):\n• Measured daily ice use (kg/day):\n• Water inlet & floor drain availability:\n• Location in Sri Lanka:\n';
+          showSelectionSummary('Scope: Commercial Ice Machine Quotation');
+        } else {
+          showSelectionSummary('Scope: Single Commercial Machine / Equipment Quote');
         }
       }
-      if (detailsTextarea && !detailsTextarea.value && (serviceParam === 'kitchen-design' || serviceParam === 'design')) {
-        detailsTextarea.value = 'Requesting a commercial kitchen design & layout consultation:\n• Venue type & location:\n• Floor dimensions / plan status:\n• Menu & peak covers:\n• Target timeline:\n';
-      }
+    }
+
+    if (selectionClear) {
+      selectionClear.addEventListener('click', () => {
+        if (selectionBanner) selectionBanner.hidden = true;
+        if (scopeSelect) scopeSelect.focus();
+      });
     }
 
     // Contact page quick-path buttons (Single Machine vs Full Kitchen Project)
@@ -393,16 +454,11 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.addEventListener('click', () => {
         const mode = btn.getAttribute('data-quote-mode');
         if (!scopeSelect) return;
-        const matchStr = mode === 'single-machine' ? 'Authorized Brand' : 'Full Commercial Kitchen';
-        for (let i = 0; i < scopeSelect.options.length; i++) {
-          if (scopeSelect.options[i].text.includes(matchStr)) {
-            scopeSelect.selectedIndex = i;
-            break;
-          }
-        }
+        const matchStr = mode === 'single-machine' ? 'Equipment Sourcing' : 'Full Commercial Kitchen';
+        selectScopeOption(matchStr);
         if (detailsTextarea) {
           detailsTextarea.placeholder = mode === 'single-machine'
-            ? 'Share model/SKU (e.g. INNOSONG ZS3202, T&Z VK-1/VK-2), quantity, daily cup/order volume, and Sri Lanka delivery location...'
+            ? 'Share model/SKU (e.g. INNOSONG ZS3202, T&Z VK-1/VK-2, ice maker), quantity, daily volume, and Sri Lanka delivery location...'
             : 'Share venue type, floor dimensions or DWG/PDF plan, menu, peak covers, utilities (gas/3-phase), location, and timeline...';
           detailsTextarea.focus();
         }
@@ -412,6 +468,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const ALLOWED_SCOPES = new Set([
       'Full Commercial Kitchen Turnkey Design & Build',
       'Commercial Kitchen Layout Planning (2D/3D CAD)',
+      'Commercial Equipment Sourcing & Itemised Quote',
+      'Commercial Coffee & Espresso Machine Quote',
+      'Commercial Tea Machine Enquiry (Help Me Choose)',
       '500+ Item Equipment Sourcing & Procurement',
       'Authorized Brand Equipment (EVEBOT / INNOSONG / T&Z / LEHEHE)',
       'Restaurant Interiors & Front-of-House Pass',
@@ -649,6 +708,19 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (p.includes('/stainless-steel-kitchen-fabrication')) {
       pageType = 'commercial_landing_page';
       contentCategory = 'stainless_steel_fabrication';
+    } else if (p.includes('/commercial-ice-machines')) {
+      pageType = 'commercial_landing_page';
+      contentCategory = 'commercial_ice_machines';
+    } else if (p.includes('/equipment/')) {
+      const afterEq = p.split('/equipment/')[1] || '';
+      const eqSlug = afterEq.replace(/index\.html$/, '').replace(/\/+$/, '');
+      if (eqSlug) {
+        pageType = 'equipment_model_detail';
+        contentCategory = eqSlug;
+      } else {
+        pageType = 'equipment_catalogue';
+        contentCategory = 'commercial_equipment';
+      }
     } else if (p.includes('/equipment')) {
       pageType = 'equipment_catalogue';
       contentCategory = 'commercial_equipment';
@@ -786,6 +858,18 @@ document.addEventListener('DOMContentLoaded', () => {
         content_category: 'commercial_equipment',
         equipment_category: initCat,
         brand_name: initBrand
+      });
+    } else if (ctx.pageType === 'equipment_model_detail') {
+      const modelEl = document.querySelector('[data-model-sku]');
+      const skuAttr = modelEl ? modelEl.getAttribute('data-model-sku') : ctx.contentCategory;
+      const brandAttr = modelEl ? modelEl.getAttribute('data-model-brand') : undefined;
+      const catAttr = modelEl ? modelEl.getAttribute('data-model-category') : 'commercial_equipment';
+      trackEvent('equipment_view', {
+        page_type: 'equipment_model_detail',
+        content_category: 'verified_model_page',
+        equipment_category: catAttr,
+        equipment_name: skuAttr,
+        brand_name: brandAttr
       });
     } else if (ctx.pageType === 'blog_article') {
       trackEvent('blog_article_view', {

@@ -11,6 +11,8 @@
   <link rel="icon" type="image/png" href="/images/favicon/favicon-192.png" />
   <link rel="apple-touch-icon" href="/images/favicon/favicon-192.png" />
   <link rel="stylesheet" href="../style.css" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-normal-latin.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/playfair-display-normal-latin.woff2" crossorigin />
   <style>
     .rfq-dark-card {
       background-color: var(--ink-deep) !important;
@@ -76,11 +78,6 @@
       color: #000000 !important;
     }
   </style>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
-    rel="stylesheet" />
 
   <!-- Standard SEO Meta Tags -->
   <meta property="og:site_name" content="Sip &amp; Play" />
@@ -311,9 +308,14 @@
                 Request a project quotation.
               </h2>
 
-              <div role="group" aria-label="Select enquiry path" style="display:flex; flex-wrap:wrap; gap:0.65rem; margin-bottom:var(--sp-6);">
+              <div role="group" aria-label="Select enquiry path" style="display:flex; flex-wrap:wrap; gap:0.65rem; margin-bottom:var(--sp-4);">
                 <button type="button" data-quote-mode="single-machine" class="btn btn--outline-light" style="padding:0.55rem 0.95rem; font-size:0.78rem; border-color:rgba(212,163,115,0.55); color:var(--accent-brand);">Single Machine / Coffee &amp; Tea Quote</button>
                 <button type="button" data-quote-mode="full-kitchen" class="btn btn--outline-light" style="padding:0.55rem 0.95rem; font-size:0.78rem; border-color:rgba(255,255,255,0.28); color:var(--paper-ivory);">Full Commercial Kitchen Project</button>
+              </div>
+
+              <div id="quoteSelectionBanner" hidden style="padding:0.85rem 1rem; margin-bottom:var(--sp-4); border:1px solid rgba(212,163,115,0.45); background:rgba(212,163,115,0.08); display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+                <span id="quoteSelectionText" style="font-size:0.86rem; color:var(--paper-ivory); line-height:1.45;"></span>
+                <button type="button" id="quoteSelectionClear" style="font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent-brand); border:1px solid rgba(212,163,115,0.45); padding:0.3rem 0.65rem; cursor:pointer; background:transparent;">Change Scope ×</button>
               </div>
 
               <form id="contactForm" method="POST"
@@ -356,7 +358,11 @@
                       Build</option>
                     <option style="background:#14171d; color:#ffffff;">Commercial Kitchen Layout Planning (2D/3D CAD)
                     </option>
-                    <option style="background:#14171d; color:#ffffff;">500+ Item Equipment Sourcing &amp; Procurement
+                    <option style="background:#14171d; color:#ffffff;">Commercial Equipment Sourcing &amp; Itemised
+                      Quote</option>
+                    <option style="background:#14171d; color:#ffffff;">Commercial Coffee &amp; Espresso Machine Quote
+                    </option>
+                    <option style="background:#14171d; color:#ffffff;">Commercial Tea Machine Enquiry (Help Me Choose)
                     </option>
                     <option style="background:#14171d; color:#ffffff;">Authorized Brand Equipment (EVEBOT / INNOSONG /
                       T&amp;Z / LEHEHE)</option>
@@ -378,8 +384,11 @@
 
                 <button type="submit" class="btn btn--primary"
                   style="justify-content:center; padding:1.15rem; width:100%; margin-top:var(--sp-2); border-color: rgba(255,255,255,0.5); color: #ffffff; background: transparent;">
-                  Submit Project Specification Request →
+                  Prepare &amp; Open WhatsApp Quotation →
                 </button>
+                <p style="font-size:0.78rem; color:var(--stone-mid); margin:0; line-height:1.5;">
+                  Opens our official WhatsApp quotation desk (+94 702 700 500) with your formatted specification. Your enquiry is sent once you confirm Send in WhatsApp, or email <a href="mailto:info@sipandplay.lk" style="color:var(--accent-brand); text-decoration:underline;">info@sipandplay.lk</a> directly.
+                </p>
               </form>
             </div>
           </div>
@@ -413,8 +422,10 @@
         <div class="footer-col">
           <h5 class="footer-title">Equipment</h5>
           <a href="../commercial-coffee-machines/">Coffee &amp; Espresso</a>
+          <a href="../commercial-tea-machines/">Commercial Tea Machines</a>
           <a href="../commercial-cooking-equipment/">Cooking</a>
           <a href="../commercial-refrigeration/">Refrigeration</a>
+          <a href="../commercial-ice-machines/">Commercial Ice Machines</a>
           <a href="../commercial-bakery-equipment/">Bakery</a>
           <a href="../stainless-steel-kitchen-fabrication/">Stainless Steel Fabrication</a>
           <a href="../equipment/">Full Catalogue</a>

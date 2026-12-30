@@ -11,11 +11,8 @@
   <link rel="icon" type="image/png" href="/images/favicon/favicon-192.png" />
   <link rel="apple-touch-icon" href="/images/favicon/favicon-192.png" />
   <link rel="stylesheet" href="../style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
-    rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-normal-latin.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/playfair-display-normal-latin.woff2" crossorigin />
 
   <meta property="og:site_name" content="Sip &amp; Play" />
   <meta property="og:locale" content="en_US" />
@@ -117,7 +114,7 @@
     ]
   }
   </script>
-  <script src="../analytics-init.js"></script>
+  <script src="../analytics-init.js" defer></script>
 </head>
 
 <body class="theme-paper">
@@ -183,7 +180,7 @@
         </h1>
         <p style="font-size:var(--t-xl); line-height:1.7; max-width:820px; font-weight:300; margin-bottom:var(--sp-6);">
           We translate architectural floor shells and culinary concepts into millimeter-accurate 2D AutoCAD equipment
-          schedules, 3D spatial visualizations, and coordinated electrical, plumbing, gas, and exhaust MEP rough-in drawings across Sri Lanka, the Maldives, and Thailand.
+          schedules, 3D spatial visualizations, and coordinated mechanical, electrical and plumbing (MEP) rough-in drawings—covering electrical loads, water supply, drainage, gas, and exhaust ventilation across Sri Lanka, the Maldives, and Thailand.
         </p>
         <div style="display:flex; flex-wrap:wrap; gap:0.85rem; align-items:center;">
           <a href="../contact/?service=kitchen-design#quote" class="btn-premium btn-premium--primary">Request a Kitchen Design Consultation <span class="arrow-icon">→</span></a>
@@ -268,8 +265,33 @@
                   </table>
                 </div>
                 <p>
-                  Read our comprehensive engineering pillar guide: <a href="../blog/commercial-kitchen-design-complete-planning-guide/">Commercial Kitchen Design in Sri Lanka: The Complete Engineering &amp; Layout Guide</a>.
+                  Read our comprehensive engineering pillar guide: <a href="../blog/commercial-kitchen-design-complete-planning-guide/">Commercial Kitchen Design in Sri Lanka: The Complete Engineering &amp; Layout Guide</a> or run our pre-lease walk-through before signing a site: <a href="../blog/restaurant-kitchen-site-checklist-before-lease/">Before You Lease a Restaurant in Sri Lanka: Site Inspection Checklist</a>.
                 </p>
+
+                <h3 style="font-size:1.25rem; margin-top:2rem; margin-bottom:0.75rem;">Two Engagement Paths &amp; Site-Work Responsibilities</h3>
+                <div class="legal-table-container">
+                  <table class="legal-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Engagement Path</th>
+                        <th scope="col">Sip &amp; Play Deliverables</th>
+                        <th scope="col">Client &amp; Site Contractor Responsibilities</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row"><strong>Path 1: Standalone Design &amp; MEP Package</strong></th>
+                        <td>Menu &amp; capacity briefing, 2D AutoCAD layout, 3D spatial views, equipment BOQ schedule, and MEP rough-in coordinate drawings.</td>
+                        <td>Architectural floor plan/site access, civil floor slab/tiling, licensed electrical/plumbing/gas rough-in, and municipal/CEA/Fire approvals.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row"><strong>Path 2: Full Supply &amp; Installation</strong></th>
+                        <td>Everything in Path 1 plus factory-direct equipment procurement, custom stainless fabrication, delivery coordination, equipment placement, and commissioning.</td>
+                        <td>Site readiness (utilities terminated to drawing coordinates), lift/corridor delivery access, and third-party civil/structural works confirmed in writing.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </section>
 
@@ -294,21 +316,90 @@
             </section>
 
             <section id="sec-brief" class="legal-section">
-              <span class="legal-section-tag">04 / PROJECT BRIEF &amp; QUOTATION FACTORS</span>
-              <h2 class="legal-section-title">What to Share for a Commercial Kitchen Design Consultation</h2>
+              <span class="legal-section-tag">04 / INTERACTIVE PROJECT BRIEF BUILDER</span>
+              <h2 class="legal-section-title">Build, Print, or Copy Your Commercial Kitchen Brief</h2>
               <div class="legal-prose">
                 <p>
-                  Commercial kitchen project quotations depend on three linked variables: spatial layout complexity (single-line caf&eacute; vs. multi-zone hotel commissary), the equipment bill of quantities (standard units vs. custom AISI 304 fabrication), and site installation scope (MEP coordination, exhaust ducting, and commissioning). Sharing the brief below lets our engineers scope your project accurately from day one:
+                  Commercial kitchen project quotations depend on spatial layout complexity, your equipment bill of quantities, and site installation scope. Complete the local worksheet below to generate an editable plain-text brief you can copy, print, or carry straight into our quotation form—nothing entered here is stored on a server or added to a public URL.
                 </p>
+
+                <div class="arch-panel" id="kitchenBriefBuilder" style="padding:1.5rem; margin-bottom:1.5rem;">
+                  <div class="grid-12" style="gap:1rem;">
+                    <div class="col-6">
+                      <label for="kbVenue" style="display:block; font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.35rem;">Venue Type</label>
+                      <input id="kbVenue" type="text" placeholder="e.g. Casual restaurant, boutique hotel, bakery café" style="width:100%; padding:0.7rem 0.85rem; border:1px solid var(--border-light-hover); background:#fff; font-size:0.9rem;" />
+                    </div>
+                    <div class="col-6">
+                      <label for="kbLocation" style="display:block; font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.35rem;">Site Location (City / District)</label>
+                      <input id="kbLocation" type="text" placeholder="e.g. Colombo 03, Kandy, Galle, Negombo" style="width:100%; padding:0.7rem 0.85rem; border:1px solid var(--border-light-hover); background:#fff; font-size:0.9rem;" />
+                    </div>
+                    <div class="col-6">
+                      <label for="kbMenu" style="display:block; font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.35rem;">Primary Menu / Cuisine</label>
+                      <input id="kbMenu" type="text" placeholder="e.g. Sri Lankan + Asian wok, wood-fired pizza, specialty coffee" style="width:100%; padding:0.7rem 0.85rem; border:1px solid var(--border-light-hover); background:#fff; font-size:0.9rem;" />
+                    </div>
+                    <div class="col-6">
+                      <label for="kbCovers" style="display:block; font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.35rem;">Peak Covers / Daily Volume</label>
+                      <input id="kbCovers" type="text" placeholder="e.g. 80 seats, 120 peak dinner covers / day" style="width:100%; padding:0.7rem 0.85rem; border:1px solid var(--border-light-hover); background:#fff; font-size:0.9rem;" />
+                    </div>
+                    <div class="col-6">
+                      <label for="kbService" style="display:block; font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.35rem;">Service Format</label>
+                      <select id="kbService" style="width:100%; padding:0.7rem 0.85rem; border:1px solid var(--border-light-hover); background:#fff; font-size:0.9rem;">
+                        <option value="À la carte dine-in">À la carte dine-in</option>
+                        <option value="Hotel buffet + à la carte">Hotel buffet + à la carte</option>
+                        <option value="Counter-service café / bakery">Counter-service café / bakery</option>
+                        <option value="Cloud kitchen / delivery-only">Cloud kitchen / delivery-only</option>
+                        <option value="Central production / commissary">Central production / commissary</option>
+                      </select>
+                    </div>
+                    <div class="col-6">
+                      <label for="kbPlan" style="display:block; font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.35rem;">Floor Plan Availability</label>
+                      <select id="kbPlan" style="width:100%; padding:0.7rem 0.85rem; border:1px solid var(--border-light-hover); background:#fff; font-size:0.9rem;">
+                        <option value="AutoCAD DWG / PDF floor plan ready">AutoCAD DWG / PDF floor plan ready</option>
+                        <option value="Rough hand measurements only">Rough hand measurements only</option>
+                        <option value="Pre-lease site visit needed">Pre-lease site visit needed</option>
+                      </select>
+                    </div>
+                    <div class="col-6">
+                      <label for="kbConstraints" style="display:block; font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.35rem;">Utility / Structural Constraints</label>
+                      <input id="kbConstraints" type="text" placeholder="e.g. Single-phase only, low ceiling, no external exhaust shaft" style="width:100%; padding:0.7rem 0.85rem; border:1px solid var(--border-light-hover); background:#fff; font-size:0.9rem;" />
+                    </div>
+                    <div class="col-6">
+                      <label for="kbAccess" style="display:block; font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.35rem;">Delivery Access (Doors / Stairs / Lift)</label>
+                      <input id="kbAccess" type="text" placeholder="e.g. Ground floor double doors / 2nd floor service lift" style="width:100%; padding:0.7rem 0.85rem; border:1px solid var(--border-light-hover); background:#fff; font-size:0.9rem;" />
+                    </div>
+                    <div class="col-6">
+                      <label for="kbWindow" style="display:block; font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.35rem;">Target Opening Window</label>
+                      <input id="kbWindow" type="text" placeholder="e.g. Q2 2027 (4 months from now)" style="width:100%; padding:0.7rem 0.85rem; border:1px solid var(--border-light-hover); background:#fff; font-size:0.9rem;" />
+                    </div>
+                    <div class="col-6">
+                      <label for="kbBudget" style="display:block; font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.35rem;">Optional Budget / Scope Preference</label>
+                      <input id="kbBudget" type="text" placeholder="Optional — e.g. Standalone design vs. turnkey supply" style="width:100%; padding:0.7rem 0.85rem; border:1px solid var(--border-light-hover); background:#fff; font-size:0.9rem;" />
+                    </div>
+                  </div>
+
+                  <div style="margin-top:1.25rem;">
+                    <label for="kbPreview" style="display:block; font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.35rem;">Editable Plain-Text Project Brief</label>
+                    <textarea id="kbPreview" rows="8" style="width:100%; padding:0.85rem; border:1px solid var(--border-light-hover); background:var(--paper-warm); font-family:var(--font-mono); font-size:0.82rem; line-height:1.55; resize:vertical;"></textarea>
+                  </div>
+
+                  <div style="display:flex; flex-wrap:wrap; gap:0.65rem; margin-top:1rem; align-items:center;">
+                    <button type="button" id="kbSendToForm" class="btn btn--primary" style="padding:0.65rem 1.1rem; font-size:0.82rem;">Carry Brief to Quotation Form →</button>
+                    <button type="button" id="kbCopyBtn" class="btn btn--outline" style="padding:0.65rem 1rem; font-size:0.82rem;">Copy Plain Text</button>
+                    <button type="button" id="kbPrintBtn" class="btn btn--outline" style="padding:0.65rem 1rem; font-size:0.82rem;">Print Brief</button>
+                    <span id="kbFeedback" aria-live="polite" style="font-family:var(--font-mono); font-size:0.75rem; color:var(--accent-brand);"></span>
+                  </div>
+                </div>
+
+                <h3 style="font-size:1.1rem; margin-bottom:0.65rem;">Offline / No-Script Project Brief Checklist</h3>
                 <ul class="article-checklist">
-                  <li><strong>Venue Type &amp; Location:</strong> Restaurant, hotel, resort, caf&eacute;, bakery, or cloud kitchen, plus city/district in Sri Lanka (or regional Maldives/Thailand site).</li>
-                  <li><strong>Floor Plan or Site Dimensions:</strong> Existing DWG/PDF architectural plan or rough length &times; width &times; ceiling height measurements.</li>
-                  <li><strong>Menu &amp; Peak Covers:</strong> Primary cuisine style (e.g., Sri Lankan/Asian wok, Western grill, bakery, specialty coffee) and expected peak-hour covers or daily meal volume.</li>
-                  <li><strong>Available Site Utilities:</strong> Single-phase vs. 3-phase (400V) electrical supply, LPG manifold feasibility, potable water pressure, and drainage discharge path.</li>
-                  <li><strong>Timeline &amp; Budget Range (if known):</strong> Target opening date and whether you are budgeting for standalone CAD/MEP design or turnkey equipment supply and installation.</li>
+                  <li><strong>Venue, Service Format &amp; Location:</strong> Restaurant, hotel, resort, caf&eacute;, bakery, or cloud kitchen; service style; and Sri Lanka city/district.</li>
+                  <li><strong>Floor Plan &amp; Delivery Access:</strong> DWG/PDF architectural plan or dimensions (L &times; W &times; ceiling height), plus doorway, corridor, stair, or service-lift clearance.</li>
+                  <li><strong>Menu &amp; Peak Covers:</strong> Cuisine stations and busiest-hour covers or daily meal volume.</li>
+                  <li><strong>Site Utilities &amp; Constraints:</strong> Single-phase vs. 3-phase (400V) supply, LPG manifold feasibility, potable water pressure, exhaust shaft route, and drainage discharge path.</li>
+                  <li><strong>Opening Window &amp; Optional Budget:</strong> Target handover month and whether you need Path 1 (Design &amp; MEP) or Path 2 (Full Supply &amp; Installation).</li>
                 </ul>
                 <p>
-                  Ready to share your floor plan? <a href="../contact/?service=kitchen-design#quote" style="font-weight:600; text-decoration:underline;">Request a kitchen design consultation →</a>
+                  Ready to share your floor plan directly? <a href="../contact/?service=kitchen-design#quote" style="font-weight:600; text-decoration:underline;">Request a kitchen design consultation →</a>
                 </p>
               </div>
             </section>
@@ -402,8 +493,10 @@
         <div class="footer-col">
           <h5 class="footer-title">Equipment</h5>
           <a href="../commercial-coffee-machines/">Coffee &amp; Espresso</a>
+          <a href="../commercial-tea-machines/">Commercial Tea Machines</a>
           <a href="../commercial-cooking-equipment/">Cooking Equipment</a>
           <a href="../commercial-refrigeration/">Refrigeration</a>
+          <a href="../commercial-ice-machines/">Commercial Ice Machines</a>
           <a href="../commercial-bakery-equipment/">Bakery Equipment</a>
           <a href="../stainless-steel-kitchen-fabrication/">Stainless Fabrication</a>
           <a href="../equipment/">Full Catalogue</a>
@@ -435,6 +528,93 @@
   </footer>
 
   <script src="../script.js" defer></script>
+  <script>
+    (function () {
+      var fields = {
+        venue: document.getElementById('kbVenue'),
+        location: document.getElementById('kbLocation'),
+        menu: document.getElementById('kbMenu'),
+        covers: document.getElementById('kbCovers'),
+        service: document.getElementById('kbService'),
+        plan: document.getElementById('kbPlan'),
+        constraints: document.getElementById('kbConstraints'),
+        access: document.getElementById('kbAccess'),
+        window: document.getElementById('kbWindow'),
+        budget: document.getElementById('kbBudget')
+      };
+      var preview = document.getElementById('kbPreview');
+      var sendBtn = document.getElementById('kbSendToForm');
+      var copyBtn = document.getElementById('kbCopyBtn');
+      var printBtn = document.getElementById('kbPrintBtn');
+      var feedback = document.getElementById('kbFeedback');
+      if (!preview) return;
+
+      var userEdited = false;
+
+      function buildText() {
+        var v = function (el, fb) { return (el && el.value.trim()) ? el.value.trim() : fb; };
+        return [
+          'COMMERCIAL KITCHEN DESIGN BRIEF (SIP & PLAY)',
+          '• Venue Type: ' + v(fields.venue, '[To confirm]'),
+          '• Site Location: ' + v(fields.location, '[To confirm]'),
+          '• Primary Menu / Cuisine: ' + v(fields.menu, '[To confirm]'),
+          '• Peak Covers / Daily Volume: ' + v(fields.covers, '[To confirm]'),
+          '• Service Format: ' + v(fields.service, '[To confirm]'),
+          '• Floor Plan Availability: ' + v(fields.plan, '[To confirm]'),
+          '• Utility / Structural Constraints: ' + v(fields.constraints, '[None noted / confirm on site]'),
+          '• Delivery Access (Doors / Stairs / Lift): ' + v(fields.access, '[To measure on site]'),
+          '• Target Opening Window: ' + v(fields.window, '[To confirm]'),
+          '• Optional Budget / Scope Note: ' + v(fields.budget, '[Optional]')
+        ].join('\n');
+      }
+
+      function syncPreview() {
+        if (!userEdited) preview.value = buildText();
+      }
+
+      Object.keys(fields).forEach(function (k) {
+        if (!fields[k]) return;
+        fields[k].addEventListener('input', function () { userEdited = false; syncPreview(); });
+        fields[k].addEventListener('change', function () { userEdited = false; syncPreview(); });
+      });
+
+      preview.addEventListener('input', function () { userEdited = true; });
+      syncPreview();
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var txt = preview.value;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () {
+              if (feedback) feedback.textContent = 'Brief copied to clipboard.';
+            }).catch(function () {
+              preview.select();
+              document.execCommand('copy');
+              if (feedback) feedback.textContent = 'Brief copied.';
+            });
+          } else {
+            preview.select();
+            document.execCommand('copy');
+            if (feedback) feedback.textContent = 'Brief copied.';
+          }
+        });
+      }
+
+      if (printBtn) {
+        printBtn.addEventListener('click', function () { window.print(); });
+      }
+
+      if (sendBtn) {
+        sendBtn.addEventListener('click', function () {
+          try {
+            sessionStorage.setItem('sip_kitchen_brief_draft', preview.value);
+            sessionStorage.setItem('sip_kitchen_brief_scope', 'Layout Planning');
+          } catch (e) {}
+          window.location.href = '../contact/?service=kitchen-design#quote';
+        });
+      }
+    })();
+  </script>
 </body>
 
 </html>

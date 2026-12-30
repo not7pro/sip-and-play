@@ -10,12 +10,9 @@
   <link rel="canonical" href="https://sipandplaylk.co/equipment/" />
   <link rel="icon" type="image/png" href="/images/favicon/favicon-192.png" />
   <link rel="apple-touch-icon" href="/images/favicon/favicon-192.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="../style.css" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
-    rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-normal-latin.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/playfair-display-normal-latin.woff2" crossorigin />
 
   <!-- Standard SEO Meta Tags -->
   <meta property="og:site_name" content="Sip &amp; Play" />
@@ -214,9 +211,10 @@
           <a href="../commercial-kitchen-design/" class="btn-premium btn-premium--secondary" style="border-color:rgba(255,255,255,0.28); color:var(--paper-ivory);">Plan a Commercial Kitchen</a>
           <a href="../contact/#quote" class="btn-premium btn-premium--secondary" style="border-color:rgba(212,163,115,0.45); color:var(--accent-brand);">Request Itemised Quote</a>
         </div>
-        <nav aria-label="Commercial Kitchen Equipment Directory" style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+        <nav aria-label="Commercial Kitchen Equipment Directory" style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:var(--sp-4);">
           <a href="../commercial-cooking-equipment/" class="badge" style="border-color:rgba(212,163,115,0.45); color:var(--accent-brand); padding:0.4rem 0.7rem; font-size:0.74rem;">Cooking Equipment →</a>
           <a href="../commercial-refrigeration/" class="badge" style="border-color:rgba(212,163,115,0.45); color:var(--accent-brand); padding:0.4rem 0.7rem; font-size:0.74rem;">Refrigeration &amp; Chillers →</a>
+          <a href="../commercial-ice-machines/" class="badge" style="border-color:rgba(212,163,115,0.45); color:var(--accent-brand); padding:0.4rem 0.7rem; font-size:0.74rem;">Commercial Ice Machines →</a>
           <a href="../commercial-bakery-equipment/" class="badge" style="border-color:rgba(212,163,115,0.45); color:var(--accent-brand); padding:0.4rem 0.7rem; font-size:0.74rem;">Bakery &amp; Pizza Ovens →</a>
           <a href="?category=preparation" class="badge" style="border-color:rgba(212,163,115,0.45); color:var(--accent-brand); padding:0.4rem 0.7rem; font-size:0.74rem;">Food Preparation →</a>
           <a href="?category=warewashing" class="badge" style="border-color:rgba(212,163,115,0.45); color:var(--accent-brand); padding:0.4rem 0.7rem; font-size:0.74rem;">Warewashing →</a>
@@ -225,6 +223,16 @@
           <a href="../commercial-tea-machines/" class="badge" style="border-color:rgba(212,163,115,0.45); color:var(--accent-brand); padding:0.4rem 0.7rem; font-size:0.74rem;">Commercial Tea Machines →</a>
           <a href="../brands/" class="badge" style="border-color:rgba(255,255,255,0.22); color:var(--paper-ivory); padding:0.4rem 0.7rem; font-size:0.74rem;">Authorized OEM Brands →</a>
         </nav>
+
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem; padding-top:1rem; border-top:1px solid rgba(255,255,255,0.12);">
+          <span style="font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--stone-light); margin-right:0.35rem;">Start a shortlist by venue:</span>
+          <button type="button" data-venue-preset="restaurant" class="badge" style="cursor:pointer; border-color:rgba(255,255,255,0.28); color:var(--paper-ivory); background:rgba(255,255,255,0.05); padding:0.35rem 0.65rem;">Restaurant Cooking</button>
+          <button type="button" data-venue-preset="cafe" class="badge" style="cursor:pointer; border-color:rgba(255,255,255,0.28); color:var(--paper-ivory); background:rgba(255,255,255,0.05); padding:0.35rem 0.65rem;">Caf&eacute; &amp; Espresso Bar</button>
+          <button type="button" data-venue-preset="tea" class="badge" style="cursor:pointer; border-color:rgba(255,255,255,0.28); color:var(--paper-ivory); background:rgba(255,255,255,0.05); padding:0.35rem 0.65rem;">Tea Bar</button>
+          <button type="button" data-venue-preset="bakery" class="badge" style="cursor:pointer; border-color:rgba(255,255,255,0.28); color:var(--paper-ivory); background:rgba(255,255,255,0.05); padding:0.35rem 0.65rem;">Bakery &amp; Pizza</button>
+          <button type="button" data-venue-preset="hotel" class="badge" style="cursor:pointer; border-color:rgba(255,255,255,0.28); color:var(--paper-ivory); background:rgba(255,255,255,0.05); padding:0.35rem 0.65rem;">Hotel Cold Storage</button>
+          <a href="../blog/menu-to-kitchen-equipment-schedule/" style="font-family:var(--font-mono); font-size:0.72rem; color:var(--accent-brand); text-decoration:underline; margin-left:0.35rem;">Turn a menu into a BOQ schedule →</a>
+        </div>
       </div>
     </section>
 
@@ -293,9 +301,8 @@
             <button type="button" id="catClearFiltersBtn" hidden
               style="font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; padding:0.35rem 0.75rem; border:1px solid var(--border-light-hover); background:var(--card-bg-light); color:var(--ink-pure); cursor:pointer;">Reset Filters ×</button>
           </div>
-          <span
-            style="font-family:var(--font-mono); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em; ">AISI
-            304 Stainless Specification • Tropicalized Class 5</span>
+          <span id="catScopeNote"
+            style="font-family:var(--font-mono); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em;">Specifications shown per verified model sheet &bull; Confirm utilities on quote</span>
         </div>
 
         <!-- 500-Item Dynamic Product Grid -->
@@ -306,29 +313,26 @@
           <div class="arch-panel"
             style="padding:2rem; border:1px solid var(--border-light); background:var(--card-bg-light); margin-top:1.5rem;">
             <h2 style="font-size:1.35rem; margin-bottom:0.75rem;">Browse Static Commercial Equipment Specifications by
-              Category</h2>
+              Department &amp; Model</h2>
             <p style="font-size:0.95rem; line-height:1.6; margin-bottom:1.25rem;">
               Interactive multi-SKU filtering and schedule building require JavaScript. You can inspect our static
-              engineering specification pages for each discipline below:
+              engineering specification pages and verified model sheets directly below:
             </p>
             <ul
               style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:0.75rem; list-style:none; padding:0; margin:0;">
-              <li><a href="../commercial-coffee-machines/"
-                  style="text-decoration:underline; font-weight:600;">Commercial Coffee &amp; Espresso Machines →</a>
-              </li>
-              <li><a href="../commercial-cooking-equipment/"
-                  style="text-decoration:underline; font-weight:600;">Commercial Cooking Equipment (Ranges, Woks, Ovens)
-                  →</a></li>
-              <li><a href="../commercial-refrigeration/" style="text-decoration:underline; font-weight:600;">Commercial
-                  Refrigeration &amp; Walk-In Cold Rooms →</a></li>
-              <li><a href="../commercial-bakery-equipment/"
-                  style="text-decoration:underline; font-weight:600;">Commercial Bakery Ovens, Mixers &amp; Proofers
-                  →</a></li>
-              <li><a href="../stainless-steel-kitchen-fabrication/"
-                  style="text-decoration:underline; font-weight:600;">SUS304 Stainless Steel Fabrication &amp; Prep
-                  →</a></li>
-              <li><a href="../brands/" style="text-decoration:underline; font-weight:600;">Authorized OEM Brands
-                  (EVEBOT, INNOSONG, T&amp;Z, LEHEHE) →</a></li>
+              <li><a href="../commercial-coffee-machines/" style="text-decoration:underline; font-weight:600;">Commercial Coffee &amp; Espresso Machines →</a></li>
+              <li><a href="../commercial-tea-machines/" style="text-decoration:underline; font-weight:600;">Commercial Tea Machines &amp; Brewers →</a></li>
+              <li><a href="../commercial-cooking-equipment/" style="text-decoration:underline; font-weight:600;">Commercial Cooking Equipment (Ranges, Woks, Ovens) →</a></li>
+              <li><a href="../commercial-refrigeration/" style="text-decoration:underline; font-weight:600;">Commercial Refrigeration &amp; Walk-In Cold Rooms →</a></li>
+              <li><a href="../commercial-ice-machines/" style="text-decoration:underline; font-weight:600;">Commercial Ice Machines &amp; Flakers →</a></li>
+              <li><a href="../commercial-bakery-equipment/" style="text-decoration:underline; font-weight:600;">Commercial Bakery Ovens, Mixers &amp; Proofers →</a></li>
+              <li><a href="../stainless-steel-kitchen-fabrication/" style="text-decoration:underline; font-weight:600;">Stainless Steel Fabrication &amp; Prep →</a></li>
+              <li><a href="innosong-zs3101/" style="text-decoration:underline; font-weight:600;">INNOSONG ZS3101 1-Group Espresso Machine →</a></li>
+              <li><a href="innosong-zs3105/" style="text-decoration:underline; font-weight:600;">INNOSONG ZS3105 1-Group Espresso Machine →</a></li>
+              <li><a href="innosong-zs3202/" style="text-decoration:underline; font-weight:600;">INNOSONG ZS3202 2-Group Espresso Machine →</a></li>
+              <li><a href="tz-kt3-2a/" style="text-decoration:underline; font-weight:600;">T&amp;Z KT3-2A 2-Group Espresso Machine →</a></li>
+              <li><a href="tz-galaxy-vk-1/" style="text-decoration:underline; font-weight:600;">T&amp;Z Galaxy U8 VK-1 Tea Machine →</a></li>
+              <li><a href="tz-galaxy-vk-2/" style="text-decoration:underline; font-weight:600;">T&amp;Z Galaxy U8 VK-2 Tea Machine →</a></li>
             </ul>
           </div>
         </noscript>
@@ -337,6 +341,39 @@
         <div class="cat-pagination" id="catPagination"
           style="display:flex; justify-content:center; gap:0.5rem; margin-top:4rem;">
           <!-- Rendered dynamically by catalogue.js -->
+        </div>
+
+        <!-- Static Crawlable Verified Model Directory & Buyer Guides -->
+        <div class="arch-panel" style="margin-top:3.5rem; padding:2rem; background:var(--card-bg-light); border:1px solid var(--border-light);">
+          <div class="grid-12" style="gap:2rem;">
+            <div class="col-6">
+              <span class="legal-section-tag">FEATURED MODEL SPECIFICATION SHEETS</span>
+              <h2 style="font-size:1.35rem; margin-bottom:0.75rem;">Direct Links to Verified Espresso &amp; Tea Models</h2>
+              <p style="font-size:0.9rem; color:var(--stone-dark); line-height:1.6; margin-bottom:1rem;">
+                Open standalone specification pages with dimensions, electrical ratings, trade-offs, and direct quotation links:
+              </p>
+              <ul style="list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:0.55rem; font-size:0.9rem;">
+                <li><a href="innosong-zs3101/" style="font-weight:600; text-decoration:underline;">INNOSONG ZS3101 (1-Group) →</a></li>
+                <li><a href="innosong-zs3105/" style="font-weight:600; text-decoration:underline;">INNOSONG ZS3105 (1-Group) →</a></li>
+                <li><a href="innosong-zs3202/" style="font-weight:600; text-decoration:underline;">INNOSONG ZS3202 (2-Group) →</a></li>
+                <li><a href="tz-kt3-2a/" style="font-weight:600; text-decoration:underline;">T&amp;Z KT3-2A (2-Group Flagship) →</a></li>
+                <li><a href="tz-galaxy-vk-1/" style="font-weight:600; text-decoration:underline;">T&amp;Z Galaxy U8 VK-1 (Single Tea) →</a></li>
+                <li><a href="tz-galaxy-vk-2/" style="font-weight:600; text-decoration:underline;">T&amp;Z Galaxy U8 VK-2 (Dual Tea) →</a></li>
+              </ul>
+            </div>
+            <div class="col-6">
+              <span class="legal-section-tag">SELECTION &amp; PROCUREMENT GUIDES</span>
+              <h2 style="font-size:1.35rem; margin-bottom:0.75rem;">Prepare Your Equipment Schedule Before Requesting Quotes</h2>
+              <p style="font-size:0.9rem; color:var(--stone-dark); line-height:1.6; margin-bottom:1rem;">
+                Every catalogue listing represents a verified manufacturer or catalogue record—confirm current local availability, voltage compatibility, and lead time on your quotation.
+              </p>
+              <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.55rem; font-size:0.9rem;">
+                <li><a href="../blog/menu-to-kitchen-equipment-schedule/" style="font-weight:600; text-decoration:underline;">How to turn a restaurant menu into a supplier equipment schedule →</a></li>
+                <li><a href="../blog/commercial-kitchen-equipment-buying-guide-sri-lanka/" style="font-weight:600; text-decoration:underline;">Complete Guide to Buying Commercial Kitchen Equipment in Sri Lanka →</a></li>
+                <li><a href="../blog/how-to-choose-commercial-kitchen-equipment-supplier/" style="font-weight:600; text-decoration:underline;">How to Choose a Commercial Kitchen Equipment Supplier →</a></li>
+              </ul>
+            </div>
+          </div>
         </div>
 
       </div>
@@ -496,8 +533,10 @@
         <div class="footer-col">
           <h5 class="footer-title">Equipment</h5>
           <a href="../commercial-coffee-machines/">Coffee &amp; Espresso</a>
+          <a href="../commercial-tea-machines/">Commercial Tea Machines</a>
           <a href="../commercial-cooking-equipment/">Cooking</a>
           <a href="../commercial-refrigeration/">Refrigeration</a>
+          <a href="../commercial-ice-machines/">Commercial Ice Machines</a>
           <a href="../commercial-bakery-equipment/">Bakery</a>
           <a href="../stainless-steel-kitchen-fabrication/">Preparation &amp; Stainless</a>
           <a href="../equipment/">Catalogue</a>

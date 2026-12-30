@@ -472,12 +472,68 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   /* ----------------------------------------------------------
+     VERIFIED STATIC MODEL ROUTES
+     Only models with dedicated evidence-backed static HTML pages.
+  ---------------------------------------------------------- */
+  const VERIFIED_MODEL_ROUTES = {
+    'ZS3101': 'innosong-zs3101/',
+    'ZS3105': 'innosong-zs3105/',
+    'ZS3202': 'innosong-zs3202/',
+    'KT3-2A': 'tz-kt3-2a/',
+    'VK-1': 'tz-galaxy-vk-1/',
+    'VK-2': 'tz-galaxy-vk-2/'
+  };
+
+  function getVerifiedModelUrl(product) {
+    if (!product || !product.sku) return '';
+    const skuKey = String(product.sku).trim().toUpperCase();
+    const slug = VERIFIED_MODEL_ROUTES[skuKey];
+    if (!slug) return '';
+    return window.location.pathname.includes('/equipment') ? slug : `equipment/${slug}`;
+  }
+
+  /* ----------------------------------------------------------
      SEARCH INTENT & ALIAS SCORING ENGINE
      Compact, verified alias rules tied to real product types/models.
      Exact SKUs always rank first; accessories/printers never outrank
      machines; word boundaries prevent "tea" -> "steam"/"steel" bugs.
+     Intent/geography qualifiers (price, cost, quote, buy, supplier,
+     Sri Lanka) trigger a narrowly scoped fallback ONLY when an
+     identifiable product term remains.
   ---------------------------------------------------------- */
-  function scoreProductForQuery(p, rawQuery) {
+  const INTENT_GEO_TOKENS = new Set([
+    'price', 'cost', 'quotation', 'quote', 'buy', 'supplier', 'dealer',
+    'distributor', 'sale', 'rate', 'lkr', 'sri', 'lanka', 'colombo',
+    'in', 'for', 'of', 'the', 'a', 'an'
+  ]);
+
+  function stripIntentAndGeoQualifiers(rawQuery) {
+    const tokens = tokenizeNormalized(rawQuery);
+    const removed = [];
+    const kept = [];
+    tokens.forEach(tok => {
+      if (INTENT_GEO_TOKENS.has(tok)) {
+        removed.push(tok);
+      } else {
+        kept.push(tok);
+      }
+    });
+    const hasPriceIntent = removed.some(t => t === 'price' || t === 'cost' || t === 'quote' || t === 'quotation' || t === 'rate' || t === 'lkr');
+    const hasGeoIntent = removed.some(t => t === 'sri' || t === 'lanka' || t === 'colombo');
+    const hasBuyIntent = removed.some(t => t === 'buy' || t === 'supplier' || t === 'dealer' || t === 'distributor' || t === 'sale');
+    return {
+      originalTokens: tokens,
+      cleanedQuery: kept.join(' '),
+      keptTokens: kept,
+      removedTokens: removed,
+      hadQualifiers: removed.length > 0,
+      hasPriceIntent,
+      hasGeoIntent,
+      hasBuyIntent
+    };
+  }
+
+  function scoreProductForExactQuery(p, rawQuery) {
     const qNorm = normalizeSearchText(rawQuery);
     if (!qNorm) return 1;
     const qCompact = compactToken(rawQuery);
@@ -507,7 +563,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     // 4. Verified Coffee Machine alias ("coffee machine", "coffee machines", "commercial coffee machine", etc.)
-    if (/^(commercial |industrial |cafe |hotel |traditional )?coffee machine$/.test(qPhrase)) {
+    if (/^(commercial |industrial |cafe |hotel |restaurant |barista |professional |traditional |semi automatic )?coffee (machine|maker|equipment)$/.test(qPhrase)) {
       if (p._isEspressoMachine) {
         return (p.featured ? 960 : 880);
       }
@@ -518,7 +574,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     // 5. Verified Espresso Machine alias ("espresso", "espresso machine", "1 group espresso machine", "2 group espresso machine")
-    if (/^(commercial |traditional |one group |1 group |two group |2 group |single group |double group )?espresso( machine)?$/.test(qPhrase)) {
+    if (/^(commercial |traditional |barista |professional |semi automatic |one group |1 group |two group |2 group |single group |double group )?espresso( machine)?$/.test(qPhrase)) {
       if (!p._isEspressoMachine) return 0;
       const wants1g = /\b(one|1|single)\s+group\b/.test(qPhrase);
       const wants2g = /\b(two|2|double)\s+group\b/.test(qPhrase);
@@ -529,7 +585,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // 6. Verified Tea Machine / Tea Brewer / Tea Extractor aliases
     // Explicitly excludes LEHEHE milk steamers (_isSteamStation) and stainless steel / steam cabinets
-    if (/^(commercial |under counter |fresh leaf |single head |dual head )?tea (machine|making machine|brewer|brewing machine|extractor|extractor machine)$/.test(qPhrase)) {
+    if (/^(commercial |under counter |fresh leaf |loose leaf |single head |dual head |cafe |hotel )?tea (machine|making machine|brewer|brewing machine|extractor|extractor machine)$/.test(qPhrase)) {
       if (p._isSteamStation) return 0;
       const wantsSingle = /\bsingle\b/.test(qPhrase);
       const wantsDual = /\bdual\b/.test(qPhrase);
@@ -539,21 +595,28 @@ document.addEventListener('DOMContentLoaded', async () => {
         return 980 + (p._skuCompact === 'vk1' ? 10 : 5);
       }
       if (p._isBroadTeaMachine && !wantsSingle && !wantsDual) {
-        // Keep ZQ-BUNN Intelligent Tea Machine for broad tea machine / tea brewer / tea extractor searches
         return qPhrase.includes('extractor') ? 760 : 900;
       }
       return 0;
     }
 
-    // 7. Exact brand query (e.g. "INNOSONG", "EVEBOT", "LEHEHE", "ZHONG QUN")
+    // 7. Verified Commercial Ice Machine / Ice Maker alias (prioritize cube/flake ice makers ahead of ice cream units)
+    if (/^(commercial |industrial |hotel |cafe |bar )?(ice cube |flake |cube )?ice (machine|maker)$/.test(qPhrase)) {
+      const sub = (p.subCategory || '').toLowerCase();
+      if (sub === 'commercial ice makers' || sub === 'flake & snowflake ice machines') return 960;
+      if (sub === 'commercial refrigerated workstations' && /ice/i.test(p.name || '')) return 820;
+      if (sub === 'ice block & brick machines' || sub === 'ice shavers & crushers') return 700;
+      return 0;
+    }
+
+    // 8. Exact brand query (e.g. "INNOSONG", "EVEBOT", "LEHEHE", "ZHONG QUN")
     if (p._brandNorm && p._brandNorm === qNorm) {
       return 850 + (p.featured ? 30 : 0);
     }
 
-    // 8. Tokenized whole-word / prefix match across product fields (prevents "tea" -> "steam"/"steel")
+    // 9. Tokenized whole-word / prefix match across product fields (prevents "tea" -> "steam"/"steel")
     const tokenMatchesField = (tokenSet, tok) => {
       if (tokenSet.has(tok)) return true;
-      // Short words (<= 4 chars like "tea", "gas", "ice", "wok", "bar") require exact whole-word match
       if (tok.length <= 4) return false;
       for (const word of tokenSet) {
         if (word.startsWith(tok)) return true;
@@ -567,7 +630,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
     if (!allMatched) {
-      // Compact SKU prefix match for partial SKU typing (e.g., "ZS32", "ZQ-ZH", "EB-F")
       if (qCompact.length >= 4 && !/\s/.test(rawQuery.trim())) {
         for (const st of p._skuTokens) {
           if (st.startsWith(qCompact)) return 750 + (p.featured ? 20 : 0);
@@ -576,7 +638,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       return 0;
     }
 
-    // Compute relevance score for direct matches
     let score = 200;
     if (qTokens.every(tok => tokenMatchesField(p._nameTokens, tok))) score += 260;
     if (p._nameNorm.includes(qPhrase)) score += 120;
@@ -584,45 +645,159 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (p._brandNorm && qTokens.includes(p._brandNorm)) score += 80;
     if (p.featured) score += 35;
 
-    // Accessories and coffee printers must never outrank actual machines on machine/brewer queries
     if (wantsMachine && p._isAccessoryOrPrinter) {
       score -= 220;
     }
-    // Never misclassify milk steam stations on standalone "tea" search
     if (qTokens.includes('tea') && p._isSteamStation) {
       return 0;
     }
     return Math.max(score, 10);
   }
 
+  function scoreProductForQuery(p, rawQuery) {
+    return scoreProductForExactQuery(p, rawQuery);
+  }
+
+  /* ----------------------------------------------------------
+     CATEGORY DISPLAY PRIORITY (for Featured sort)
+     Ensures ?category=coffee leads with espresso & coffee brewers
+     ahead of edible printers, Ice Machines leads with cube/flake
+     ice makers, and Warewashing leads with clean verified models.
+  ---------------------------------------------------------- */
+  function getCategoryPriorityRank(p, activeCat) {
+    const sub = (p.subCategory || '').toLowerCase();
+    if (activeCat === '__group_coffee') {
+      if (p._isEspressoMachine) return p.featured ? 100 : 90;
+      if (p._isAmericanoMachine) return 80;
+      if (p._isBroadTeaMachine) return 70;
+      if (p._isSteamStation) return 60;
+      if (sub === 'coffee art & food printers' || sub === 'portable food printers') return 40;
+      if (sub === 'consumables & accessories') return 20;
+      return 30;
+    }
+    if (activeCat === 'Ice Machines and Ice Storage') {
+      if (sub === 'commercial ice makers') return 100;
+      if (sub === 'flake & snowflake ice machines') return 90;
+      if (sub === 'ice block & brick machines' || sub === 'ice shavers & crushers') return 60;
+      return 30;
+    }
+    if (activeCat === 'Warewashing') {
+      const hasBrand = Boolean((p.brand || '').trim());
+      const isGarbled = /garbled/i.test(p.name || '') || !hasBrand;
+      return isGarbled ? 10 : 100;
+    }
+    return p.featured ? 50 : 10;
+  }
+
   /* ----------------------------------------------------------
      CONTEXTUAL SEARCH GUIDANCE PANEL (#catSearchAssist)
-     Separate from product counts: offers department navigation
-     for "kitchen equipment" and consultation routing for
-     "commercial kitchen", plus tea/coffee comparison links.
+     Separate from product counts: explains intent/price fallbacks,
+     offers department navigation for "kitchen equipment" /
+     "commercial kitchen", coffee/tea comparison links, and clean
+     category context for ?category=coffee.
   ---------------------------------------------------------- */
-  function renderSearchAssist(rawQuery) {
+  function escapeAssistHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function renderSearchAssist(rawQuery, fallbackMeta) {
     if (!catSearchAssist) return;
-    const qPhrase = tokenizeNormalized(rawQuery).join(' ');
-    if (!qPhrase) {
+    const effectiveQuery = (fallbackMeta && fallbackMeta.usedFallback && fallbackMeta.cleanedQuery)
+      ? fallbackMeta.cleanedQuery
+      : rawQuery;
+    const qPhrase = tokenizeNormalized(effectiveQuery).join(' ');
+    const origPhrase = tokenizeNormalized(rawQuery).join(' ');
+
+    if (!origPhrase && currentCategory === '__group_coffee') {
+      catSearchAssist.innerHTML = `
+        <div class="cat-assist-box" role="region" aria-label="Coffee and beverage category guidance">
+          <div class="cat-assist-box__head">
+            <span class="cat-assist-box__tag">COFFEE, ESPRESSO &amp; BEVERAGE SYSTEMS</span>
+            <p class="cat-assist-box__text">Showing commercial espresso and coffee brewers first, followed by tea brewers, milk steam towers, edible coffee printers, and bar gear. Comparing machine specs or station scope?</p>
+          </div>
+          <div class="cat-assist-box__links">
+            <a href="../commercial-coffee-machines/" class="btn btn--primary" style="padding:0.5rem 0.95rem; font-size:0.8rem;">Compare Commercial Coffee Machines →</a>
+            <a href="../commercial-tea-machines/" class="badge">Commercial Tea Machines →</a>
+            <a href="../blog/commercial-coffee-machine-quote-checklist-sri-lanka/" class="badge">Coffee Quote Checklist →</a>
+            <a href="../contact/?service=coffee-machine#quote" class="badge">Request Coffee Quote</a>
+          </div>
+        </div>`;
+      catSearchAssist.hidden = false;
+      return;
+    }
+
+    if (!origPhrase) {
       catSearchAssist.hidden = true;
       catSearchAssist.innerHTML = '';
       return;
     }
 
+    const isBarePriceOrGeo = fallbackMeta && fallbackMeta.hadQualifiers && fallbackMeta.keptTokens.length === 0;
+    const isGrinderQuery = /\bgrinder\b/.test(origPhrase);
     const isKitchenEquipment = /\bkitchen equipment\b/.test(qPhrase) || qPhrase === 'kitchen';
     const isCommercialKitchen = /\bcommercial kitchen\b/.test(qPhrase) || /\bkitchen (design|layout|planning|setup)\b/.test(qPhrase);
     const isTeaQuery = /\btea (machine|brewer|extractor|making machine)\b/.test(qPhrase);
-    const isCoffeeQuery = /\b(coffee|espresso) machine\b/.test(qPhrase);
-
-    if (!isKitchenEquipment && !isCommercialKitchen && !isTeaQuery && !isCoffeeQuery) {
-      catSearchAssist.hidden = true;
-      catSearchAssist.innerHTML = '';
-      return;
-    }
+    const isCoffeeQuery = /\b(coffee|espresso) (machine|maker|equipment)\b/.test(qPhrase) || qPhrase === 'espresso';
+    const isIceQuery = /\bice (machine|maker)\b/.test(qPhrase);
 
     let html = '';
-    if (isCommercialKitchen) {
+    if (isBarePriceOrGeo) {
+      html = `
+        <div class="cat-assist-box" role="region" aria-label="Quotation pricing guidance">
+          <div class="cat-assist-box__head">
+            <span class="cat-assist-box__tag">COMMERCIAL QUOTATION &amp; PRICING</span>
+            <p class="cat-assist-box__text">Commercial kitchen equipment prices in Sri Lanka are quoted per project because voltage, water treatment, installation scope, and order quantity vary. Search by equipment type or SKU (for example, <strong>espresso machine</strong>, <strong>deck oven</strong>, or <strong>ZS3202</strong>), or request an itemised quote directly.</p>
+          </div>
+          <div class="cat-assist-box__links">
+            <a href="../contact/#quote" class="btn btn--primary" style="padding:0.5rem 0.95rem; font-size:0.8rem;">Request an Itemised Quote →</a>
+            <a href="../blog/commercial-coffee-machine-quote-checklist-sri-lanka/" class="badge">Coffee Machine Quote Checklist</a>
+            <button type="button" class="badge cat-assist-reset" data-assist-reset="true" style="cursor:pointer; background:var(--ink-pure); color:var(--paper-ivory); border-color:var(--ink-pure);">Browse All Equipment (${allProducts.length} Units)</button>
+          </div>
+        </div>`;
+    } else if (isGrinderQuery && filteredProducts.length === 0) {
+      html = `
+        <div class="cat-assist-box" role="region" aria-label="Coffee grinder enquiry note">
+          <div class="cat-assist-box__head">
+            <span class="cat-assist-box__tag">COFFEE GRINDERS — CONFIRM AVAILABILITY</span>
+            <p class="cat-assist-box__text">Standalone commercial coffee grinders are not currently published in our verified online catalogue while photography and local stock records are being confirmed. Ask our Colombo beverage team to confirm compatible grinder options alongside your espresso machine quote.</p>
+          </div>
+          <div class="cat-assist-box__links">
+            <a href="../contact/?service=coffee-station#quote" class="btn btn--primary" style="padding:0.5rem 0.95rem; font-size:0.8rem;">Ask About Espresso + Grinder Scope →</a>
+            <a href="../commercial-coffee-machines/" class="btn btn--outline" style="padding:0.5rem 0.95rem; font-size:0.8rem;">Compare Coffee Machines</a>
+          </div>
+        </div>`;
+    } else if (fallbackMeta && fallbackMeta.usedFallback) {
+      const safeRaw = escapeAssistHtml(rawQuery);
+      const safeBase = escapeAssistHtml(fallbackMeta.cleanedQuery);
+      const extraLink = isCoffeeQuery
+        ? `<a href="../blog/commercial-coffee-machine-quote-checklist-sri-lanka/" class="btn btn--outline" style="padding:0.5rem 0.95rem; font-size:0.8rem;">Coffee Quote Checklist →</a><a href="../commercial-coffee-machines/" class="badge">Compare Coffee Machines</a>`
+        : isTeaQuery
+        ? `<a href="../commercial-tea-machines/" class="btn btn--outline" style="padding:0.5rem 0.95rem; font-size:0.8rem;">Compare Commercial Tea Machines →</a><a href="../blog/tea-brewer-vs-premix-dispenser/" class="badge">Tea Brewer vs. Premix Guide</a>`
+        : isIceQuery
+        ? `<a href="../commercial-ice-machines/" class="btn btn--outline" style="padding:0.5rem 0.95rem; font-size:0.8rem;">Compare Commercial Ice Machines →</a>`
+        : '';
+      const quoteHref = isTeaQuery
+        ? '../contact/?service=tea-machine#quote'
+        : isCoffeeQuery
+        ? '../contact/?service=coffee-machine#quote'
+        : '../contact/#quote';
+      html = `
+        <div class="cat-assist-box" role="region" aria-label="Matched equipment group and quotation guide">
+          <div class="cat-assist-box__head">
+            <span class="cat-assist-box__tag">SHOWING VERIFIED MATCHES FOR &ldquo;${safeBase.toUpperCase()}&rdquo;</span>
+            <p class="cat-assist-box__text">Showing verified catalogue units matching <strong>${safeBase}</strong> for your search <em>&ldquo;${safeRaw}&rdquo;</em>. Sip &amp; Play issues current LKR commercial quotations per order so utility setup, filtration, and delivery are scoped accurately—add units to your schedule or request an itemised quote below.</p>
+          </div>
+          <div class="cat-assist-box__links">
+            <a href="${quoteHref}" class="btn btn--primary" style="padding:0.5rem 0.95rem; font-size:0.8rem;">Request an Itemised Quote →</a>
+            ${extraLink}
+          </div>
+        </div>`;
+    } else if (isCommercialKitchen) {
       html = `
         <div class="cat-assist-box" role="region" aria-label="Commercial kitchen planning and department shortcuts">
           <div class="cat-assist-box__head">
@@ -634,6 +809,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             <a href="../contact/?service=kitchen-design#quote" class="btn btn--outline" style="padding:0.55rem 1rem; font-size:0.8rem;">Request a Kitchen Design Consultation</a>
             <a href="../commercial-cooking-equipment/" class="badge">Cooking Equipment</a>
             <a href="../commercial-refrigeration/" class="badge">Refrigeration</a>
+            <a href="../commercial-ice-machines/" class="badge">Ice Machines</a>
             <a href="../commercial-bakery-equipment/" class="badge">Bakery &amp; Pizza Ovens</a>
             <a href="../stainless-steel-kitchen-fabrication/" class="badge">Stainless Steel Fabrication</a>
             <a href="../commercial-coffee-machines/" class="badge">Coffee Machines</a>
@@ -651,6 +827,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           <div class="cat-assist-box__links">
             <a href="../commercial-cooking-equipment/" class="badge">Cooking Ranges &amp; Ovens →</a>
             <a href="../commercial-refrigeration/" class="badge">Refrigeration &amp; Chillers →</a>
+            <a href="../commercial-ice-machines/" class="badge">Commercial Ice Machines →</a>
             <a href="../commercial-bakery-equipment/" class="badge">Bakery &amp; Pizza Ovens →</a>
             <a href="?category=preparation" class="badge">Food Preparation →</a>
             <a href="?category=warewashing" class="badge">Warewashing →</a>
@@ -665,11 +842,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         <div class="cat-assist-box" role="region" aria-label="Commercial tea machine comparison">
           <div class="cat-assist-box__head">
             <span class="cat-assist-box__tag">COMMERCIAL TEA BREWER COMPARISON</span>
-            <p class="cat-assist-box__text">Comparing T&amp;Z Galaxy U8 VK-1 (single-head) vs. VK-2 (dual-head) for a café or hotel beverage bar? Review cut-out specs and request a model quotation.</p>
+            <p class="cat-assist-box__text">Comparing T&amp;Z Galaxy U8 VK-1 (single-head), VK-2 (dual-head), or countertop brewing for a café or hotel beverage bar? Review verified specs or ask our team to help you choose.</p>
           </div>
           <div class="cat-assist-box__links">
             <a href="../commercial-tea-machines/" class="btn btn--primary" style="padding:0.5rem 0.95rem; font-size:0.8rem;">Compare T&amp;Z VK-1 &amp; VK-2 Tea Machines →</a>
-            <a href="../contact/?brand=T%26Z%20Galaxy%20U8%20VK-1#quote" class="btn btn--outline" style="padding:0.5rem 0.95rem; font-size:0.8rem;">Request a Tea Machine Quote</a>
+            <a href="../contact/?service=tea-machine#quote" class="btn btn--outline" style="padding:0.5rem 0.95rem; font-size:0.8rem;">Help Me Choose a Tea Machine</a>
           </div>
         </div>`;
     } else if (isCoffeeQuery) {
@@ -677,13 +854,32 @@ document.addEventListener('DOMContentLoaded', async () => {
         <div class="cat-assist-box" role="region" aria-label="Commercial coffee machine comparison">
           <div class="cat-assist-box__head">
             <span class="cat-assist-box__tag">COMMERCIAL COFFEE &amp; ESPRESSO COMPARISON</span>
-            <p class="cat-assist-box__text">Need help choosing between 1-group and 2-group INNOSONG or T&amp;Z espresso machines for your café peak orders?</p>
+            <p class="cat-assist-box__text">Comparing 1-group and 2-group INNOSONG or T&amp;Z espresso machines for your café or hotel bar? Compare verified specs or use our coffee station quote checklist.</p>
           </div>
           <div class="cat-assist-box__links">
             <a href="../commercial-coffee-machines/" class="btn btn--primary" style="padding:0.5rem 0.95rem; font-size:0.8rem;">Compare Commercial Coffee Machines →</a>
-            <a href="../contact/?brand=INNOSONG#quote" class="btn btn--outline" style="padding:0.5rem 0.95rem; font-size:0.8rem;">Request Coffee Machine Quote</a>
+            <a href="../blog/commercial-coffee-machine-quote-checklist-sri-lanka/" class="badge">Coffee Quote Checklist</a>
+            <a href="../contact/?service=coffee-machine#quote" class="btn btn--outline" style="padding:0.5rem 0.95rem; font-size:0.8rem;">Request Coffee Machine Quote</a>
           </div>
         </div>`;
+    } else if (isIceQuery) {
+      html = `
+        <div class="cat-assist-box" role="region" aria-label="Commercial ice machine comparison">
+          <div class="cat-assist-box__head">
+            <span class="cat-assist-box__tag">COMMERCIAL ICE MACHINES &amp; SIZING</span>
+            <p class="cat-assist-box__text">Compare commercial cube ice makers, flake ice machines, storage bins, and daily ice sizing considerations for cafés, bars, and hotel kitchens in Sri Lanka.</p>
+          </div>
+          <div class="cat-assist-box__links">
+            <a href="../commercial-ice-machines/" class="btn btn--primary" style="padding:0.5rem 0.95rem; font-size:0.8rem;">Compare Commercial Ice Machines →</a>
+            <a href="../commercial-refrigeration/" class="badge">Commercial Refrigeration</a>
+          </div>
+        </div>`;
+    }
+
+    if (!html) {
+      catSearchAssist.hidden = true;
+      catSearchAssist.innerHTML = '';
+      return;
     }
 
     catSearchAssist.innerHTML = html;
@@ -700,40 +896,53 @@ document.addEventListener('DOMContentLoaded', async () => {
   function applyFilters() {
     const q = searchQuery.trim();
     const scoreMap = new Map();
+    const intentInfo = q ? stripIntentAndGeoQualifiers(q) : null;
 
-    filteredProducts = allProducts.filter(p => {
-      // Category (supports exact category or grouped URL parameter aliases)
-      if (currentCategory !== 'all') {
-        if (CATEGORY_GROUP_MATCHERS[currentCategory]) {
-          if (!CATEGORY_GROUP_MATCHERS[currentCategory].test(p)) return false;
-        } else if (p.category !== currentCategory) {
-          return false;
+    function runPass(queryString) {
+      const localScores = new Map();
+      const matched = allProducts.filter(p => {
+        if (currentCategory !== 'all') {
+          if (CATEGORY_GROUP_MATCHERS[currentCategory]) {
+            if (!CATEGORY_GROUP_MATCHERS[currentCategory].test(p)) return false;
+          } else if (p.category !== currentCategory) {
+            return false;
+          }
         }
-      }
-
-      // Brand
-      if (currentBrand !== 'all' && p.brand !== currentBrand) return false;
-
-      // Power / Utility bucket
-      if (currentPower !== 'all') {
-        if (currentPower === 'OTHER') {
-          if (!p.power) return false;
-          if (UTILITY_BUCKETS.some(b => b.test(p.power))) return false;
-        } else {
-          const bucket = UTILITY_BUCKETS.find(b => b.value === currentPower);
-          if (!bucket || !bucket.test(p.power)) return false;
+        if (currentBrand !== 'all' && p.brand !== currentBrand) return false;
+        if (currentPower !== 'all') {
+          if (currentPower === 'OTHER') {
+            if (!p.power) return false;
+            if (UTILITY_BUCKETS.some(b => b.test(p.power))) return false;
+          } else {
+            const bucket = UTILITY_BUCKETS.find(b => b.value === currentPower);
+            if (!bucket || !bucket.test(p.power)) return false;
+          }
         }
-      }
+        if (queryString) {
+          const s = scoreProductForExactQuery(p, queryString);
+          if (s <= 0) return false;
+          localScores.set(p.id, s);
+        }
+        return true;
+      });
+      return { matched, localScores };
+    }
 
-      // Normalized alias + word-boundary text search
-      if (q) {
-        const s = scoreProductForQuery(p, q);
-        if (s <= 0) return false;
-        scoreMap.set(p.id, s);
-      }
+    // 1. Always run exact query pass first
+    let passResult = runPass(q);
+    let fallbackMeta = intentInfo ? { ...intentInfo, usedFallback: false } : null;
 
-      return true;
-    });
+    // 2. Narrowly scoped fallback ONLY when exact pass returns 0 AND identifiable product tokens remain
+    if (q && passResult.matched.length === 0 && intentInfo && intentInfo.hadQualifiers && intentInfo.keptTokens.length > 0) {
+      const fallbackPass = runPass(intentInfo.cleanedQuery);
+      if (fallbackPass.matched.length > 0) {
+        passResult = fallbackPass;
+        fallbackMeta.usedFallback = true;
+      }
+    }
+
+    filteredProducts = passResult.matched;
+    passResult.localScores.forEach((v, k) => scoreMap.set(k, v));
 
     // Deduplicate by stable product ID (defensive guard)
     const seenIds = new Set();
@@ -744,7 +953,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       return true;
     });
 
-    // Sorting: rank by search relevance score when a query is active under default Featured sort
+    // Sorting: rank by search relevance score when a query is active, or category priority under default Featured sort
     if (currentSort === 'featured') {
       if (q) {
         filteredProducts.sort((a, b) => {
@@ -755,7 +964,13 @@ document.addEventListener('DOMContentLoaded', async () => {
           return (a._indexOrder || 0) - (b._indexOrder || 0);
         });
       } else {
-        filteredProducts.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+        filteredProducts.sort((a, b) => {
+          const catDiff = getCategoryPriorityRank(b, currentCategory) - getCategoryPriorityRank(a, currentCategory);
+          if (catDiff !== 0) return catDiff;
+          const featDiff = (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
+          if (featDiff !== 0) return featDiff;
+          return (a._indexOrder || 0) - (b._indexOrder || 0);
+        });
       }
     } else if (currentSort === 'name-asc') {
       filteredProducts.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
@@ -768,10 +983,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       catClearFilters.hidden = !hasActive;
     }
 
-    renderSearchAssist(q);
-    renderGrid();
+    renderSearchAssist(q, fallbackMeta);
+    renderGrid(fallbackMeta);
     renderPagination();
-    updateResultCount();
+    updateResultCount(fallbackMeta);
   }
 
   /* ----------------------------------------------------------
@@ -792,17 +1007,27 @@ document.addEventListener('DOMContentLoaded', async () => {
       </div>`;
   }
 
-  function renderGrid() {
+  function renderGrid(fallbackMeta) {
     if (!catGrid) return;
     catGrid.innerHTML = '';
 
     if (filteredProducts.length === 0) {
+      const isPriceOnly = fallbackMeta && fallbackMeta.hadQualifiers && fallbackMeta.keptTokens.length === 0;
+      const emptyTitle = isPriceOnly
+        ? 'ENTER A MACHINE TYPE OR MODEL TO COMPARE & QUOTE'
+        : 'NO MATCHING UNITS IN VERIFIED CATALOGUE';
+      const emptyDesc = isPriceOnly
+        ? 'Commercial LKR pricing is quoted per model and site utility scope. Search for an equipment type (such as coffee machine, tea brewer, or ice maker) or request a direct quotation.'
+        : 'No published catalogue record matches your exact filter combination. Reset filters or ask our Colombo team to check sourcing availability for a specific machine.';
       catGrid.innerHTML = `
         <div class="cat-empty">
           <span class="cat-empty__icon">∅</span>
-          <h3 class="cat-empty__title">NO COMMERCIAL EQUIPMENT FOUND</h3>
-          <p class="cat-empty__desc">Try adjusting your search keywords or resetting category filters.</p>
-          <button class="btn btn--outline" id="resetFiltersBtn" style="margin-top:1.5rem;">Reset All Filters</button>
+          <h3 class="cat-empty__title">${emptyTitle}</h3>
+          <p class="cat-empty__desc">${emptyDesc}</p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.75rem; justify-content:center; margin-top:1.5rem;">
+            <button class="btn btn--outline" id="resetFiltersBtn" type="button">Reset All Filters</button>
+            <a class="btn btn--primary" href="../contact/#quote">Ask Our Procurement Desk →</a>
+          </div>
         </div>
       `;
       const resetBtn = document.getElementById('resetFiltersBtn');
@@ -834,14 +1059,22 @@ document.addEventListener('DOMContentLoaded', async () => {
       card.className = 'cat-card';
       card.dataset.id = p.id;
       const imgSrc = escHtml(p.image || getProductImage(p));
+      const detailUrl = getVerifiedModelUrl(p);
 
-      // Derive clean display labels
+      // Derive clean display labels (replace code-only headings when subCategory is verified)
       const brandDisplay = escHtml((p.brand || '').trim());
       const subCatDisplay = escHtml((p.subCategory || p.category || '').trim());
-      const displayName = escHtml(p.displayName || (p.name || '').trim() || `SKU ${p.sku}`);
+      let resolvedName = (p.displayName || p.name || '').trim() || `SKU ${p.sku}`;
+      if (/^[A-Z0-9\-]+$/i.test(resolvedName) && p.subCategory && p.category) {
+        resolvedName = `${p.subCategory} ${p.category} (${p.sku})`;
+      }
+      const displayName = escHtml(resolvedName);
       const safeSku = escHtml(p.sku);
-      // Eager load the first 3 above-the-fold cards for fast initial visual paint; lazy load the rest
       const loadingAttr = idx < 3 ? 'eager' : 'lazy';
+
+      const titleMarkup = detailUrl
+        ? `<h3 class="cat-card__title" title="${displayName}"><a href="${escHtml(detailUrl)}" style="color:inherit; text-decoration:none;">${displayName}</a></h3>`
+        : `<h3 class="cat-card__title" data-action="spec" title="${displayName}">${displayName}</h3>`;
 
       card.innerHTML = `
         <div class="cat-card__img-wrap" data-action="spec" title="Click to view specifications">
@@ -856,7 +1089,7 @@ document.addEventListener('DOMContentLoaded', async () => {
               <span class="cat-card__brand">${brandDisplay}</span>
               ${subCatDisplay ? `<span class="cat-card__meta-dot">•</span><span class="cat-card__cat">${subCatDisplay}</span>` : ''}
             </div>
-            <h3 class="cat-card__title" data-action="spec" title="${displayName}">${displayName}</h3>
+            ${titleMarkup}
 
             <div class="cat-card__specs">
               ${specRow('POWER', p.power)}
@@ -864,6 +1097,7 @@ document.addEventListener('DOMContentLoaded', async () => {
               ${specRow('CAPACITY', p.capacity)}
               ${specRow('ORIGIN', p.origin)}
             </div>
+            ${detailUrl ? `<div style="margin-bottom:0.85rem;"><a href="${escHtml(detailUrl)}" style="font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-brand); text-decoration:underline;">View full details →</a></div>` : ''}
           </div>
 
           <div class="cat-card__actions">
@@ -962,12 +1196,31 @@ document.addEventListener('DOMContentLoaded', async () => {
     catPagination.appendChild(nextBtn);
   }
 
-  function updateResultCount() {
+  function updateResultCount(fallbackMeta) {
     if (!catResultCount) return;
     const total = filteredProducts.length;
     const start = total === 0 ? 0 : (currentPage - 1) * itemsPerPage + 1;
     const end   = Math.min(currentPage * itemsPerPage, total);
-    catResultCount.textContent = `Showing ${start}–${end} of ${total} commercial units`;
+    const groupLabel = CATEGORY_GROUP_MATCHERS[currentCategory]
+      ? ` in ${CATEGORY_GROUP_MATCHERS[currentCategory].label}`
+      : (currentCategory !== 'all' ? ` in ${currentCategory}` : '');
+    const queryLabel = (fallbackMeta && fallbackMeta.usedFallback && fallbackMeta.cleanedQuery)
+      ? ` matching "${fallbackMeta.cleanedQuery}"`
+      : '';
+    catResultCount.textContent = `Showing ${start}–${end} of ${total} commercial units${groupLabel}${queryLabel}`;
+
+    const scopeNote = document.getElementById('catScopeNote');
+    if (scopeNote) {
+      if (total === 0) {
+        scopeNote.textContent = 'Commercial quotations scoped per verified model & site utilities';
+      } else if (currentCategory === '__group_coffee' || currentCategory === '__group_tea') {
+        scopeNote.textContent = 'Verified model specs • Confirm water softening & AVR at quotation';
+      } else if (currentCategory === 'Refrigeration and Cold Storage' || currentCategory === 'Ice Machines and Ice Storage') {
+        scopeNote.textContent = 'Confirm ambient rating, drainage & voltage per model sheet';
+      } else {
+        scopeNote.textContent = 'Specifications shown per verified model sheet • Confirm utilities on quote';
+      }
+    }
   }
 
   function scrollToCatalogue() {
@@ -1028,6 +1281,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     // otherSpecifications is shown separately if non-empty
     const otherSpecs = (p.otherSpecifications || '').trim();
 
+    const detailUrl = getVerifiedModelUrl(p);
+    let lastModalTrigger = document.activeElement;
+    specModal._lastTrigger = lastModalTrigger;
+
     specModalBody.innerHTML = `
       <div class="modal-spec-layout">
         <div class="modal-spec-header">
@@ -1062,7 +1319,8 @@ document.addEventListener('DOMContentLoaded', async () => {
           <a class="btn btn--primary" href="${(window.location.pathname.includes('/equipment') || window.location.pathname.includes('/portal')) ? '../contact/' : 'contact/'}?item=${encodeURIComponent(sku || name)}#quote">
             Request Quotation for this Unit <span class="arrow">→</span>
           </a>
-          <button class="btn btn--outline" id="modalAddScheduleBtn">
+          ${detailUrl ? `<a class="btn btn--outline" href="${detailUrl}">Open Full Model Page →</a>` : ''}
+          <button class="btn btn--outline" id="modalAddScheduleBtn" type="button">
             ${isScheduled ? '✓ In Project Schedule' : '+ Add to Schedule'}
           </button>
         </div>
@@ -1101,6 +1359,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     specModal.classList.remove('active');
     specModal.classList.remove('open');
     document.body.style.overflow = '';
+    if (specModal._lastTrigger && typeof specModal._lastTrigger.focus === 'function') {
+      specModal._lastTrigger.focus();
+      specModal._lastTrigger = null;
+    }
   }
 
   if (specModalClose) { specModalClose.addEventListener('click', closeSpecModal); }
@@ -1596,6 +1858,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         currentCategory = '__group_bakery';
       } else if (urlCat === 'preparation' || urlCat === 'prep' || urlCat === 'stainless') {
         currentCategory = '__group_preparation';
+      } else if (urlCat === 'ice' || urlCat === 'ice-machines' || urlCat === 'ice-maker') {
+        currentCategory = 'Ice Machines and Ice Storage';
       } else {
         const match = allProducts
           .map(p => p.category)
@@ -1663,6 +1927,39 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (catalogueView) { catalogueView.scrollIntoView({ behavior: 'smooth' }); }
     }, 150);
   }
+
+  // Handle venue starter presets on /equipment/
+  document.querySelectorAll('[data-venue-preset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const preset = btn.getAttribute('data-venue-preset');
+      currentBrand = 'all';
+      currentPower = 'all';
+      if (brandSelect) brandSelect.value = 'all';
+      if (powerSelect) powerSelect.value = 'all';
+      if (preset === 'cafe') {
+        currentCategory = '__group_coffee';
+        searchQuery = '';
+      } else if (preset === 'bakery') {
+        currentCategory = '__group_bakery';
+        searchQuery = '';
+      } else if (preset === 'restaurant') {
+        currentCategory = 'Cooking Equipment';
+        searchQuery = '';
+      } else if (preset === 'hotel') {
+        currentCategory = 'Refrigeration and Cold Storage';
+        searchQuery = '';
+      } else if (preset === 'tea') {
+        currentCategory = '__group_tea';
+        searchQuery = '';
+      }
+      if (searchInput) searchInput.value = searchQuery;
+      currentPage = 1;
+      syncUrlState();
+      renderCategoryButtons();
+      applyFilters();
+      scrollToCatalogue();
+    });
+  });
 
   // Handle "View [Brand] Inventory →" buttons from the authorized brands section
   document.querySelectorAll('[data-brand-filter]').forEach(btn => {

@@ -2,3 +2,24 @@
 Thumbs.db
 .vscode/
 *.log
+
+# Local build, test & Lighthouse artifacts
+_site/
+_site_test/
+_site_prev/
+qa_screenshots/
+lh_*.json
+*.local.json
+
+# Private SEO strategy documents & internal agency reports (public repository protection)
+seo/25-*.md
+seo/26-*.md
+seo/27-*.md
+seo/28-*.csv
+seo/29-*.md
+seo/3*.md
+seo/3*.csv
+seo/private/
+seo/*-draft*.md
+seo/*-private*.md
+seo/*-watchlist*.csv

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Turn a restaurant or café menu into a structured bill of quantities (BOQ) for commercial kitchen suppliers in Sri Lanka using our editable starter schedule." />
+  <meta name="robots" content="index, follow" />
+  <title>Restaurant Menu to Kitchen Equipment Schedule | Sip &amp; Play</title>
+  <link rel="canonical" href="https://sipandplaylk.co/blog/menu-to-kitchen-equipment-schedule/" />
+  <link rel="icon" type="image/png" href="/images/favicon/favicon-192.png" />
+  <link rel="apple-touch-icon" href="/images/favicon/favicon-192.png" />
+  <link rel="stylesheet" href="../../style.css" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-normal-latin.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/playfair-display-normal-latin.woff2" crossorigin />
+
+  <meta property="og:site_name" content="Sip &amp; Play" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="How to Turn a Restaurant Menu into an Equipment List for a Supplier Quote" />
+  <meta property="og:description" content="Map each dish and busiest service window to shared stations and a supplier-ready commercial kitchen equipment schedule (BOQ)." />
+  <meta property="og:image" content="https://sipandplaylk.co/images/thermal_processing.webp" />
+  <meta property="og:image:alt" content="Menu-to-equipment schedule builder for Sri Lankan restaurants and cafés" />
+  <meta property="og:url" content="https://sipandplaylk.co/blog/menu-to-kitchen-equipment-schedule/" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Menu to Kitchen Equipment Schedule Guide | Sip &amp; Play" />
+  <meta name="twitter:description" content="Build a realistic opening equipment bill of quantities directly from your menu before requesting supplier quotes." />
+  <meta name="twitter:image" content="https://sipandplaylk.co/images/thermal_processing.webp" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://sipandplaylk.co/blog/menu-to-kitchen-equipment-schedule/#article",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://sipandplaylk.co/blog/menu-to-kitchen-equipment-schedule/"
+        },
+        "headline": "How to turn a restaurant menu into an equipment list for a supplier quote",
+        "description": "An editable, printable starter equipment schedule showing how dishes map to shared stations, utilities, opening essentials, and later upgrades.",
+        "image": "https://sipandplaylk.co/images/thermal_processing.webp",
+        "datePublished": "2026-12-30",
+        "dateModified": "2026-12-30",
+        "inLanguage": "en",
+        "articleSection": "Equipment & Procurement",
+        "isPartOf": { "@id": "https://sipandplaylk.co/blog/#blog" },
+        "author": {
+          "@type": "Organization",
+          "name": "Sip & Play Culinary Engineering Desk",
+          "url": "https://sipandplaylk.co/about/"
+        },
+        "publisher": { "@id": "https://sipandplaylk.co/#organization" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sipandplaylk.co/" },
+          { "@type": "ListItem", "position": 2, "name": "Sip & Play Insights", "item": "https://sipandplaylk.co/blog/" },
+          { "@type": "ListItem", "position": 3, "name": "Menu to Kitchen Equipment Schedule", "item": "https://sipandplaylk.co/blog/menu-to-kitchen-equipment-schedule/" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script src="../../analytics-init.js" defer></script>
+  <style>
+    .boq-inp, .boq-sel { width: 100%; padding: 0.4rem 0.45rem; border: 1px solid var(--border-light-hover); background: #fff; font-size: 0.8rem; color: var(--ink-pure); }
+    @media print { .no-print { display: none !important; } .boq-inp, .boq-sel { border: none; padding: 0; background: transparent; } .legal-table th, .legal-table td { padding: 0.3rem 0.4rem; font-size: 0.72rem; } }
+  </style>
+</head>
+
+<body class="theme-paper">
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+  <div id="scrollProgress"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="logo" href="../../">Sip <span class="amp">&amp;</span> Play</a>
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <a class="nav-link" href="../../">Home</a>
+        <a class="nav-link" href="../../about/">About</a>
+        <a class="nav-link" href="../../services/">Services</a>
+        <a class="nav-link" href="../../projects/">Projects</a>
+        <a class="nav-link" href="../../equipment/">Equipment</a>
+        <a class="nav-link" href="../../brands/">Brands</a>
+        <a class="nav-link" href="../../contact/">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn-premium btn-premium--primary" href="../../equipment/">Build Equipment List <span class="arrow-icon">→</span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobMenu">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mob-menu" id="mobMenu">
+    <div class="mob-menu-inner container">
+      <nav class="mob-nav-links" aria-label="Mobile Navigation">
+        <a class="mob-nav__link" href="../../">Home</a>
+        <a class="mob-nav__link" href="../../about/">About</a>
+        <a class="mob-nav__link" href="../../services/">Services</a>
+        <a class="mob-nav__link" href="../../projects/">Projects</a>
+        <a class="mob-nav__link" href="../../equipment/">Equipment</a>
+        <a class="mob-nav__link" href="../../brands/">Brands</a>
+        <a class="mob-nav__link" href="../../contact/">Contact</a>
+      </nav>
+      <div class="mob-menu-footer">
+        <a class="btn-premium btn-premium--primary" style="width: 100%; margin-bottom: 1rem;" href="../../equipment/">Build My Equipment List <span class="arrow-icon">→</span></a>
+      </div>
+    </div>
+  </div>
+
+  <main id="mainContent">
+    <section class="legal-header theme-charcoal">
+      <div class="container">
+        <nav class="article-breadcrumb" aria-label="Breadcrumb">
+          <a href="../../">Home</a>
+          <span class="sep">/</span>
+          <a href="../">Insights</a>
+          <span class="sep">/</span>
+          <span>Equipment &amp; Procurement</span>
+        </nav>
+        <span class="section-tag">EQUIPMENT PROCUREMENT WORKSHEET &mdash; BILL OF QUANTITIES</span>
+        <h1 class="editorial" style="font-size:var(--t-hero); line-height:1.06; max-width:980px; margin-bottom:var(--sp-6);">
+          How to turn a restaurant menu into an <em>equipment list for a supplier quote.</em>
+        </h1>
+        <p style="font-size:var(--t-xl); line-height:1.7; max-width:840px; font-weight:300; margin-bottom:var(--sp-4);">
+          Start from actual dishes and busiest service windows—not a generic master catalogue—so you see which machines are genuinely needed on day one and which dishes can share a station.
+        </p>
+        <p style="font-family:var(--font-mono); font-size:0.74rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-brand);">
+          Published Dec 30, 2026 &bull; Compatible With Sip &amp; Play Equipment Schedule
+        </p>
+      </div>
+    </section>
+
+    <section class="section-pad theme-paper">
+      <div class="container">
+        <div class="legal-layout">
+          <aside class="legal-sidebar">
+            <div class="legal-toc-card">
+              <div class="legal-toc-title">
+                <span>On This Page</span>
+                <span style="font-family:var(--font-mono); font-size:0.75rem; color:var(--accent-brand);">5 Sections</span>
+              </div>
+              <nav class="legal-toc-nav">
+                <a href="#sec-method" class="legal-toc-link active"><span class="legal-toc-num">01.</span> Menu-First Method</a>
+                <a href="#sec-example" class="legal-toc-link"><span class="legal-toc-num">02.</span> Fictional Café Example</a>
+                <a href="#sec-builder" class="legal-toc-link"><span class="legal-toc-num">03.</span> Editable Starter Schedule</a>
+                <a href="#sec-mistakes" class="legal-toc-link"><span class="legal-toc-num">04.</span> Common BOQ Mistakes</a>
+                <a href="#sec-next" class="legal-toc-link"><span class="legal-toc-num">05.</span> Build Your Schedule</a>
+              </nav>
+            </div>
+            <div class="arch-card" style="margin-top:var(--sp-6);">
+              <span class="section-tag" style="margin-bottom:0.5rem;">Interactive Catalogue</span>
+              <a href="../../equipment/" class="btn-premium btn-premium--primary" style="font-size:0.78rem; padding:0.45rem 0.9rem; text-align:center; display:block; margin-bottom:0.5rem;">Build My Equipment List →</a>
+              <a href="../../commercial-kitchen-design/" class="btn-premium btn-premium--secondary" style="font-size:0.78rem; padding:0.45rem 0.9rem; text-align:center; display:block;">Commercial Kitchen Design →</a>
+            </div>
+          </aside>
+
+          <div class="legal-content">
+            <section id="sec-method" class="legal-section">
+              <span class="legal-section-tag">01 / DIRECT ANSWER</span>
+              <h2 class="legal-section-title">Which equipment is required at opening and what can share a station?</h2>
+              <div class="legal-prose">
+                <p>
+                  List every menu category, note its busiest 60-minute service window, break down the holding/prep/cooking steps, and assign a <strong>Shared Station ID</strong> (for example, <code>BAR-01</code> or <code>HOT-01</code>). Only when two simultaneous peak tasks physically collide—or require conflicting temperatures—do you add a second dedicated machine.
+                </p>
+                <p>
+                  Label every row as <strong>Opening Essential</strong>, <strong>Optional</strong>, or <strong>Later Upgrade</strong> before asking a supplier for a bill of quantities (BOQ) quotation.
+                </p>
+              </div>
+            </section>
+
+            <section id="sec-example" class="legal-section">
+              <span class="legal-section-tag">02 / FICTIONAL WORKED EXAMPLE</span>
+              <h2 class="legal-section-title">Fictional Café Menu Mapped to Shared Stations</h2>
+              <div class="legal-prose">
+                <p style="font-size:0.88rem; color:var(--stone-dark);">
+                  <strong>Note:</strong> The sample café menu below is a <em>fictional illustration</em> for teaching the worksheet method—it is not a Sip &amp; Play customer or real deployment.
+                </p>
+                <ul class="article-checklist">
+                  <li><strong>Espresso &amp; Milk Coffee share one station (<code>BAR-01</code>):</strong> Both drinks pull from the same commercial espresso machine (with milk steamed via its steam wand) rather than buying separate appliances.</li>
+                  <li><strong>Iced Tea uses a tea brewing step + ice storage (<code>BAR-02</code>):</strong> Depending on volume, fresh loose-leaf tea uses a dedicated tea brewer paired with bar ice storage.</li>
+                  <li><strong>Delivered Pastries change the oven decision (<code>DISP-01</code>):</strong> Because pastries arrive already baked from an external bakery, the café only needs a chilled/ambient display cabinet (and optionally a compact reheating unit) at opening—<em>not</em> a full commercial deck oven, spiral mixer, and proofer.</li>
+                  <li><strong>What menu change triggers a new station:</strong> If the café later decides to bake croissants and bread dough from scratch on site, that menu change adds a dedicated bakery production station (mixer, proofer, deck/convection oven, and 3-phase power check).</li>
+                </ul>
+              </div>
+            </section>
+
+            <section id="sec-builder" class="legal-section">
+              <span class="legal-section-tag">03 / EDITABLE &amp; PRINTABLE BOQ STARTER SCHEDULE</span>
+              <h2 class="legal-section-title">Menu-to-Equipment Schedule Worksheet</h2>
+              <div class="legal-prose">
+                <p>Edit the sample rows below or add rows for your own dishes. Print or copy your BOQ cleanly—entered notes stay local in your browser and are never placed into a shareable URL.</p>
+                <div class="legal-table-container">
+                  <table class="legal-table" id="boqTable">
+                    <thead>
+                      <tr>
+                        <th scope="col" style="min-width:120px;">Menu Item</th>
+                        <th scope="col" style="min-width:105px;">Busiest Service</th>
+                        <th scope="col" style="min-width:120px;">Prep / Cook Step</th>
+                        <th scope="col" style="min-width:130px;">Equipment Function</th>
+                        <th scope="col" style="min-width:85px;">Station ID</th>
+                        <th scope="col" style="min-width:65px;">Qty</th>
+                        <th scope="col" style="min-width:105px;">Utility to Check</th>
+                        <th scope="col" style="min-width:125px;">Priority</th>
+                        <th scope="col" style="min-width:95px;">Owner</th>
+                      </tr>
+                    </thead>
+                    <tbody id="boqBody">
+                      <tr>
+                        <td><input class="boq-inp" type="text" value="Espresso (Fictional)" aria-label="Menu item 1" /></td>
+                        <td><input class="boq-inp" type="text" value="Morning rush" aria-label="Busiest service 1" /></td>
+                        <td><input class="boq-inp" type="text" value="Grind &amp; pull shot" aria-label="Prep step 1" /></td>
+                        <td><input class="boq-inp" type="text" value="Commercial espresso machine + grinder" aria-label="Equipment function 1" /></td>
+                        <td><input class="boq-inp" type="text" value="BAR-01" aria-label="Station ID 1" /></td>
+                        <td><input class="boq-inp" type="number" min="1" value="1" aria-label="Quantity 1" /></td>
+                        <td><input class="boq-inp" type="text" value="220V + softener + AVR" aria-label="Utility 1" /></td>
+                        <td><select class="boq-sel" aria-label="Priority 1"><option selected>Opening Essential</option><option>Optional</option><option>Later Upgrade</option></select></td>
+                        <td><input class="boq-inp" type="text" value="Supplier" aria-label="Owner 1" /></td>
+                      </tr>
+                      <tr>
+                        <td><input class="boq-inp" type="text" value="Milk Coffee (Fictional)" aria-label="Menu item 2" /></td>
+                        <td><input class="boq-inp" type="text" value="Morning rush" aria-label="Busiest service 2" /></td>
+                        <td><input class="boq-inp" type="text" value="Steam milk &amp; pull shot" aria-label="Prep step 2" /></td>
+                        <td><input class="boq-inp" type="text" value="Shared espresso steam + under-counter milk chiller" aria-label="Equipment function 2" /></td>
+                        <td><input class="boq-inp" type="text" value="BAR-01" aria-label="Station ID 2" /></td>
+                        <td><input class="boq-inp" type="number" min="1" value="1" aria-label="Quantity 2" /></td>
+                        <td><input class="boq-inp" type="text" value="220V 13A chiller" aria-label="Utility 2" /></td>
+                        <td><select class="boq-sel" aria-label="Priority 2"><option selected>Opening Essential</option><option>Optional</option><option>Later Upgrade</option></select></td>
+                        <td><input class="boq-inp" type="text" value="Supplier" aria-label="Owner 2" /></td>
+                      </tr>
+                      <tr>
+                        <td><input class="boq-inp" type="text" value="Iced Tea (Fictional)" aria-label="Menu item 3" /></td>
+                        <td><input class="boq-inp" type="text" value="Afternoon" aria-label="Busiest service 3" /></td>
+                        <td><input class="boq-inp" type="text" value="Brew tea base &amp; chill over ice" aria-label="Prep step 3" /></td>
+                        <td><input class="boq-inp" type="text" value="Commercial tea brewer + cube ice maker" aria-label="Equipment function 3" /></td>
+                        <td><input class="boq-inp" type="text" value="BAR-02" aria-label="Station ID 3" /></td>
+                        <td><input class="boq-inp" type="number" min="1" value="1" aria-label="Quantity 3" /></td>
+                        <td><input class="boq-inp" type="text" value="220V + water + drain" aria-label="Utility 3" /></td>
+                        <td><select class="boq-sel" aria-label="Priority 3"><option selected>Opening Essential</option><option>Optional</option><option>Later Upgrade</option></select></td>
+                        <td><input class="boq-inp" type="text" value="Supplier" aria-label="Owner 3" /></td>
+                      </tr>
+                      <tr>
+                        <td><input class="boq-inp" type="text" value="Delivered Pastry (Fictional)" aria-label="Menu item 4" /></td>
+                        <td><input class="boq-inp" type="text" value="All day" aria-label="Busiest service 4" /></td>
+                        <td><input class="boq-inp" type="text" value="Hold chilled &amp; plate" aria-label="Prep step 4" /></td>
+                        <td><input class="boq-inp" type="text" value="Pastry display showcase (oven deferred)" aria-label="Equipment function 4" /></td>
+                        <td><input class="boq-inp" type="text" value="DISP-01" aria-label="Station ID 4" /></td>
+                        <td><input class="boq-inp" type="number" min="1" value="1" aria-label="Quantity 4" /></td>
+                        <td><input class="boq-inp" type="text" value="220V 13A socket" aria-label="Utility 4" /></td>
+                        <td><select class="boq-sel" aria-label="Priority 4"><option selected>Opening Essential</option><option>Optional</option><option>Later Upgrade</option></select></td>
+                        <td><input class="boq-inp" type="text" value="Supplier" aria-label="Owner 4" /></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="no-print" style="display:flex; flex-wrap:wrap; gap:0.65rem; margin-top:1rem; align-items:center;">
+                  <button type="button" id="btnAddBoqRow" class="btn btn--outline" style="padding:0.55rem 0.95rem; font-size:0.8rem;">+ Add Menu Row</button>
+                  <button type="button" id="btnCopyBoq" class="btn btn--outline" style="padding:0.55rem 0.95rem; font-size:0.8rem;">Copy Schedule Text</button>
+                  <button type="button" id="btnPrintBoq" class="btn btn--outline" style="padding:0.55rem 0.95rem; font-size:0.8rem;">Print Schedule</button>
+                  <span id="boqFeedback" aria-live="polite" style="font-family:var(--font-mono); font-size:0.75rem; color:var(--accent-brand);"></span>
+                </div>
+              </div>
+            </section>
+
+            <section id="sec-mistakes" class="legal-section">
+              <span class="legal-section-tag">04 / MISTAKES TO AVOID</span>
+              <h2 class="legal-section-title">Three Equipment-List Mistakes That Inflate Opening Budgets</h2>
+              <div class="legal-prose">
+                <ul class="article-checklist">
+                  <li><strong>Buying dedicated single-purpose machines for low-volume items:</strong> Group dishes that share heat or cold zones before adding hardware.</li>
+                  <li><strong>Copying another venue’s checklist blindly:</strong> A 200-seat hotel buffet and a 35-seat café have completely different holding, dishwashing, and power needs.</li>
+                  <li><strong>Forgetting support infrastructure:</strong> Prep tables, handwashing sinks, grease traps, water softeners, and AVRs belong on the schedule alongside headline cooking and espresso equipment.</li>
+                </ul>
+              </div>
+            </section>
+
+            <section id="sec-next" class="legal-section">
+              <span class="legal-section-tag">05 / NEXT STEP</span>
+              <h2 class="legal-section-title">Match Your Schedule to Verified Equipment Models</h2>
+              <div class="legal-prose">
+                <p>
+                  Compare station checklists in our <a href="../restaurant-kitchen-equipment-checklist/">Restaurant Kitchen Equipment Checklist</a> and <a href="../hotel-kitchen-equipment-procurement-guide/">Hotel Kitchen Equipment Procurement Guide</a>, or explore our hubs for <a href="../../commercial-coffee-machines/">Coffee Machines</a>, <a href="../../commercial-tea-machines/">Tea Machines</a>, and <a href="../../commercial-kitchen-design/">Commercial Kitchen Design</a>.
+                </p>
+              </div>
+            </section>
+
+            <div class="article-cta-box no-print">
+              <h3>Ready to Turn Your BOQ Into an Itemised Quote?</h3>
+              <p>
+                Add verified units straight to your project schedule in our interactive Equipment Catalogue and generate a structured quotation request.
+              </p>
+              <div class="cta-actions">
+                <a href="../../equipment/" class="btn-premium btn-premium--primary">Build my equipment list <span class="arrow-icon">→</span></a>
+                <a href="../../contact/#quote" class="btn-premium btn-premium--secondary" style="border-color:rgba(255,255,255,0.3); color:#fff;">Request an Itemised Quote</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer theme-charcoal">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4 class="footer-brand">Sip <span class="amp">&amp;</span> Play</h4>
+          <p class="footer-desc">Designing, supplying, and building high-performance commercial kitchens for hotels, resorts, and industrial operations across Sri Lanka, Maldives, and Thailand.</p>
+        </div>
+        <div class="footer-col">
+          <h5 class="footer-title">Company</h5>
+          <a href="../../about/">About</a>
+          <a href="../../services/">Services</a>
+          <a href="../../projects/">Projects</a>
+          <a href="../../blog/">Blogs</a>
+          <a href="../../contact/">Contact</a>
+          <a href="../../terms/">Terms &amp; Conditions</a>
+          <a href="../../privacy/">Privacy Policy</a>
+        </div>
+        <div class="footer-col">
+          <h5 class="footer-title">Equipment</h5>
+          <a href="../../commercial-coffee-machines/">Coffee &amp; Espresso</a>
+          <a href="../../commercial-tea-machines/">Commercial Tea Machines</a>
+          <a href="../../commercial-cooking-equipment/">Cooking</a>
+          <a href="../../commercial-refrigeration/">Refrigeration</a>
+          <a href="../../commercial-ice-machines/">Commercial Ice Machines</a>
+          <a href="../../commercial-bakery-equipment/">Bakery</a>
+          <a href="../../stainless-steel-kitchen-fabrication/">Stainless Steel Fabrication</a>
+          <a href="../../equipment/">Full Catalogue</a>
+        </div>
+        <div class="footer-col">
+          <h5 class="footer-title">Services</h5>
+          <a href="../../commercial-kitchen-design/">Commercial Kitchen Design</a>
+          <a href="../../services/#workflow">Workflow Optimization</a>
+          <a href="../../services/#interiors">Restaurant Interiors</a>
+          <a href="../../brands/">Authorized Brands</a>
+        </div>
+        <div class="footer-col">
+          <h5 class="footer-title">Contact</h5>
+          <a href="tel:+94702700500">Phone: +94 702 700 500</a>
+          <a href="https://wa.me/94702700500">WhatsApp: +94 702 700 500</a>
+          <a href="mailto:info@sipandplay.lk">Email: info@sipandplay.lk</a>
+          <p>11A/1 Rathnawali Rd, Dehiwela</p>
+          <div class="social-links">
+            <a href="https://www.instagram.com/sipandplay.co/" target="_blank" rel="noopener">Instagram</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Sip &amp; Play. All rights reserved. &bull; <a href="../../terms/" class="footer-legal-link">Terms &amp; Conditions</a> &bull; <a href="../../privacy/" class="footer-legal-link">Privacy Policy</a></p>
+        <p class="footer-agency">Designed and Developed by <a href="https://universalcode.site/" target="_blank" rel="noopener sponsored nofollow" class="footer-agency-link">UCODE</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../script.js" defer></script>
+  <script>
+    (function () {
+      var tbody = document.getElementById('boqBody');
+      var addBtn = document.getElementById('btnAddBoqRow');
+      var copyBtn = document.getElementById('btnCopyBoq');
+      var printBtn = document.getElementById('btnPrintBoq');
+      var fb = document.getElementById('boqFeedback');
+
+      if (addBtn && tbody) {
+        addBtn.addEventListener('click', function () {
+          var n = tbody.querySelectorAll('tr').length + 1;
+          var tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td><input class="boq-inp" type="text" placeholder="Dish / drink" aria-label="Menu item ' + n + '" /></td>' +
+            '<td><input class="boq-inp" type="text" placeholder="Peak window" aria-label="Busiest service ' + n + '" /></td>' +
+            '<td><input class="boq-inp" type="text" placeholder="Prep/cook step" aria-label="Prep step ' + n + '" /></td>' +
+            '<td><input class="boq-inp" type="text" placeholder="Equipment function" aria-label="Equipment function ' + n + '" /></td>' +
+            '<td><input class="boq-inp" type="text" placeholder="STN-01" aria-label="Station ID ' + n + '" /></td>' +
+            '<td><input class="boq-inp" type="number" min="1" value="1" aria-label="Quantity ' + n + '" /></td>' +
+            '<td><input class="boq-inp" type="text" placeholder="Power/gas/water" aria-label="Utility ' + n + '" /></td>' +
+            '<td><select class="boq-sel" aria-label="Priority ' + n + '"><option>Opening Essential</option><option>Optional</option><option>Later Upgrade</option></select></td>' +
+            '<td><input class="boq-inp" type="text" placeholder="Supplier/Client" aria-label="Owner ' + n + '" /></td>';
+          tbody.appendChild(tr);
+        });
+      }
+
+      if (copyBtn && tbody) {
+        copyBtn.addEventListener('click', function () {
+          var lines = ['MENU-TO-EQUIPMENT SCHEDULE (SIP & PLAY BOQ WORKSHEET)'];
+          tbody.querySelectorAll('tr').forEach(function (tr, i) {
+            var cells = tr.querySelectorAll('input, select');
+            var vals = Array.from(cells).map(function (c) { return (c.value || '').trim() || '-'; });
+            lines.push((i + 1) + '. ' + vals[0] + ' | Peak: ' + vals[1] + ' | Step: ' + vals[2] + ' | Equip: ' + vals[3] + ' | Station: ' + vals[4] + ' | Qty: ' + vals[5] + ' | Utility: ' + vals[6] + ' | ' + vals[7] + ' | Owner: ' + vals[8]);
+          });
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(lines.join('\n')).then(function () {
+              if (fb) fb.textContent = 'Equipment schedule copied.';
+            }).catch(function () {});
+          }
+        });
+      }
+
+      if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
+    })();
+  </script>
+</body>
+
+</html>
