@@ -10,12 +10,9 @@
   <link rel="icon" type="image/png" href="/images/favicon/favicon-192.png" />
   <link rel="apple-touch-icon" href="/images/favicon/favicon-192.png" />
   <link rel="stylesheet" href="../style.css" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-normal-latin.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/playfair-display-normal-latin.woff2" crossorigin />
   <link rel="preload" as="image" href="../images/factory_5.webp" fetchpriority="high" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
-    rel="stylesheet" />
   <style>
     /* ============================================================
        DEMO PAGE BASE & STRICT HORIZONTAL OVERFLOW PROTECTION
@@ -1065,9 +1062,12 @@
 
   </main>
 
+  <script src="../brands_products_data.js" defer></script>
+  <script src="../catalog_products_normalized.js" defer></script>
+  <script src="../products-data.js" defer></script>
   <script src="../script.js" defer></script>
 
-  <!-- DEMO LOCKDOWN & AI CONCIERGE CHATBOT (ONLY ON /demo/) -->
+  <!-- DEMO LOCKDOWN & B2B SALES CONSULTATION AI ASSISTANT (ONLY ON /demo/) -->
   <script>
     // Prevent any navigation clicks inside the duplicated landing page so the client stays on /demo/
     document.addEventListener('click', function (e) {
@@ -1078,22 +1078,1541 @@
       }
     }, true);
 
-    (function initSipAndPlayChatbot() {
-      function mountChatbot() {
-        if (document.getElementById("snpChatRoot")) return;
+    (function initSipAndPlayB2BAssistant() {
+      'use strict';
 
-        const wrapper = document.createElement("div");
+      const API_URL = 'https://sip-and-play-chat-api.ucodelk26.workers.dev';
+      const STATE_STORAGE_KEY = 'snp_demo_b2b_state_v1';
+      const LEGACY_STORAGE_KEY = 'snp_chat_history_v1';
+      const WHATSAPP_NUMBER = '94702700500';
+      const WA_MAX_SAFE_LENGTH = 1650;
+
+      /* ------------------------------------------------------------
+         CENTRALISED OFFICIAL DOMAIN & VERIFIED SITEMAP ROUTE REGISTRY
+         Source of truth: https://sipandplaylk.co/sitemap.xml (48 canonical routes)
+      ------------------------------------------------------------ */
+      const SIP_OFFICIAL_SITE = Object.freeze({
+        ORIGIN: 'https://sipandplaylk.co',
+        HOME_URL: 'https://sipandplaylk.co/',
+        PHONE_DISPLAY: '+94 702 700 500',
+        EMAIL: 'info@sipandplay.lk',
+        ADDRESS: '11A/1 Rathnawali Road, Dehiwela, Colombo, Sri Lanka',
+        HOURS: 'Mon–Sat, 10:00 AM – 7:00 PM',
+        VERIFIED_PATHS: new Set([
+          '/',
+          '/about/',
+          '/services/',
+          '/projects/',
+          '/equipment/',
+          '/equipment/innosong-zs3101/',
+          '/equipment/innosong-zs3105/',
+          '/equipment/innosong-zs3202/',
+          '/equipment/tz-kt3-2a/',
+          '/equipment/tz-galaxy-vk-1/',
+          '/equipment/tz-galaxy-vk-2/',
+          '/brands/',
+          '/contact/',
+          '/commercial-kitchen-design/',
+          '/commercial-coffee-machines/',
+          '/commercial-tea-machines/',
+          '/commercial-cooking-equipment/',
+          '/commercial-refrigeration/',
+          '/commercial-ice-machines/',
+          '/commercial-bakery-equipment/',
+          '/stainless-steel-kitchen-fabrication/',
+          '/blog/',
+          '/blog/commercial-coffee-machine-quote-checklist-sri-lanka/',
+          '/blog/tea-brewer-vs-premix-dispenser/',
+          '/blog/restaurant-kitchen-site-checklist-before-lease/',
+          '/blog/menu-to-kitchen-equipment-schedule/',
+          '/blog/commercial-kitchen-design-complete-planning-guide/',
+          '/blog/commercial-kitchen-equipment-buying-guide-sri-lanka/',
+          '/blog/commercial-espresso-machine-buying-guide-sri-lanka/',
+          '/blog/commercial-kitchen-mep-engineering-ventilation-guide/',
+          '/blog/restaurant-kitchen-workflow-optimization-guide/',
+          '/blog/hotel-kitchen-equipment-procurement-guide/',
+          '/blog/restaurant-kitchen-equipment-checklist/',
+          '/blog/how-to-start-plan-coffee-shop-cafe-sri-lanka/',
+          '/blog/under-counter-tea-espresso-steam-systems-explained/',
+          '/blog/edible-coffee-beverage-printing-technology-guide/',
+          '/blog/one-group-vs-two-group-commercial-espresso-machines/',
+          '/blog/commercial-refrigeration-cold-storage-planning-guide/',
+          '/blog/walk-in-cold-room-vs-reach-in-chillers-guide/',
+          '/blog/commercial-bakery-equipment-oven-mixer-guide/',
+          '/blog/cloud-kitchen-bakery-production-facility-planning/',
+          '/blog/stainless-steel-commercial-kitchen-fabrication-guide/',
+          '/blog/commercial-dishwashing-warewashing-area-design/',
+          '/blog/how-to-choose-commercial-kitchen-equipment-supplier/',
+          '/blog/commercial-kitchen-equipment-maintenance-commissioning/',
+          '/blog/high-volume-catering-industrial-kitchen-design/',
+          '/terms/',
+          '/privacy/'
+        ]),
+        LEGACY_PATH_MAP: Object.freeze({
+          '/index.html': '/',
+          '/about.html': '/about/',
+          '/services.html': '/services/',
+          '/solutions': '/services/',
+          '/solutions/': '/services/',
+          '/solutions.html': '/services/',
+          '/projects.html': '/projects/',
+          '/equipment.html': '/equipment/',
+          '/catalogue': '/equipment/',
+          '/catalogue/': '/equipment/',
+          '/catalog': '/equipment/',
+          '/catalog/': '/equipment/',
+          '/products': '/equipment/',
+          '/products/': '/equipment/',
+          '/restaurant-equipment': '/equipment/',
+          '/restaurant-equipment/': '/equipment/',
+          '/restaurant-equipment.html': '/equipment/',
+          '/commercial-kitchen-equipment': '/equipment/',
+          '/commercial-kitchen-equipment/': '/equipment/',
+          '/commercial-kitchen-equipment.html': '/equipment/',
+          '/brands.html': '/brands/',
+          '/contact.html': '/contact/',
+          '/commercial-kitchen-design.html': '/commercial-kitchen-design/',
+          '/restaurant-kitchen-design': '/commercial-kitchen-design/',
+          '/restaurant-kitchen-design/': '/commercial-kitchen-design/',
+          '/restaurant-kitchen-design.html': '/commercial-kitchen-design/',
+          '/espresso-machines': '/commercial-coffee-machines/',
+          '/espresso-machines/': '/commercial-coffee-machines/',
+          '/espresso-machines.html': '/commercial-coffee-machines/',
+          '/coffee-machines': '/commercial-coffee-machines/',
+          '/coffee-machines/': '/commercial-coffee-machines/',
+          '/tea-machines': '/commercial-tea-machines/',
+          '/tea-machines/': '/commercial-tea-machines/',
+          '/blogs': '/blog/',
+          '/blogs/': '/blog/',
+          '/insights': '/blog/',
+          '/insights/': '/blog/',
+          '/terms.html': '/terms/',
+          '/privacy.html': '/privacy/'
+        }),
+        DEDICATED_PRODUCT_PATHS: Object.freeze({
+          'ZS3101': '/equipment/innosong-zs3101/',
+          'ZS3105': '/equipment/innosong-zs3105/',
+          'ZS3202': '/equipment/innosong-zs3202/',
+          'KT3-2A': '/equipment/tz-kt3-2a/',
+          'VK-1': '/equipment/tz-galaxy-vk-1/',
+          'VK-2': '/equipment/tz-galaxy-vk-2/'
+        })
+      });
+
+      function officialUrl(pathname, queryString) {
+        const cleanPath = SIP_OFFICIAL_SITE.VERIFIED_PATHS.has(pathname) ? pathname : '/';
+        return SIP_OFFICIAL_SITE.ORIGIN + cleanPath + (queryString || '');
+      }
+
+      function normalizeAndValidateOfficialUrl(rawCandidate) {
+        let raw = String(rawCandidate || '').trim();
+        if (!raw) return SIP_OFFICIAL_SITE.HOME_URL;
+
+        // Allow bare domain strings without scheme
+        if (/^(?:www\.)?not7pro\.github\.io/i.test(raw) || /^(?:www\.)?sipandplaylk\.co/i.test(raw)) {
+          raw = 'https://' + raw;
+        } else if (raw.startsWith('/sip-and-play/') || raw === '/sip-and-play') {
+          raw = SIP_OFFICIAL_SITE.ORIGIN + raw;
+        } else if (raw.startsWith('/')) {
+          raw = SIP_OFFICIAL_SITE.ORIGIN + raw;
+        }
+
+        let parsed;
+        try {
+          parsed = new URL(raw);
+        } catch (e) {
+          return SIP_OFFICIAL_SITE.HOME_URL;
+        }
+
+        const host = parsed.hostname.toLowerCase();
+        const isLegacyGithub = host === 'not7pro.github.io' || (host.endsWith('.github.io') && /^\/sip-and-play(?:\/|$)/i.test(parsed.pathname));
+        const isOfficialHost = host === 'sipandplaylk.co' || host === 'www.sipandplaylk.co';
+
+        if (!isLegacyGithub && !isOfficialHost) {
+          // Leave verified external links (e.g. wa.me or instagram.com/sipandplay.co) intact
+          return raw;
+        }
+
+        // Strip obsolete /sip-and-play prefix and normalize path
+        let pathname = parsed.pathname || '/';
+        pathname = pathname.replace(/^\/sip-and-play(?=\/|$)/i, '') || '/';
+        pathname = pathname.replace(/\/{2,}/g, '/');
+        if (/\/index\.html$/i.test(pathname)) {
+          pathname = pathname.replace(/\/index\.html$/i, '/');
+        }
+
+        const lowerPath = pathname.toLowerCase();
+        if (SIP_OFFICIAL_SITE.LEGACY_PATH_MAP[lowerPath]) {
+          pathname = SIP_OFFICIAL_SITE.LEGACY_PATH_MAP[lowerPath];
+        } else {
+          const withSlash = lowerPath.endsWith('/') ? lowerPath : lowerPath + '/';
+          if (SIP_OFFICIAL_SITE.VERIFIED_PATHS.has(lowerPath)) {
+            pathname = lowerPath;
+          } else if (SIP_OFFICIAL_SITE.VERIFIED_PATHS.has(withSlash)) {
+            pathname = withSlash;
+          } else {
+            // Map any unverified / hallucinated AI path safely to the closest verified canonical page
+            if (/zs3101/i.test(lowerPath)) pathname = '/equipment/innosong-zs3101/';
+            else if (/zs3105/i.test(lowerPath)) pathname = '/equipment/innosong-zs3105/';
+            else if (/zs3202/i.test(lowerPath)) pathname = '/equipment/innosong-zs3202/';
+            else if (/kt3-2a/i.test(lowerPath)) pathname = '/equipment/tz-kt3-2a/';
+            else if (/vk-1/i.test(lowerPath)) pathname = '/equipment/tz-galaxy-vk-1/';
+            else if (/vk-2/i.test(lowerPath)) pathname = '/equipment/tz-galaxy-vk-2/';
+            else if (/\/blog|insight|article|guide/i.test(lowerPath)) pathname = '/blog/';
+            else if (/coffee|espresso/i.test(lowerPath)) pathname = '/commercial-coffee-machines/';
+            else if (/tea/i.test(lowerPath)) pathname = '/commercial-tea-machines/';
+            else if (/ice/i.test(lowerPath)) pathname = '/commercial-ice-machines/';
+            else if (/refrig|fridge|chiller|cold/i.test(lowerPath)) pathname = '/commercial-refrigeration/';
+            else if (/bakery|pastry|oven/i.test(lowerPath)) pathname = '/commercial-bakery-equipment/';
+            else if (/cook/i.test(lowerPath)) pathname = '/commercial-cooking-equipment/';
+            else if (/stainless|fabricat|sus304/i.test(lowerPath)) pathname = '/stainless-steel-kitchen-fabrication/';
+            else if (/design|layout|mep/i.test(lowerPath)) pathname = '/commercial-kitchen-design/';
+            else if (/equipment|catalog|product|machine/i.test(lowerPath)) pathname = '/equipment/';
+            else if (/brand/i.test(lowerPath)) pathname = '/brands/';
+            else if (/project|portfolio/i.test(lowerPath)) pathname = '/projects/';
+            else if (/service|solution/i.test(lowerPath)) pathname = '/services/';
+            else if (/about/i.test(lowerPath)) pathname = '/about/';
+            else if (/contact|quote|enquiry|inquiry/i.test(lowerPath)) pathname = '/contact/';
+            else if (/privacy/i.test(lowerPath)) pathname = '/privacy/';
+            else if (/term/i.test(lowerPath)) pathname = '/terms/';
+            else pathname = '/';
+          }
+        }
+
+        // Preserve safe verified query parameters only on /equipment/ and /contact/
+        let cleanSearch = '';
+        if (pathname === '/equipment/' && parsed.search) {
+          const allowedEqParams = ['q', 'category', 'brand', 'power'];
+          const outParams = new URLSearchParams();
+          allowedEqParams.forEach((k) => {
+            const v = parsed.searchParams.get(k);
+            if (v) outParams.set(k, v);
+          });
+          const qs = outParams.toString();
+          if (qs) cleanSearch = '?' + qs;
+        } else if (pathname === '/contact/' && parsed.search) {
+          const outParams = new URLSearchParams();
+          ['product', 'subject'].forEach((k) => {
+            const v = parsed.searchParams.get(k);
+            if (v) outParams.set(k, v);
+          });
+          const qs = outParams.toString();
+          if (qs) cleanSearch = '?' + qs;
+        }
+
+        return SIP_OFFICIAL_SITE.ORIGIN + pathname + cleanSearch;
+      }
+
+      // Strict non-PII analytics audit buffer for local verification
+      window.__snpDemoAnalyticsLog = window.__snpDemoAnalyticsLog || [];
+
+      function createEmptyProfile() {
+        return {
+          customerName: '',
+          businessName: '',
+          businessType: '',
+          location: '',
+          businessStage: '',
+          equipmentRequirements: [],
+          specificProductsOfInterest: [],
+          expectedDailyProduction: '',
+          peakHourDemand: '',
+          availableSpace: '',
+          budgetLkr: '',
+          budgetSkipped: false,
+          purchaseTimeline: '',
+          existingEquipment: '',
+          installationRequirements: '',
+          trainingRequirements: '',
+          maintenanceRequirements: '',
+          additionalPreferences: '',
+          unansweredQuestions: [],
+          recommendedProducts: [],
+          selectedProducts: [],
+          supportMode: false
+        };
+      }
+
+      function escapeHtml(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function cleanProductName(rawName) {
+        const s = String(rawName || '').trim();
+        if (!s) return '';
+        // Strip parenthetical Chinese translations when an English title is already present
+        const stripped = s.replace(/\s*\([\u4e00-\u9fff][^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
+        if (stripped && /[A-Za-z]/.test(stripped)) {
+          // If leading Chinese precedes English parenthetical e.g. "小型商用制冰机 (Commercial Ice Maker)"
+          const leadCnMatch = stripped.match(/^[\u4e00-\u9fff\s/()\-A-Z0-9]*\(([A-Za-z][^)]+)\)$/);
+          if (leadCnMatch && /^[\u4e00-\u9fff]/.test(stripped)) {
+            return leadCnMatch[1].trim();
+          }
+          return stripped.replace(/^[\u4e00-\u9fff\s]+\(([^)]+)\)/, '$1').trim();
+        }
+        return s;
+      }
+
+      function primarySkuOf(sku) {
+        return String(sku || '').split('/')[0].trim();
+      }
+
+      function resolveDemoImagePath(rawImg) {
+        const img = String(rawImg || '').trim();
+        if (!img || img.includes('placeholder') || img.includes('REPLACE-WITH')) return '';
+        let pathPart = img;
+        if (!pathPart.startsWith('http') && !pathPart.startsWith('/') && !pathPart.startsWith('../')) {
+          pathPart = '../' + pathPart;
+        }
+        if (pathPart.startsWith('http')) return pathPart;
+        return pathPart.split('/').map((seg) => {
+          if (!seg || seg === '..' || seg === '.') return seg;
+          try {
+            return encodeURIComponent(decodeURIComponent(seg));
+          } catch (e) {
+            return encodeURIComponent(seg);
+          }
+        }).join('/');
+      }
+
+      function resolveProductUrl(product) {
+        const pSku = primarySkuOf(product && product.sku);
+        const upper = pSku.toUpperCase();
+        if (SIP_OFFICIAL_SITE.DEDICATED_PRODUCT_PATHS[upper]) {
+          return SIP_OFFICIAL_SITE.ORIGIN + SIP_OFFICIAL_SITE.DEDICATED_PRODUCT_PATHS[upper];
+        }
+        return SIP_OFFICIAL_SITE.ORIGIN + '/equipment/?q=' + encodeURIComponent(pSku || (product && product.name) || '');
+      }
+
+      /* ------------------------------------------------------------
+         PHASE 7 — PRIVACY-SAFE CONVERSION ANALYTICS
+         Zero PII, zero customer names, zero budgets, zero chat text,
+         zero WhatsApp prefilled URLs ever enter analytics payloads.
+      ------------------------------------------------------------ */
+      function trackChatbotEvent(eventName, safeMeta) {
+        const allowedKeys = [
+          'page_type',
+          'content_category',
+          'equipment_category',
+          'equipment_name',
+          'brand_name',
+          'cta_location',
+          'contact_method',
+          'link_type',
+          'results_count',
+          'scheduled_models_count'
+        ];
+        const clean = {
+          page_type: 'ai_consultation_demo',
+          cta_location: 'ai_b2b_chatbot'
+        };
+        if (safeMeta && typeof safeMeta === 'object') {
+          allowedKeys.forEach((k) => {
+            const v = safeMeta[k];
+            if (v !== undefined && v !== null && v !== '') {
+              clean[k] = typeof v === 'string' ? v.slice(0, 80) : v;
+            }
+          });
+        }
+        window.__snpDemoAnalyticsLog.push({
+          event: eventName,
+          params: Object.assign({}, clean),
+          ts: Date.now()
+        });
+        if (window.__snpDemoAnalyticsLog.length > 60) {
+          window.__snpDemoAnalyticsLog.shift();
+        }
+        if (window.SipAnalytics && typeof window.SipAnalytics.track === 'function') {
+          window.SipAnalytics.track(eventName, clean);
+        }
+      }
+
+      /* ------------------------------------------------------------
+         CATALOGUE INDEXING & VERIFICATION ENGINE
+      ------------------------------------------------------------ */
+      function buildCatalogueIndex() {
+        const rawList = Array.isArray(window.SIP_PRODUCTS) ? window.SIP_PRODUCTS : [];
+        const items = [];
+        const bySku = new Map();
+
+        rawList.forEach((p) => {
+          if (!p || !p.name || p.imageVerified !== true) return;
+          const img = resolveDemoImagePath(p.image);
+          if (!img) return;
+          const pSku = primarySkuOf(p.sku);
+          if (!pSku) return;
+
+          const record = {
+            id: String(p.id || pSku),
+            sku: String(p.sku).trim(),
+            primarySku: pSku,
+            brand: String(p.brand || 'Sip & Play').trim(),
+            name: cleanProductName(p.name),
+            rawName: String(p.name).trim(),
+            category: String(p.category || 'Commercial Equipment').trim(),
+            subcategory: String(p.subcategory || '').trim(),
+            power: String(p.power || '').trim(),
+            dimensions: String(p.dimensions || '').trim(),
+            capacity: String(p.capacity || '').trim(),
+            material: String(p.material || '').trim(),
+            description: String(p.description || '').trim(),
+            image: img,
+            url: resolveProductUrl(p),
+            searchBlob: [
+              p.sku, p.brand, p.name, p.category, p.subcategory, p.capacity, p.power, p.description
+            ].join(' ').toLowerCase()
+          };
+
+          items.push(record);
+          bySku.set(record.sku.toUpperCase(), record);
+          bySku.set(pSku.toUpperCase(), record);
+          // Also index individual slash-separated sub-SKUs
+          record.sku.split('/').forEach((part) => {
+            const k = part.trim().toUpperCase();
+            if (k && !bySku.has(k)) bySku.set(k, record);
+          });
+        });
+
+        return { items, bySku };
+      }
+
+      /* ------------------------------------------------------------
+         PHASE 2 — INTELLIGENT CUSTOMER PROFILE EXTRACTION & UPDATES
+      ------------------------------------------------------------ */
+      const SRI_LANKA_LOCATIONS = [
+        'Colombo', 'Dehiwala', 'Dehiwela', 'Mount Lavinia', 'Rajagiriya', 'Nugegoda', 'Battaramulla',
+        'Kandy', 'Galle', 'Negombo', 'Ella', 'Nuwara Eliya', 'Matara', 'Weligama', 'Mirissa', 'Hikkaduwa',
+        'Bentota', 'Kalutara', 'Kurunegala', 'Jaffna', 'Trincomalee', 'Arugam Bay', 'Batticaloa',
+        'Anuradhapura', 'Polonnaruwa', 'Dambulla', 'Sigiriya', 'Ratnapura', 'Badulla', 'Gampaha',
+        'Wattala', 'Moratuwa', 'Panadura', 'Piliyandala', 'Maharagama', 'Kottawa', 'Malabe', 'Ja-Ela',
+        'Katunayake', 'Chilaw', 'Puttalam', 'Hambantota', 'Tangalle', 'Pasikudah', 'Maldives', 'Male', 'Thailand'
+      ];
+
+      const UNAVAILABLE_BRANDS_AND_ITEMS = [
+        { pattern: /\b(coffee\s+beans?|roasted\s+beans?|arabica\s+beans?|milk\s+cartons?|syrups?|ingredients?|food\s+supplies)\b/i, label: 'Consumable F&B ingredients / coffee beans', altDomain: 'none' },
+        { pattern: /\b(la\s*marzocco|linea\s+mini|linea\s+pb|strada|victoria\s+arduino|black\s+eagle|nuova\s+simonelli|aurelia|appia|sanremo|synesso|slayer|faema|astoria|wega|rocket\s+espresso|rancilio|breville|delonghi|nespresso)\b/i, label: 'Third-party espresso machine brand', altDomain: 'coffee' },
+        { pattern: /\b(mazzer|mahlk[oö]nig|ek43|mythos\s+one|eureka\s+grinder|fiorenzato|anfim)\b/i, label: 'Standalone third-party coffee grinder', altDomain: 'grinder_note' },
+        { pattern: /\b(rational\s+oven|rational\s+scc|rational\s+icomb[io]|unox|convotherm|mkn)\b/i, label: 'Third-party combi oven brand', altDomain: 'combi' },
+        { pattern: /\b(hoshizaki|scotsman|manitowoc|ice-o-matic)\b/i, label: 'Third-party ice machine brand', altDomain: 'ice' },
+        { pattern: /\b(hobart|winterhalter|meiko)\b/i, label: 'Third-party warewashing/mixer brand', altDomain: 'warewash' },
+        { pattern: /\b(vitamix|blendtec|domestic\s+fridge|home\s+refrigerator|household\s+microwave|washing\s+machine|air\s+conditioner|tv|television)\b/i, label: 'Domestic / non-catalogue appliance', altDomain: 'none' }
+      ];
+
+      function addUniqueItem(arr, val) {
+        const clean = String(val || '').trim();
+        if (!clean) return;
+        const exists = arr.some((x) => String(x).toLowerCase() === clean.toLowerCase());
+        if (!exists) arr.push(clean);
+      }
+
+      function parseLkrAmount(rawNum, unit) {
+        const n = parseFloat(String(rawNum).replace(/,/g, ''));
+        if (isNaN(n) || n <= 0) return null;
+        const u = String(unit || '').toLowerCase();
+        if (u === 'm' || u.startsWith('mil')) return Math.round(n * 1000000);
+        if (u.startsWith('lakh') || u === 'lac' || u === 'lacs') return Math.round(n * 100000);
+        if (u === 'k' || u.startsWith('thousand')) return Math.round(n * 1000);
+        return Math.round(n);
+      }
+
+      function formatLkr(num) {
+        return 'LKR ' + Number(num).toLocaleString('en-US');
+      }
+
+      function classifyTurnIntent(text, catalogueIndex, profile) {
+        const t = String(text || '').trim();
+        const lower = t.toLowerCase();
+
+        // 1. After-sales / repair / existing customer technical support (Scenario 9)
+        const isAfterSales = /\b(broken|not\s+working|stopped\s+working|leaking|leak|error\s+code|fault|faulty|repair|fix\s+my|servicing\s+our|technician|after[\s-]?sales|warranty\s+claim|bought\s+from\s+you|purchased\s+from\s+you|steam\s+wand\s+blocked|not\s+heating|not\s+cooling|pressure\s+drop|spare\s+part\s+for\s+our)\b/i.test(t);
+        if (isAfterSales) {
+          return { type: 'after_sales_support' };
+        }
+
+        // 2. Immediate WhatsApp / human specialist request (Scenario 6)
+        const isImmediateHandover = /\b(whatsapp\s+(?:right\s+)?now|connect\s+me\s+(?:on|to|with)\s+(?:a\s+|your\s+)?(?:whatsapp|specialist|human|agent|sales|engineer|team)|speak\s+(?:to|with)\s+(?:a\s+)?(?:human|specialist|agent|sales|engineer)|talk\s+(?:to|with)\s+(?:a\s+)?(?:specialist|someone|team)|give\s+me\s+whatsapp|send\s+(?:to|on)\s+whatsapp|direct\s+whatsapp|open\s+whatsapp|handover)\b/i.test(t);
+        if (isImmediateHandover) {
+          return { type: 'immediate_handover' };
+        }
+
+        // 3. Check for explicit SKU mentions in catalogue (Scenario 3)
+        const matchedSkus = [];
+        const tokens = t.toUpperCase().match(/\b([A-Z]{2,4}[-]?\d{1,4}[A-Z0-9\-]*|PRINTPEN|U8-DECK|VK-[12]|KT3-2A|KT3-2-STD|EB-PRO|EB-FC1|EB-FT4|EB-FM1)\b/g) || [];
+        tokens.forEach((tok) => {
+          let prod = catalogueIndex.bySku.get(tok);
+          if (!prod && tok === 'KT3-2') prod = catalogueIndex.bySku.get('KT3-2-STD');
+          if (prod && !matchedSkus.some((p) => p.primarySku === prod.primarySku)) {
+            matchedSkus.push(prod);
+          }
+        });
+        if (/print\s*pen/i.test(t)) {
+          const pp = catalogueIndex.bySku.get('PRINTPEN');
+          if (pp && !matchedSkus.some((p) => p.primarySku === pp.primarySku)) matchedSkus.push(pp);
+        }
+
+        // 4. Check unavailable brands / products (Scenario 8)
+        for (let i = 0; i < UNAVAILABLE_BRANDS_AND_ITEMS.length; i++) {
+          const rule = UNAVAILABLE_BRANDS_AND_ITEMS[i];
+          const m = t.match(rule.pattern);
+          if (m && matchedSkus.length === 0) {
+            return {
+              type: 'unavailable_product',
+              requestedTerm: m[0],
+              categoryLabel: rule.label,
+              altDomain: rule.altDomain
+            };
+          }
+        }
+
+        if (matchedSkus.length > 0) {
+          return { type: 'specific_product', products: matchedSkus };
+        }
+
+        // 5. Off-topic / unrelated general questions (Scenario 10)
+        const hasHospitalityContext = /\b(kitchen|cafe|café|coffee|espresso|tea|hotel|resort|restaurant|bakery|pastry|pizza|oven|fridge|chiller|freezer|cold\s+room|ice|mixer|dough|dishwasher|warewash|stainless|sus304|table|sink|hood|exhaust|mep|layout|design|cad|bim|quote|quotation|price|pricing|cost|budget|lkr|install|training|warranty|maintenance|sip\s*&?\s*play|innosong|insong|evebot|evobot|t&z|lehehe|bar|bistro|catering|commissary|canteen|equipment|machine|printer|latte|steam|boiler|burner|stove|wok|fryer|griddle|proofer|colombo|kandy|galle|sri\s+lanka|cups|covers|meals)\b/i.test(t);
+        const looksOffTopic = /\b(weather|cricket|football|score|movie|actor|president|politics|bitcoin|crypto|stock\s+market|write\s+(a\s+)?(poem|code|python|javascript|essay)|capital\s+of|math|solve|joke|tell\s+me\s+a\s+story|homework|recipe\s+for\s+home|astrology)\b/i.test(t);
+        if (looksOffTopic && !hasHospitalityContext) {
+          return { type: 'general_off_topic' };
+        }
+        if (!hasHospitalityContext && !profile.businessType && profile.equipmentRequirements.length === 0 && t.split(/\s+/).length >= 4 && /\b(who\s+is|what\s+is\s+the\s+capital|how\s+old\s+is|translate|meaning\s+of)\b/i.test(t)) {
+          return { type: 'general_off_topic' };
+        }
+
+        return { type: 'b2b_consultation' };
+      }
+
+      function updateProfileFromUserMessage(profile, text, catalogueIndex) {
+        const t = String(text || '').trim();
+        if (!t) return;
+
+        const isCorrection = /\b(actually|instead|change|changed|update|switch|not\s+in|move\s+to|moving\s+to|make\s+that|make\s+it|rather\s+than|correction|sorry)\b/i.test(t);
+
+        // 1. Customer Name
+        const namePatterns = [
+          /\b(?:[Mm]y\s+name\s+is|[Ii]\s+am|[Ii]['’]m|[Tt]his\s+is)\s+([A-Z][a-z]{1,18}(?:\s+[A-Z][a-z]{1,18})?)\b/,
+          /\b[Nn]ame\s*[:\-]\s*([A-Za-z]{2,18}(?:\s+[A-Za-z]{2,18})?)\b/
+        ];
+        const nonNames = new Set([
+          'opening', 'looking', 'planning', 'starting', 'building', 'running', 'managing', 'interested',
+          'based', 'located', 'from', 'asking', 'wondering', 'trying', 'ready', 'not', 'prefer', 'willing',
+          'new', 'existing', 'cafe', 'hotel', 'restaurant', 'bakery', 'happy', 'sure', 'calling', 'messaging',
+          'changing', 'switching', 'updating', 'here', 'good', 'fine'
+        ]);
+        for (let i = 0; i < namePatterns.length; i++) {
+          const m = t.match(namePatterns[i]);
+          if (m && m[1]) {
+            const firstWord = m[1].trim().split(/\s+/)[0].toLowerCase();
+            const secondWord = (m[1].trim().split(/\s+/)[1] || '').toLowerCase();
+            if (!nonNames.has(firstWord) && !SRI_LANKA_LOCATIONS.some((loc) => loc.toLowerCase() === firstWord)) {
+              const candidate = secondWord && nonNames.has(secondWord) ? m[1].trim().split(/\s+/)[0] : m[1].trim();
+              profile.customerName = candidate;
+              break;
+            }
+          }
+        }
+
+        // 2. Business Name
+        const bizNamePatterns = [
+          /\b(?:called|named|for\s+our\s+(?:cafe|café|hotel|resort|restaurant|bakery|pizzeria|bistro)|business\s+name\s+is)\s+["']?([A-Z0-9][A-Za-z0-9&'\- ]{1,34}?)["']?(?=\s+(?:in|at|near|next|with|opening|and|expecting)\b|[.,!?]|$)/,
+          /\b([A-Z][A-Za-z&']+(?:\s+[A-Z][A-Za-z&']+){0,2}\s+(?:Cafe|Café|Coffee|Roasters|Hotel|Resort|Villa|Bistro|Kitchen|Bakery|Bakehouse|Pizzeria|Lounge|Tea\s+Room))\b/
+        ];
+        for (let i = 0; i < bizNamePatterns.length; i++) {
+          const m = t.match(bizNamePatterns[i]);
+          if (m && m[1] && !/^(Sip|Commercial|Complete|New|Existing|Our|My|Sri)\b/i.test(m[1].trim())) {
+            profile.businessName = m[1].trim();
+            break;
+          }
+        }
+
+        // 3. Location (supports dynamic correction e.g. "actually in Galle instead of Kandy")
+        const insteadMatch = t.match(/\b(?:in|to|at)\s+([A-Za-z ]{3,22}?)\s+(?:instead\s+of|not|rather\s+than)\s+([A-Za-z ]{3,22})\b/i);
+        if (insteadMatch) {
+          const newLoc = SRI_LANKA_LOCATIONS.find((loc) => insteadMatch[1].toLowerCase().includes(loc.toLowerCase()));
+          if (newLoc) profile.location = newLoc;
+        }
+        const notLocMatch = t.match(/\bnot\s+([A-Za-z ]{3,18})[, ]+(?:it's|its|in|we\s+are\s+in|moving\s+to|change\s+to)?\s*([A-Za-z ]{3,22})\b/i);
+        if (notLocMatch) {
+          const newLoc2 = SRI_LANKA_LOCATIONS.find((loc) => notLocMatch[2].toLowerCase().includes(loc.toLowerCase()));
+          if (newLoc2) profile.location = newLoc2;
+        }
+        // Scan all mentioned locations in order; take the LAST non-negated match so corrections win
+        let latestLoc = '';
+        SRI_LANKA_LOCATIONS.forEach((loc) => {
+          const esc = loc.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const re = new RegExp('\\b' + esc + '\\b', 'ig');
+          let match;
+          while ((match = re.exec(t)) !== null) {
+            const before = t.slice(Math.max(0, match.index - 22), match.index).toLowerCase();
+            if (!/\b(instead\s+of|rather\s+than|not|from\s+old)\s*$/.test(before)) {
+              latestLoc = loc === 'Dehiwela' ? 'Dehiwala, Colombo' : loc;
+            }
+          }
+        });
+        if (latestLoc) {
+          profile.location = latestLoc;
+        }
+
+        // 4. Business Type (overwrites cleanly if customer pivots)
+        const bizTypeRules = [
+          { re: /\b(hotel|resort|boutique\s+hotel|banquet)\b/i, label: 'Hotel / Resort' },
+          { re: /\b(cafe|café|coffee\s+shop|espresso\s+bar|roastery|kiosk)\b/i, label: 'Café / Coffee Shop' },
+          { re: /\b(bakery|patisserie|bakehouse|pastry\s+shop|cake\s+shop)\b/i, label: 'Bakery / Patisserie' },
+          { re: /\b(pizzeria|pizza\s+shop|pizza\s+restaurant)\b/i, label: 'Pizzeria' },
+          { re: /\b(tea\s+lounge|bubble\s+tea|boba|tea\s+bar|milk\s+tea)\b/i, label: 'Tea Lounge / Beverage Bar' },
+          { re: /\b(cloud\s+kitchen|central\s+kitchen|commissary|catering|canteen|hospital|industrial\s+kitchen)\b/i, label: 'Central / Institutional Kitchen' },
+          { re: /\b(restaurant|bistro|fine\s+dining|casual\s+dining|steakhouse)\b/i, label: 'Restaurant' }
+        ];
+        for (let i = 0; i < bizTypeRules.length; i++) {
+          if (bizTypeRules[i].re.test(t)) {
+            if (!profile.businessType || isCorrection) {
+              profile.businessType = bizTypeRules[i].label;
+            }
+            break;
+          }
+        }
+
+        // 5. Business Stage (New vs Existing)
+        if (/\b(new\s+(?:cafe|café|hotel|restaurant|bakery|kitchen|branch|outlet|business|project|setup)|opening\s+(?:a|our|soon|next|in)|launching|starting\s+a|startup|greenfield|from\s+scratch)\b/i.test(t)) {
+          profile.businessStage = 'New opening';
+        } else if (/\b(existing\s+(?:cafe|café|hotel|restaurant|bakery|kitchen|business|outlet)|upgrading\s+our|replacing\s+our|expanding\s+our|currently\s+operating|already\s+running|bought\s+from\s+you|our\s+current)\b/i.test(t)) {
+          profile.businessStage = 'Existing operation';
+        }
+
+        // 6. Equipment Requirements (supports replacement on explicit pivot)
+        const equipRules = [
+          { re: /\b(complete\s+(?:commercial\s+)?kitchen|full\s+kitchen|turnkey\s+kitchen|entire\s+kitchen|all[\s-]in[\s-]one\s+kitchen)\b/i, label: 'Turnkey Complete Commercial Kitchen' },
+          { re: /\b(espresso\s+machine|coffee\s+machine|coffee\s+maker|espresso\s+system)\b/i, label: 'Commercial Espresso Machine' },
+          { re: /\b(tea\s+(?:machine|extractor|brewer)|milk\s+tea\s+machine)\b/i, label: 'Commercial Tea Extraction System' },
+          { re: /\b(coffee\s+printer|latte\s+art\s+printer|edible\s+printer|printpen)\b/i, label: 'Edible Coffee & Food Printer' },
+          { re: /\b(steam\s+(?:station|machine|boiler|wand)|milk\s+steamer)\b/i, label: 'Commercial Milk Steam Station' },
+          { re: /\b(pizza\s+oven)\b/i, label: 'Commercial Pizza Oven' },
+          { re: /\b(deck\s+oven|bakery\s+oven|convection\s+oven|rotary\s+oven)\b/i, label: 'Commercial Bakery Oven' },
+          { re: /\b(combi\s+oven|combi[\s-]steamer)\b/i, label: 'Combi Oven' },
+          { re: /\b(dough\s+mixer|spiral\s+mixer|planetary\s+mixer|stand\s+mixer)\b/i, label: 'Commercial Dough / Planetary Mixer' },
+          { re: /\b(proofer|fermentation|proofing)\b/i, label: 'Dough Proofer / Fermentation Cabinet' },
+          { re: /\b(fridge|refrigerat|chiller|freezer|cold\s+room|cake\s+(?:display|cabinet|showcase)|under[\s-]?counter\s+cooler|back\s+bar|prep\s+table)\b/i, label: 'Commercial Refrigeration & Cold Storage' },
+          { re: /\b(ice\s+machine|ice\s+maker|cube\s+ice|ice\s+cream\s+machine)\b/i, label: 'Commercial Ice / Frozen Machine' },
+          { re: /\b(cooking\s+(?:range|line|equipment)|burner|wok|stove|fryer|griddle|grill)\b/i, label: 'Hot Cooking Line Equipment' },
+          { re: /\b(dishwasher|warewash|glasswasher)\b/i, label: 'Commercial Warewashing' },
+          { re: /\b(stainless\s+steel|sus304|work\s*table|sink|exhaust\s+hood|fabrication)\b/i, label: 'SUS304 Stainless Fabrication & Hoods' },
+          { re: /\b(kitchen\s+design|2d|3d|autocad|bim|layout\s+plan|mep)\b/i, label: '2D/3D Kitchen Layout & MEP Engineering' }
+        ];
+        if (/\b(don't\s+need|do\s+not\s+need|no\s+longer\s+need|drop\s+the|remove\s+the|instead\s+of\s+(?:a\s+)?(?:coffee|espresso|pizza|bakery))\b/i.test(t) && isCorrection) {
+          // Reset equipment requirements if customer explicitly replaces them, then re-extract active ones
+          const freshReqs = [];
+          equipRules.forEach((r) => {
+            const m = t.match(r.re);
+            if (m) {
+              const idx = t.toLowerCase().indexOf(m[0].toLowerCase());
+              const prefix = t.slice(Math.max(0, idx - 28), idx).toLowerCase();
+              if (!/\b(don't\s+need|not\s+need|no\s+longer|drop|remove|instead\s+of)\s*(?:a|an|the)?\s*$/.test(prefix)) {
+                freshReqs.push(r.label);
+              }
+            }
+          });
+          if (freshReqs.length > 0) profile.equipmentRequirements = freshReqs;
+        } else {
+          equipRules.forEach((r) => {
+            if (r.re.test(t)) addUniqueItem(profile.equipmentRequirements, r.label);
+          });
+        }
+
+        // 7. Specific Products of Interest + explicit "add [SKU] to enquiry"
+        const skuTokens = t.toUpperCase().match(/\b([A-Z]{2,4}[-]?\d{1,4}[A-Z0-9\-]*|PRINTPEN|U8-DECK|VK-[12]|KT3-2A|KT3-2-STD|EB-PRO|EB-FC1|EB-FT4|EB-FM1)\b/g) || [];
+        skuTokens.forEach((tok) => {
+          const prod = catalogueIndex.bySku.get(tok);
+          if (prod) {
+            addUniqueItem(profile.specificProductsOfInterest, `${prod.name} (${prod.primarySku})`);
+            if (/\b(add|select|include|shortlist|quote\s+me\s+on|i\s+want\s+the|go\s+with)\b/i.test(t)) {
+              if (!profile.selectedProducts.some((s) => s.sku === prod.primarySku)) {
+                profile.selectedProducts.push({ sku: prod.primarySku, name: prod.name, category: prod.category });
+              }
+            }
+          }
+        });
+
+        // 8. Expected Daily Production
+        const dailyMatch = t.match(/\b(?:around|about|approx\.?|expecting|doing|serving|up\s+to|target(?:ing)?|now)?\s*(\d{2,4}(?:\s*[\-–to]+\s*\d{2,4})?)\s*(cups?|coffees?|drinks?|beverages?|meals?|covers?|guests?|rooms?|pizzas?|loaves?|kg|trays?)\s*(?:per\s+day|a\s+day|\/\s*day|daily)\b/i)
+          || t.match(/\bdaily\s+(?:output|production|volume|demand)\s*(?:of|is|:)?\s*(\d{2,4}(?:\s*[\-–to]+\s*\d{2,4})?\s*(?:cups?|drinks?|meals?|covers?|pizzas?|kg)?)\b/i);
+        if (dailyMatch) {
+          profile.expectedDailyProduction = dailyMatch[2]
+            ? `${dailyMatch[1].trim()} ${dailyMatch[2].trim()}/day`
+            : `${dailyMatch[1].trim()}/day`;
+        }
+
+        // 9. Peak-Hour Demand
+        const peakMatch = t.match(/\b(\d{1,3}(?:\s*[\-–to]+\s*\d{1,3})?)\s*(cups?|drinks?|covers?|meals?|orders?|pizzas?)\s*(?:per\s+hour|an\s+hour|\/\s*hr|\/\s*hour|in\s+peak|during\s+rush)\b/i)
+          || t.match(/\bpeak(?:\s+hour)?(?:\s+rush|\s+demand)?\s*(?:is|of|around|:)?\s*(\d{1,3}\s*(?:cups?|covers?|drinks?|orders?)(?:\s*\/\s*hr|\s+per\s+hour)?)\b/i);
+        if (peakMatch) {
+          profile.peakHourDemand = peakMatch[2]
+            ? `${peakMatch[1].trim()} ${peakMatch[2].trim()}/hour`
+            : peakMatch[1].trim();
+        }
+
+        // 10. Available Space
+        const spaceMatch = t.match(/\b(\d+(?:\.\d+)?\s*(?:sq\.?\s*ft|sqft|square\s+feet|m2|sqm|sq\s*m|meters?|metres?|ft|feet|mm|cm|m)(?:\s*[x×by]+\s*\d+(?:\.\d+)?\s*(?:ft|feet|m|mm|cm))?(?:\s+(?:bar\s+counter|counter|bar|kitchen|space|area|footprint))?)\b/i)
+          || t.match(/\b(small\s+counter|compact\s+counter|tight\s+space|limited\s+counter\s+space|large\s+kitchen)\b/i);
+        if (spaceMatch && !/\b(?:million|mil|months?|minutes?|meals?)\b/i.test(spaceMatch[0])) {
+          profile.availableSpace = spaceMatch[1].trim();
+        }
+
+        // 11. Budget in LKR OR unwillingness to disclose budget (Scenarios 4 & 5)
+        const declineBudget = /\b(prefer\s+not\s+to\s+(?:share|say|disclose)|don't\s+want\s+to\s+(?:share|disclose|give)\s+(?:my\s+|a\s+)?budget|no\s+fixed\s+budget|skip\s+(?:the\s+)?budget|not\s+sharing\s+budget|confidential\s+budget|undisclosed\s+budget|rather\s+not\s+(?:say|share)(?:\s+budget)?|haven't\s+set\s+a\s+budget|not\s+sure\s+(?:about|of)\s+budget)\b/i.test(t);
+        if (declineBudget) {
+          profile.budgetSkipped = true;
+          if (isCorrection) profile.budgetLkr = '';
+        } else {
+          // Match patterns like "1.2M LKR", "LKR 800,000", "Rs. 500k", "5 lakhs", "under 600,000 LKR", "budget is 2.5 million"
+          const hasUpperCap = /\b(under|below|max|maximum|up\s+to)\b/i.test(t);
+          const lkrPattern1 = /\b(?:LKR|Rs\.?|SLR)\s*(\d[\d,]*(?:\.\d+)?)\s*(million|mil|m|lakhs?|lacs?|thousand|k)?\b/i;
+          const lkrPattern2 = /\b(\d[\d,]*(?:\.\d+)?)\s*(million|mil|m|lakhs?|lacs?|thousand|k)?\s*(?:LKR|Rs\.?|rupees)\b/i;
+          const lkrPattern3 = /\bbudget\s*(?:is|of|around|under|up\s+to|:)?\s*(?:LKR|Rs\.?)?\s*(\d[\d,]*(?:\.\d+)?)\s*(million|mil|m|lakhs?|lacs?|thousand|k)\b/i;
+          const lkrPattern4 = /\b(\d+(?:\.\d+)?)\s*(lakhs?|lacs?)\b/i;
+
+          const bm = t.match(lkrPattern1) || t.match(lkrPattern2) || t.match(lkrPattern3) || t.match(lkrPattern4);
+          if (bm) {
+            const parsed = parseLkrAmount(bm[1], bm[2]);
+            if (parsed && parsed >= 15000) {
+              const prefix = hasUpperCap ? 'Up to ' : 'Approx. ';
+              profile.budgetLkr = prefix + formatLkr(parsed);
+              profile.budgetSkipped = false;
+            }
+          } else if (/\b(tight\s+budget|limited\s+budget|low\s+budget|entry[\s-]level\s+budget|small\s+budget|cost[\s-]effective|affordable)\b/i.test(t) && !profile.budgetLkr) {
+            profile.budgetLkr = 'Entry-level / compact commercial budget';
+          }
+        }
+
+        // 12. Purchase Timeline
+        const timeMatch = t.match(/\b(immediately|urgent(?:ly)?|this\s+week|this\s+month|next\s+month|within\s+\d+\s+(?:weeks?|months?)|in\s+\d+\s+(?:weeks?|months?)|q[1-4]\s*\d{0,4}|end\s+of\s+(?:the\s+)?(?:month|year)|(?:january|february|march|april|may|june|july|august|september|october|november|december)(?:\s+202\d)?)\b/i);
+        if (timeMatch) {
+          profile.purchaseTimeline = timeMatch[1].trim();
+        }
+
+        // 13. Existing Equipment
+        const existMatch = t.match(/\b(?:currently\s+(?:have|using)|existing\s+equipment\s*(?:is|includes|:)?|already\s+have)\s+([^.,;!?]{4,75})/i);
+        if (existMatch) {
+          profile.existingEquipment = existMatch[1].trim();
+        }
+
+        // 14. Installation / Power / Plumbing Requirements
+        if (/\b(single[\s-]phase|220v\s+only|3[\s-]phase|three[\s-]phase|lpg\s+gas|installation|commissioning|site\s+inspection|plumbing|mep\s+drawing|turnkey\s+install)\b/i.test(t)) {
+          const instParts = [];
+          if (/single[\s-]phase|220v\s+only/i.test(t)) instParts.push('Single-phase 220V supply');
+          if (/3[\s-]phase|three[\s-]phase/i.test(t)) instParts.push('3-phase power available');
+          if (/lpg/i.test(t)) instParts.push('LPG gas line');
+          if (/install|commissioning|turnkey/i.test(t)) instParts.push('On-site delivery, installation & commissioning');
+          if (/layout|2d|3d|mep|site\s+inspection/i.test(t)) instParts.push('2D/3D layout & MEP utility planning');
+          if (instParts.length) profile.installationRequirements = instParts.join(', ');
+        }
+
+        // 15. Training Requirements
+        if (/\b(barista\s+training|staff\s+training|operator\s+training|calibration\s+training|need\s+training|training\s+included)\b/i.test(t)) {
+          profile.trainingRequirements = 'Staff operation & calibration training requested';
+        }
+
+        // 16. Maintenance / After-Sales Requirements
+        if (/\b(maintenance|amc|service\s+contract|after[\s-]?sales|warranty|preventive\s+service|repair|technician|leaking|not\s+heating|not\s+working|faulty)\b/i.test(t)) {
+          if (/\b(repair|leaking|not\s+heating|not\s+cooling|not\s+working|faulty|broken|error)\b/i.test(t)) {
+            profile.supportMode = true;
+            profile.maintenanceRequirements = 'Technical inspection / after-sales repair (' + t.slice(0, 90).trim() + ')';
+          } else {
+            profile.maintenanceRequirements = 'Preventive maintenance & local spare-parts support';
+          }
+        }
+
+        // 17. Additional Preferences
+        const prefParts = [];
+        if (/\bmatte\s+black\b/i.test(t)) prefParts.push('Matte black finish');
+        if (/\bwalnut\b/i.test(t)) prefParts.push('Walnut wood accents');
+        if (/\bwhite\s+finish\b/i.test(t)) prefParts.push('White finish');
+        if (/\benergy[\s-]efficient|low\s+power\b/i.test(t)) prefParts.push('Energy-efficient operation');
+        if (/\bgas\s+preferred|prefer\s+gas\b/i.test(t)) prefParts.push('Gas-heated preferred');
+        if (/\belectric\s+preferred|prefer\s+electric\b/i.test(t)) prefParts.push('Electric preferred');
+        if (prefParts.length) {
+          profile.additionalPreferences = prefParts.join(', ');
+        }
+      }
+
+      /* ------------------------------------------------------------
+         PHASE 3 & 4 — VERIFIED CATALOGUE RECOMMENDATION & CROSS-SELL ENGINE
+      ------------------------------------------------------------ */
+      function parseDailyVolumeNumber(profile) {
+        const s = String(profile.expectedDailyProduction || '');
+        const nums = s.match(/\d+/g);
+        if (!nums || !nums.length) return 0;
+        const vals = nums.map(Number);
+        return Math.max.apply(null, vals);
+      }
+
+      function isBudgetConstrained(profile, text) {
+        if (/Entry-level/i.test(profile.budgetLkr || '')) return true;
+        if (/\b(limited\s+budget|tight\s+budget|low\s+budget|cheapest|most\s+affordable|entry[\s-]level|small\s+kiosk|starter\s+machine)\b/i.test(text || '')) return true;
+        const m = String(profile.budgetLkr || '').replace(/,/g, '').match(/(\d+)/);
+        if (m) {
+          const val = Number(m[1]);
+          if (val > 0 && val <= 850000) return true;
+        }
+        return false;
+      }
+
+      function pickProductsForTurn(intent, profile, userText, catalogueIndex) {
+        const bySku = catalogueIndex.bySku;
+        const get = (sku) => bySku.get(String(sku).toUpperCase()) || null;
+        const t = (
+          userText + ' ' +
+          (profile.businessType || '') + ' ' +
+          profile.equipmentRequirements.join(' ')
+        ).toLowerCase();
+
+        // Do NOT show sales cards for off-topic or pure after-sales repair
+        if (intent.type === 'general_off_topic' || intent.type === 'after_sales_support') {
+          return { cards: [], crossSellNote: '' };
+        }
+
+        // Immediate handover -> 0 new cards, immediately present live consultation summary card
+        if (intent.type === 'immediate_handover') {
+          return { cards: [], crossSellNote: '' };
+        }
+
+        // Unavailable product handling (Scenario 8)
+        if (intent.type === 'unavailable_product') {
+          addUniqueItem(
+            profile.unansweredQuestions,
+            `Confirm specialist sourcing / alternative for requested non-catalogue item: ${intent.requestedTerm}`
+          );
+          if (intent.altDomain === 'none' || intent.altDomain === 'grinder_note') {
+            return { cards: [], crossSellNote: '' };
+          }
+          if (intent.altDomain === 'coffee') {
+            const alts = [get('KT3-2A'), get('ZS3202'), get('ZS3105')].filter(Boolean);
+            return {
+              cards: alts.map((p, idx) => ({
+                product: p,
+                role: idx === 0 ? 'Verified Flagship Alternative' : 'Verified Alternative',
+                reason: p.primarySku === 'KT3-2A'
+                  ? 'Multi-boiler copper group commercial alternative stocked & supported by Sip & Play.'
+                  : p.primarySku === 'ZS3202'
+                    ? '2-group multi-boiler commercial workhorse with 9.5L steam boiler.'
+                    : 'Compact 1-group saturated boiler alternative for single-phase counters.'
+              })),
+              crossSellNote: 'Essential station note: our specialist can include a matched commercial burr grinder and water filtration kit on your quotation.'
+            };
+          }
+          if (intent.altDomain === 'combi') {
+            const alts = [get('ZQ-PE6818D1'), get('ZQ-EWR-04-23-L'), get('ZQ-EWR-20-11H')].filter(Boolean);
+            return {
+              cards: alts.map((p) => ({
+                product: p,
+                role: 'Verified Catalogue Alternative',
+                reason: `Commercial multi-tray combi steamer (${p.capacity || p.power}) supplied by Sip & Play.`
+              })),
+              crossSellNote: 'Essential installation note: pair combi ovens with a dedicated water treatment filter and SUS304 support stand (ZQ048-01).'
+            };
+          }
+          if (intent.altDomain === 'ice') {
+            const alts = [get('ZQ-SK-80P'), get('ZQ-SK-350P'), get('ZQ-RIC100')].filter(Boolean);
+            return {
+              cards: alts.map((p) => ({
+                product: p,
+                role: 'Verified Catalogue Alternative',
+                reason: `Commercial ice production system (${p.capacity || 'bar/kitchen duty'}) available in our catalogue.`
+              })),
+              crossSellNote: 'Essential setup note: pair commercial ice makers with inline sediment/carbon water filtration for clear ice and scale protection.'
+            };
+          }
+          if (intent.altDomain === 'warewash') {
+            const alts = [get('ZQ-HIGHT-C88'), get('ZQ-E-CS94'), get('ZQ-B30')].filter(Boolean);
+            return {
+              cards: alts.map((p) => ({
+                product: p,
+                role: 'Verified Catalogue Alternative',
+                reason: 'Heavy-duty commercial hospitality unit from our verified equipment catalogue.'
+              })),
+              crossSellNote: ''
+            };
+          }
+        }
+
+        // Specific SKU lookup (Scenario 3)
+        if (intent.type === 'specific_product' && intent.products && intent.products.length > 0) {
+          const primary = intent.products[0];
+          const cards = [{
+            product: primary,
+            role: 'Requested Model',
+            reason: `Exact verified match for ${primary.primarySku} (${[primary.power, primary.capacity].filter(Boolean).join(' · ')}).`
+          }];
+
+          // Add up to 2 meaningful comparison or companion alternatives
+          if (/Coffee/i.test(primary.category)) {
+            const compSkus = ['ZS3105', 'ZS3202', 'KT3-2A'].filter((s) => s !== primary.primarySku);
+            compSkus.slice(0, 1).forEach((s) => {
+              const cp = get(s);
+              if (cp) {
+                cards.push({
+                  product: cp,
+                  role: 'Tier Comparison',
+                  reason: s === 'ZS3202'
+                    ? 'Step-up 2-group multi-boiler option if peak milk-drink rush increases.'
+                    : s === 'KT3-2A'
+                      ? 'Flagship 12L copper multi-boiler option for high-volume specialty bars.'
+                      : 'Compact 1-group saturated boiler option for tighter 220V counters.'
+                });
+              }
+            });
+            const ice = get('ZQ-SK-80P');
+            if (ice && cards.length < 3) {
+              cards.push({
+                product: ice,
+                role: 'Optional Upgrade',
+                reason: 'Complementary commercial cube ice maker for iced lattes & cold café beverages.'
+              });
+            }
+            return {
+              cards,
+              crossSellNote: 'Essential coffee-bar pairing: ask our specialist to bundle a commercial espresso grinder, water softening filtration, and back-bar chiller (ZQ086-01).'
+            };
+          }
+
+          if (/VK-1|VK-2/i.test(primary.primarySku)) {
+            const otherVk = get(primary.primarySku === 'VK-1' ? 'VK-2' : 'VK-1');
+            const steam = get('DZ23-2Y');
+            if (otherVk) cards.push({ product: otherVk, role: 'Capacity Alternative', reason: 'Alternative single/dual-head throughput tier in the T&Z Galaxy U8 series.' });
+            if (steam) cards.push({ product: steam, role: 'Essential Companion', reason: 'Embedded auto-stop milk & beverage steam station built for tea bars.' });
+            return {
+              cards: cards.slice(0, 3),
+              crossSellNote: 'Installation note: confirm exact counter cut-out and local mounting drawing with our engineering team before millwork fabrication.'
+            };
+          }
+
+          return { cards: cards.slice(0, 3), crossSellNote: '' };
+        }
+
+        // General B2B Consultation Domain Matching (Scenarios 1, 2, 4, 5, 7)
+        const dailyVol = parseDailyVolumeNumber(profile);
+        const lowBudget = isBudgetConstrained(profile, userText);
+        const locNote = profile.location ? ` in ${profile.location}` : '';
+
+        // Domain A: Hotel / Complete Turnkey Commercial Kitchen (Scenario 2)
+        const wantsFullKitchen = /Turnkey Complete Commercial Kitchen|Hotel \/ Resort|Central \/ Institutional Kitchen/i.test(
+          profile.equipmentRequirements.join(' ') + ' ' + (profile.businessType || '')
+        ) || /\b(complete\s+(?:commercial\s+)?kitchen|full\s+kitchen|hotel\s+kitchen|resort\s+kitchen|restaurant\s+kitchen\s+setup|turnkey\s+kitchen)\b/i.test(userText);
+
+        if (wantsFullKitchen && !/\b(only\s+(?:a\s+)?coffee|just\s+(?:an?\s+)?espresso)\b/i.test(userText)) {
+          const hotLine = /chinese|wok|asian/i.test(t) ? get('ZQ001-01') : (get('ZQ-PE6818D1') || get('ZQ-ZH-RS-4G'));
+          const rangeLine = get('ZQ-ZH-RS-4G');
+          const coldLine = get('ZQ-D1.0L4FB');
+          const washLine = get('ZQ-HIGHT-C88');
+          const picks = [];
+          if (rangeLine) picks.push({
+            product: rangeLine,
+            role: 'Essential Hot Line',
+            reason: `Heavy-duty 4-burner gas range with griddle & oven (35.8KW) for core hotel/restaurant service${locNote}.`
+          });
+          if (coldLine) picks.push({
+            product: coldLine,
+            role: 'Essential Cold Storage',
+            reason: 'Commercial 4-door upright stainless refrigerator/freezer (1.0m³) built for tropical kitchen ambient heat.'
+          });
+          if (washLine) picks.push({
+            product: washLine,
+            role: 'Essential Warewashing',
+            reason: 'Pass-through hood dishwasher (60 racks/hr) to keep banquet and restaurant turnaround hygienic.'
+          });
+          if (picks.length < 3 && hotLine && hotLine.primarySku !== (rangeLine && rangeLine.primarySku)) {
+            picks.push({ product: hotLine, role: 'Combi / Thermal System', reason: 'Programmable multi-tray combi oven for batch roasting, steaming & banquet regeneration.' });
+          }
+          return {
+            cards: picks.slice(0, 3),
+            crossSellNote: 'Turnkey Engineering Scope: Sip & Play provides 2D AutoCAD / 3D BIM kitchen zoning, MEP electrical/LPG/drainage schedules, custom SUS304 tables & extraction hoods, and island-wide commissioning.'
+          };
+        }
+
+        // Domain B: Pizza Setup
+        if (/pizza/i.test(t)) {
+          const oven = lowBudget ? get('ZQ-2ST') : get('ZQ-ZH-4EP4');
+          const mixer = get('ZQ-BMS20L');
+          const prep = get('ZQ-G1500L2PZ');
+          const cards = [];
+          if (oven) cards.push({
+            product: oven,
+            role: 'Primary Pizza Oven',
+            reason: lowBudget
+              ? 'Compact double-deck electric pizza oven (3KW) ideal for lean starter pizzerias.'
+              : 'Commercial double-deck gas pizza oven (12KW) for high-heat artisan & rush-hour bake recovery.'
+          });
+          if (mixer) cards.push({ product: mixer, role: 'Essential Companion', reason: '20L double-speed dough mixer for consistent pizza dough gluten development.' });
+          if (prep) cards.push({ product: prep, role: 'Optional Upgrade', reason: 'Refrigerated pizza prep table (1500mm) keeping toppings chilled right above dough assembly.' });
+          return {
+            cards: cards.slice(0, 3),
+            crossSellNote: 'Consultative pairing: complete a pizza line with a dough mixer (essential) and refrigerated GN topping prep table (workflow upgrade).'
+          };
+        }
+
+        // Domain C: Bakery / Patisserie Setup
+        if (/bakery|patisserie|deck\s+oven|dough\s+mixer|proofer|bread|pastry|bakehouse/i.test(t)) {
+          const deck = lowBudget ? get('ZQ-ACL-1-2QH') : (dailyVol > 200 ? get('ZQ-ACL-3-6') : get('ZQ-ACL-2-4Q'));
+          const mixer = lowBudget ? get('ZQ-B20') : get('ZQ-BMS30L');
+          const proofer = get('ZQ-JMF-16F');
+          const cards = [];
+          if (deck) cards.push({
+            product: deck,
+            role: 'Primary Bakery Oven',
+            reason: `Commercial deck oven (${deck.capacity || deck.primarySku}) matched to artisan bread & pastry baking${locNote}.`
+          });
+          if (mixer) cards.push({
+            product: mixer,
+            role: 'Essential Companion',
+            reason: `${mixer.capacity} commercial mixer for daily dough and batter production.`
+          });
+          if (proofer) cards.push({
+            product: proofer,
+            role: 'Essential Proofing',
+            reason: '16-tray humidity-controlled fermentation proofer for uniform dough rise.'
+          });
+          return {
+            cards: cards.slice(0, 3),
+            crossSellNote: 'Optional front-of-house upgrade: pair your bakehouse with a curved refrigerated cake showcase (ZQ-G300FDS) and SUS304 worktables (ZQ111-01).'
+          };
+        }
+
+        // Domain D: Tea Lounge / Bubble Tea
+        if (/tea\s+lounge|bubble\s+tea|boba|tea\s+extractor|tea\s+machine|milk\s+tea/i.test(t)) {
+          const vk1 = get('VK-1');
+          const vk2 = get('VK-2');
+          const dz = get('DZ23-2Y');
+          const cards = [];
+          if (vk1) cards.push({ product: vk1, role: 'Single-Head Option', reason: '3500W precision tea extractor for fresh leaf brewing to order (confirm mounting drawing before millwork).' });
+          if (vk2) cards.push({ product: vk2, role: 'High-Peak Dual-Head', reason: '6200W dual-boiler tea extraction flagship for busy beverage bars (confirm mounting drawing before millwork).' });
+          if (dz) cards.push({ product: dz, role: 'Optional Upgrade', reason: 'Embedded dual-head auto-stop milk & drink heating station (8.0L steam boiler).' });
+          return {
+            cards: cards.slice(0, 3),
+            crossSellNote: 'Essential beverage bar companion: add a commercial cube ice maker (ZQ-SK-80P) and inline water filtration.'
+          };
+        }
+
+        // Domain E: Edible Coffee Printers
+        if (/printer|latte\s+art|evebot|evobot|printpen/i.test(t)) {
+          const fc1 = get('EB-FC1');
+          const pro = get('EB-Pro');
+          const pen = get('PrintPen');
+          const cards = [];
+          if (pro) cards.push({ product: pro, role: 'High-Speed Monochrome', reason: 'Single-color brown coffee-ink printer (800–1,000 cups/cartridge) for fast café service.' });
+          if (fc1) cards.push({ product: fc1, role: 'Full-Color Upgrade', reason: 'Full-color edible ink printer for branded cocktails, lattes & pastries.' });
+          if (pen) cards.push({ product: pen, role: 'Portable Entry Option', reason: 'Handheld Bluetooth edible printer for pastries, plates & event activations.' });
+          return { cards: cards.slice(0, 3), crossSellNote: '' };
+        }
+
+        // Domain F: Refrigeration / Ice standalone
+        if (/fridge|refrigerat|chiller|freezer|cake\s+display|ice\s+machine|ice\s+maker/i.test(t) && !/cafe|café|coffee|espresso/i.test(t)) {
+          const cards = [];
+          if (/ice/i.test(t)) {
+            const sk80 = get('ZQ-SK-80P');
+            const sk350 = get('ZQ-SK-350P');
+            const barIce = get('ZQ-ST-120');
+            if (sk80) cards.push({ product: sk80, role: 'Compact Commercial Ice', reason: '80–210 lb/24h series commercial cube ice maker for cafés and bars.' });
+            if (sk350) cards.push({ product: sk350, role: 'High-Volume Hotel/Bar Ice', reason: '350–2000 lb/24h modular cube ice system with high-capacity storage bin.' });
+            if (barIce) cards.push({ product: barIce, role: 'Integrated Bar Counter', reason: 'Black titanium refrigerated bar counter with integrated ice maker.' });
+          } else {
+            const u4 = get('ZQ-D1.0L4FB');
+            const bar = get('ZQ086-01');
+            const cake = get('ZQ-G300FDS');
+            if (u4) cards.push({ product: u4, role: 'Back-of-House Upright', reason: '4-door solid stainless commercial refrigerator/freezer (1.0m³, 600W).' });
+            if (bar) cards.push({ product: bar, role: 'Under-Counter Bar Cooler', reason: '2-glass-door back-bar chiller (220L, 900mm height) for beverage service.' });
+            if (cake) cards.push({ product: cake, role: 'Front-of-House Display', reason: '1200mm curved refrigerated cake showcase for café & bakery display.' });
+          }
+          return { cards: cards.slice(0, 3), crossSellNote: '' };
+        }
+
+        // Domain G: Café / Commercial Coffee & Espresso (Scenarios 1, 4, 5, 7)
+        if (/cafe|café|coffee|espresso|barista|cappuccino|latte/i.test(t)) {
+          const zs3001 = get('ZS3001');
+          const zs3101 = get('ZS3101');
+          const zs3105 = get('ZS3105');
+          const zs3202 = get('ZS3202');
+          const kt32a = get('KT3-2A');
+
+          if (lowBudget || (dailyVol > 0 && dailyVol <= 65)) {
+            const cards = [
+              zs3001 && {
+                product: zs3001,
+                role: 'Lean Entry Option',
+                reason: `Ultra-slim 220mm dual-thermoblock machine with 1.8L tank—suited to tight starter budgets${locNote}.`
+              },
+              zs3101 && {
+                product: zs3101,
+                role: '1-Group Dual Boiler',
+                reason: 'Dedicated 0.55L coffee + 1.0L steam boiler on standard 220V power with built-in 2.5L tank.'
+              },
+              zs3105 && {
+                product: zs3105,
+                role: 'Commercial Step-Up',
+                reason: 'Saturated group 1-group espresso machine offering superior shot-to-shot thermal stability.'
+              }
+            ].filter(Boolean);
+            return {
+              cards: cards.slice(0, 3),
+              crossSellNote: 'Essential coffee-station pairing: budget for a commercial espresso grinder & water softener (confirmed on your specialist quote); optional upgrades include a cube ice maker (ZQ-SK-80P) or tabletop cake chiller (ZQ-125LE).'
+            };
+          }
+
+          if (dailyVol >= 170) {
+            const ktStd = get('KT3-2-STD');
+            const cards = [
+              zs3202 && {
+                product: zs3202,
+                role: '2-Group Workhorse',
+                reason: `4200W 2-group multi-boiler with 9.5L steam boiler for sustained rush-hour output${locNote}.`
+              },
+              ktStd && {
+                product: ktStd,
+                role: 'Heavy Copper Multi-Boiler',
+                reason: '6200W stainless multi-boiler with 12L copper steam boiler + dual 1.0L brew boilers.'
+              },
+              kt32a && {
+                product: kt32a,
+                role: 'Ultimate Specialty Flagship',
+                reason: 'Flagship T&Z KT3-2A multi-boiler precision extraction system for high-volume specialty bars.'
+              }
+            ].filter(Boolean);
+            return {
+              cards: cards.slice(0, 3),
+              crossSellNote: 'Essential station pairing: twin on-demand grinders, water filtration & back-bar chiller (ZQ086-01). Optional peak-rush upgrade: LEHEHE DZ23-2Y auto-stop milk steam station.'
+            };
+          }
+
+          // Standard / Mid-volume Café (e.g. new café in Kandy, ~80–160 cups/day, or unspecified volume)
+          const cards = [
+            zs3105 && {
+              product: zs3105,
+              role: 'Compact 1-Group Saturated',
+              reason: `2400W saturated-group dual boiler—ideal for boutique cafés${locNote} (~60–110 cups/day) on single-phase 220V.`
+            },
+            zs3202 && {
+              product: zs3202,
+              role: 'Balanced 2-Group Multi-Boiler',
+              reason: `4200W 2-group multi-boiler (9.5L steam) for smooth morning rush steaming & 100–200+ cups/day${locNote}.`
+            },
+            kt32a && {
+              product: kt32a,
+              role: 'Specialty 2-Group Flagship',
+              reason: '6200W T&Z copper multi-boiler (12L steam + dual 1.0L brew) for flagship specialty coffee programs.'
+            }
+          ].filter(Boolean);
+
+          return {
+            cards: cards.slice(0, 3),
+            crossSellNote: 'Essential café companions: commercial grinder & water filtration (quoted by our specialist) + cube ice maker (ZQ-SK-80P) or back-bar cooler (ZQ086-01). Optional upgrades: EVEBOT EB-Pro latte printer or T&Z VK-1 tea brewer.'
+          };
+        }
+
+        // Fallback keyword search across all 672 verified products if user mentions another catalogue category
+        const stopWords = new Set(['the','and','for','with','need','want','looking','can','you','what','have','price','cost','lkr','sri','lanka','please','connect','specialist','whatsapp','right','now','quote','quotation','commercial','equipment','machine','machines','system','systems','help','about','from','your','our','website','site','url','link','links','page','pages','blog','blogs','article','articles','guide','guides','catalogue','catalog','contact','touch','get','how','where','read','send','find','provide','solutions','solution','kitchen','service','services','email','phone','address','location','reach','talk','speak']);
+        const kws = userText.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !stopWords.has(w));
+        if (kws.length > 0) {
+          const scored = [];
+          catalogueIndex.items.forEach((item) => {
+            let sc = 0;
+            kws.forEach((kw) => {
+              if (item.name.toLowerCase().includes(kw)) sc += 3;
+              else if (item.searchBlob.includes(kw)) sc += 1;
+            });
+            if (sc >= 3) scored.push({ item, sc });
+          });
+          scored.sort((a, b) => b.sc - a.sc);
+          if (scored.length > 0) {
+            return {
+              cards: scored.slice(0, 3).map((x, idx) => ({
+                product: x.item,
+                role: idx === 0 ? 'Best Catalogue Match' : 'Alternative Option',
+                reason: `Verified ${x.item.category} model (${[x.item.power, x.item.dimensions].filter(Boolean).join(' · ') || x.item.primarySku}).`
+              })),
+              crossSellNote: ''
+            };
+          }
+        }
+
+        return { cards: [], crossSellNote: '' };
+      }
+
+      /* ------------------------------------------------------------
+         NEXT SINGLE DISCOVERY QUESTION PLANNER (NEVER RE-ASKS!)
+      ------------------------------------------------------------ */
+      function computeNextSingleQuestion(profile, intent) {
+        if (intent.type === 'general_off_topic' || intent.type === 'immediate_handover') return '';
+        if (intent.type === 'after_sales_support' || profile.supportMode) {
+          if (!profile.specificProductsOfInterest.length && !profile.existingEquipment) {
+            return 'Which machine model/SKU are you experiencing this issue with, and where is your site located?';
+          }
+          if (!profile.location) {
+            return 'Which town or city is the equipment located in so our technical team can advise on servicing?';
+          }
+          return 'Would you like to send this service summary directly to our technical support desk on WhatsApp?';
+        }
+        if (!profile.businessType && profile.equipmentRequirements.length === 0) {
+          return 'What type of venue or kitchen project are you planning (for example a café, restaurant, bakery, or hotel kitchen)?';
+        }
+        if (!profile.expectedDailyProduction) {
+          return /Hotel|Restaurant|Central/i.test(profile.businessType)
+            ? 'Roughly how many daily covers/meals (or peak-hour covers) will your kitchen serve?'
+            : 'Roughly how many cups or portions per day (and during your busiest hour) do you expect to serve?';
+        }
+        if (!profile.location) {
+          return 'Where in Sri Lanka (or overseas) will the project be located so we can factor delivery and installation?';
+        }
+        if (!profile.availableSpace) {
+          return 'Do you have an approximate counter width or kitchen floor area (and single-phase vs. 3-phase power) in mind?';
+        }
+        if (!profile.budgetLkr && !profile.budgetSkipped) {
+          return 'Do you have an approximate LKR budget range in mind (feel free to skip if you prefer options across tiers)?';
+        }
+        if (!profile.purchaseTimeline) {
+          return 'What is your target opening or equipment delivery timeline?';
+        }
+        if (!profile.installationRequirements) {
+          return 'Will you also need 2D/3D layout planning, on-site installation, or staff training with the equipment?';
+        }
+        return '';
+      }
+
+      /* ------------------------------------------------------------
+         PHASE 5 — DYNAMIC WHATSAPP MESSAGE & SUMMARY GENERATOR
+         Includes ONLY provided/verified information. Zero empty fields.
+      ------------------------------------------------------------ */
+      function shouldAutoShowHandover(userText, intent, cardsDeliveredCount, profile) {
+        if (intent.type === 'general_off_topic') return false;
+        if (intent.type === 'immediate_handover') return true;
+        if (/\b(price|pricing|cost|how\s+much|lkr|quote|quotation|proforma|boq|invoice|buy|purchase|order|proceed|whatsapp|specialist|call\s+me|contact\s+sales|contact\s+you|get\s+in\s+touch|reach\s+you|thank\s+you\s+that's\s+all|thanks\s+that\s+helps|ready\s+to\s+order)\b/i.test(userText || '')) {
+          return true;
+        }
+        if (intent.type === 'after_sales_support' && (profile.location || profile.specificProductsOfInterest.length || profile.existingEquipment)) {
+          return true;
+        }
+        if (cardsDeliveredCount > 0 && (profile.location || profile.expectedDailyProduction || profile.budgetLkr || profile.selectedProducts.length > 0)) {
+          return true;
+        }
+        return false;
+      }
+
+      function buildWhatsAppMessage(profile) {
+        const lines = [];
+        if (profile.supportMode) {
+          lines.push('Hello Sip & Play Specialist Team, I need after-sales technical assistance regarding commercial equipment.');
+        } else {
+          lines.push('Hello Sip & Play Specialist Team, I would like a personalised commercial equipment quotation & consultation.');
+        }
+
+        const bizLines = [];
+        if (profile.customerName) bizLines.push('• Name: ' + profile.customerName);
+        if (profile.businessName) bizLines.push('• Business: ' + profile.businessName);
+        if (profile.businessType) bizLines.push('• Venue Type: ' + profile.businessType);
+        if (profile.businessStage) bizLines.push('• Project Stage: ' + profile.businessStage);
+        if (profile.location) bizLines.push('• Location: ' + profile.location);
+        if (bizLines.length) {
+          lines.push('');
+          lines.push('*Customer & Business Details*');
+          Array.prototype.push.apply(lines, bizLines);
+        }
+
+        const reqLines = [];
+        if (profile.equipmentRequirements.length) {
+          reqLines.push('• Equipment Scope: ' + profile.equipmentRequirements.join(', '));
+        }
+        if (profile.expectedDailyProduction) {
+          reqLines.push('• Expected Daily Output: ' + profile.expectedDailyProduction);
+        }
+        if (profile.peakHourDemand) {
+          reqLines.push('• Peak-Hour Demand: ' + profile.peakHourDemand);
+        }
+        if (profile.availableSpace) {
+          reqLines.push('• Available Space: ' + profile.availableSpace);
+        }
+        if (profile.budgetLkr) {
+          reqLines.push('• Budget (LKR): ' + profile.budgetLkr);
+        }
+        if (profile.purchaseTimeline) {
+          reqLines.push('• Target Timeline: ' + profile.purchaseTimeline);
+        }
+        if (reqLines.length) {
+          lines.push('');
+          lines.push('*Project & Production Requirements*');
+          Array.prototype.push.apply(lines, reqLines);
+        }
+
+        const selectedSkus = new Set();
+        if (profile.selectedProducts.length > 0) {
+          lines.push('');
+          lines.push('*Customer-Selected Equipment*');
+          profile.selectedProducts.forEach((p) => {
+            selectedSkus.add(p.sku);
+            lines.push(`• ${p.name} (Model: ${p.sku})`);
+          });
+        }
+
+        const recOnly = profile.recommendedProducts.filter((p) => !selectedSkus.has(p.sku));
+        if (recOnly.length > 0) {
+          lines.push('');
+          lines.push('*AI-Recommended Options Discussed*');
+          recOnly.slice(0, 5).forEach((p) => {
+            lines.push(`• ${p.name} (Model: ${p.sku})`);
+          });
+        }
+
+        const opsLines = [];
+        if (profile.existingEquipment) opsLines.push('• Existing Setup: ' + profile.existingEquipment);
+        if (profile.installationRequirements) opsLines.push('• Installation / Utilities: ' + profile.installationRequirements);
+        if (profile.trainingRequirements) opsLines.push('• Training: ' + profile.trainingRequirements);
+        if (profile.maintenanceRequirements) opsLines.push('• Servicing / Support: ' + profile.maintenanceRequirements);
+        if (profile.additionalPreferences) opsLines.push('• Preferences: ' + profile.additionalPreferences);
+        if (opsLines.length) {
+          lines.push('');
+          lines.push('*Installation, Training & Support*');
+          Array.prototype.push.apply(lines, opsLines);
+        }
+
+        if (profile.unansweredQuestions.length > 0) {
+          lines.push('');
+          lines.push('*Items to Confirm with Specialist*');
+          profile.unansweredQuestions.slice(0, 4).forEach((q) => {
+            lines.push('• ' + q);
+          });
+        }
+
+        lines.push('');
+        lines.push(
+          profile.supportMode
+            ? '*Requested Next Step:* Please connect me with a Sip & Play service engineer to inspect / assist.'
+            : '*Requested Next Step:* Please share verified LKR pricing, availability, and recommended configuration.'
+        );
+        lines.push('Source: Sip & Play Website AI Assistant');
+
+        return lines.join('\n');
+      }
+
+      function buildWhatsAppUrl(message) {
+        return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
+      }
+
+      /* ------------------------------------------------------------
+         PROMPT AUGMENTATION & FALLBACK REPLY BUILDER
+      ------------------------------------------------------------ */
+      function buildAugmentedWorkerHistory(rawHistory, userText, intent, recResult, nextQuestion, profile) {
+        // Keep last 5 clean turns of conversational history + inject verified ground-truth context into the latest user turn
+        const prior = rawHistory.slice(-5).map((h) => ({
+          role: h.role === 'model' ? 'model' : 'user',
+          parts: [{ text: String(h.text || '') }]
+        }));
+
+        const ctxLines = [
+          'Customer message: ' + userText,
+          '',
+          '[OFFICIAL SIP & PLAY DOMAIN & SITE ARCHITECTURE — OVERRIDES ALL LEGACY KNOWLEDGE]',
+          '- Official Production Domain: https://sipandplaylk.co/ (NEVER output not7pro.github.io, github.io, GitHub Pages, or /sip-and-play/ under any circumstances).',
+          '- Verified Contact Info: https://sipandplaylk.co/contact/ | Phone & WhatsApp: +94 702 700 500 | Email: info@sipandplay.lk | HQ: 11A/1 Rathnawali Road, Dehiwela, Colombo, Sri Lanka.',
+          '- Authorized Brands (spell accurately): EVEBOT, INNOSONG, T&Z, LEHEHE (https://sipandplaylk.co/brands/).',
+          '- Verified Official Routes:',
+          '  * Equipment Catalogue (672+ verified items): https://sipandplaylk.co/equipment/',
+          '  * Services & Turnkey Process: https://sipandplaylk.co/services/ | Projects: https://sipandplaylk.co/projects/ | About: https://sipandplaylk.co/about/',
+          '  * Commercial Kitchen Design & 2D/3D MEP Engineering: https://sipandplaylk.co/commercial-kitchen-design/',
+          '  * Commercial Coffee & Espresso Machines: https://sipandplaylk.co/commercial-coffee-machines/',
+          '  * Commercial Tea Machines: https://sipandplaylk.co/commercial-tea-machines/',
+          '  * Commercial Cooking Equipment: https://sipandplaylk.co/commercial-cooking-equipment/',
+          '  * Commercial Refrigeration & Cold Storage: https://sipandplaylk.co/commercial-refrigeration/',
+          '  * Commercial Ice Machines: https://sipandplaylk.co/commercial-ice-machines/',
+          '  * Commercial Bakery Equipment: https://sipandplaylk.co/commercial-bakery-equipment/',
+          '  * SUS304 Stainless Steel Fabrication: https://sipandplaylk.co/stainless-steel-kitchen-fabrication/',
+          '  * Dedicated Product Pages: ZS3101 (https://sipandplaylk.co/equipment/innosong-zs3101/), ZS3105 (https://sipandplaylk.co/equipment/innosong-zs3105/), ZS3202 (https://sipandplaylk.co/equipment/innosong-zs3202/), KT3-2A (https://sipandplaylk.co/equipment/tz-kt3-2a/), VK-1 (https://sipandplaylk.co/equipment/tz-galaxy-vk-1/), VK-2 (https://sipandplaylk.co/equipment/tz-galaxy-vk-2/).',
+          '  * Insights & Engineering Blog (24 published guides): https://sipandplaylk.co/blog/'
+        ];
+
+        const knownSummary = [];
+        if (profile.customerName) knownSummary.push('Customer: ' + profile.customerName);
+        if (profile.businessName) knownSummary.push('Business: ' + profile.businessName);
+        if (profile.businessType) knownSummary.push('Type: ' + profile.businessType);
+        if (profile.businessStage) knownSummary.push('Stage: ' + profile.businessStage);
+        if (profile.location) knownSummary.push('Location: ' + profile.location);
+        if (profile.expectedDailyProduction) knownSummary.push('Daily output: ' + profile.expectedDailyProduction);
+        if (profile.peakHourDemand) knownSummary.push('Peak: ' + profile.peakHourDemand);
+        if (profile.availableSpace) knownSummary.push('Space: ' + profile.availableSpace);
+        if (profile.budgetLkr) knownSummary.push('Budget: ' + profile.budgetLkr);
+        if (profile.budgetSkipped) knownSummary.push('Budget: customer prefers not to disclose (DO NOT ask for budget again)');
+        if (profile.purchaseTimeline) knownSummary.push('Timeline: ' + profile.purchaseTimeline);
+        if (knownSummary.length) {
+          ctxLines.push('Known customer profile (DO NOT re-ask any of these): ' + knownSummary.join(' | '));
+        }
+
+        if (intent.type === 'unavailable_product') {
+          ctxLines.push(`IMPORTANT: "${intent.requestedTerm}" (${intent.categoryLabel}) is NOT stocked in Sip & Play's verified catalogue. State politely that Sip & Play does not carry ${intent.requestedTerm} directly (note Sip & Play does not sell coffee beans/ingredients or domestic appliances), mention our specialist can verify custom project sourcing if applicable, and highlight the verified Sip & Play alternatives shown below if any.`);
+        } else if (intent.type === 'after_sales_support') {
+          ctxLines.push('IMPORTANT: Existing customer requesting after-sales/technical repair support. Be empathetic and helpful, do NOT pitch new equipment sales, note that our technical engineering team handles diagnostics/servicing via WhatsApp (+94 702 700 500), and ask only for model/issue/location if still missing.');
+        } else if (intent.type === 'general_off_topic') {
+          ctxLines.push('IMPORTANT: Unrelated general question. Give a brief, polite 1-sentence reply and mention you are here whenever they need commercial kitchen, coffee, or hospitality equipment advice in Sri Lanka.');
+        } else if (intent.type === 'immediate_handover') {
+          ctxLines.push('IMPORTANT: Customer asked to connect on WhatsApp / speak to a specialist right away. Confirm warmly in 1–2 short sentences that their consultation summary card is ready below to review and open directly in WhatsApp (+94 702 700 500). Do not ask extra questions.');
+        }
+
+        if (recResult.cards.length > 0) {
+          ctxLines.push('Verified catalogue models being displayed as product cards right below your reply (reference these exact SKUs/names; NEVER invent prices, warranties, delivery dates, or unlisted models; explain a Sip & Play specialist confirms LKR pricing):');
+          recResult.cards.forEach((c) => {
+            const p = c.product;
+            ctxLines.push(`- ${p.name} [Model: ${p.primarySku}] (${[p.power, p.dimensions, p.capacity].filter(Boolean).join(', ')}) -> ${c.reason}`);
+          });
+        }
+        if (recResult.crossSellNote) {
+          ctxLines.push('Complementary equipment note (distinguish essential vs optional naturally, do not oversell): ' + recResult.crossSellNote);
+        }
+        if (nextQuestion && intent.type !== 'immediate_handover' && intent.type !== 'general_off_topic') {
+          ctxLines.push('End with ONLY this single natural follow-up question (optional for customer to skip): ' + nextQuestion);
+        } else {
+          ctxLines.push('Do NOT ask multiple questions.');
+        }
+        ctxLines.push('Keep reply concise (2–4 short sentences), plain text only, professional B2B consultant tone. Do not tell the user to visit a Contact page because they can review their summary and message our specialist on WhatsApp right inside this chat.');
+
+        prior.push({ role: 'user', parts: [{ text: ctxLines.join('\n') }] });
+        return prior;
+      }
+
+      function buildDeterministicFallbackReply(intent, recResult, nextQuestion, profile) {
+        if (intent.type === 'general_off_topic') {
+          return 'I specialize in commercial kitchen engineering, hospitality equipment, and specialty coffee systems for Sip & Play in Sri Lanka—let me know anytime you would like help planning equipment or requesting a quotation.';
+        }
+        if (intent.type === 'after_sales_support') {
+          return 'I have noted your after-sales service request so our technical support team can assist promptly. ' + (nextQuestion || 'You can review and send your service details directly to our engineering desk via the WhatsApp card below.');
+        }
+        if (intent.type === 'immediate_handover') {
+          return 'Certainly—I have prepared your consultation summary below. You can review or edit any requirement and connect directly with a Sip & Play specialist on WhatsApp.';
+        }
+        if (intent.type === 'unavailable_product') {
+          const base = `Sip & Play does not carry ${intent.requestedTerm} in our verified online catalogue, though I have flagged it so a specialist can confirm options for you.`;
+          if (recResult.cards.length > 0) {
+            return base + ' Below are the closest verified commercial alternatives from our stocked hospitality range—a specialist will confirm current LKR pricing.';
+          }
+          return base + (nextQuestion ? ' ' + nextQuestion : '');
+        }
+        if (recResult.cards.length > 0) {
+          const names = recResult.cards.map((c) => `${c.product.name} (${c.product.primarySku})`).join(', ');
+          const loc = profile.location ? ` for your project in ${profile.location}` : '';
+          return `Based on your requirements${loc}, I recommend comparing ${names} below (our specialist team will confirm exact LKR landed pricing and availability).` + (nextQuestion ? ' ' + nextQuestion : '');
+        }
+        return 'I would be glad to help match verified Sip & Play equipment to your operation.' + (nextQuestion ? ' ' + nextQuestion : '');
+      }
+
+      function sanitizeBotReplyText(rawReply, userText, intent) {
+        let s = String(rawReply || '').trim();
+        if (!s) return '';
+
+        // 1. Strip internal tags
+        s = s.replace(/<SNP_[A-Z_]+>[\s\S]*?<\/SNP_[A-Z_]+>/gi, '').trim();
+
+        // 2. Normalize Markdown links [Label](URL) against official domain & verified sitemap
+        s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/sip-and-play[^\s)]*)\)/gi, (_, label, url) => {
+          const cleanUrl = normalizeAndValidateOfficialUrl(url);
+          let cleanLabel = String(label || '').trim();
+          if (/not7pro|github\.io|github\s+pages/i.test(cleanLabel)) {
+            cleanLabel = cleanUrl;
+          }
+          return `[${cleanLabel}](${cleanUrl})`;
+        });
+
+        // 3. Normalize bare URLs (https://..., not7pro.github.io/..., sipandplaylk.co/...) preserving trailing punctuation
+        s = s.replace(/(?:https?:\/\/(?:www\.)?(?:not7pro\.github\.io|[a-z0-9\-]+\.github\.io\/sip-and-play|sipandplaylk\.co)[^\s<>)\]]*|(?:www\.)?(?:not7pro\.github\.io|sipandplaylk\.co)[^\s<>)\]]*)/gi, (matched, offset, fullStr) => {
+          // Skip if inside markdown ](...) where step 2 already normalized it
+          if (offset >= 2 && fullStr.slice(offset - 2, offset) === '](') return matched;
+          let core = matched;
+          let trail = '';
+          while (/[.,;:!?]$/.test(core)) {
+            trail = core.slice(-1) + trail;
+            core = core.slice(0, -1);
+          }
+          return normalizeAndValidateOfficialUrl(core) + trail;
+        });
+
+        // 4. Scrub outdated hosting terminology, legacy brand spellings, and unstocked standalone grinder claims
+        s = s.replace(/\bGitHub\s+Pages\b/gi, 'our official website');
+        s = s.replace(/\bnot7pro\b/gi, 'Sip & Play');
+        s = s.replace(/\b(?:Insong|Innosong)\b/gi, 'INNOSONG');
+        s = s.replace(/\b(?:Evobot|Evebot)\b/gi, 'EVEBOT');
+        s = s.replace(/\bLehehe\b/gi, 'LEHEHE');
+        s = s.replace(/commercial\s+espresso\s+machines,\s*grinders,\s*and\s+automated\s+coffee\s+systems/gi, 'commercial espresso machines, tea extraction systems, and specialty beverage equipment');
+
+        // 5. Cure outdated remote Worker deflections when customer asks for specific verified pages
+        const q = String(userText || '').trim();
+        const followUpMatch = s.match(/((?:Are\s+you|Would\s+you|Do\s+you|Which\s+machine|Roughly\s+how|Where\s+in\s+Sri\s+Lanka|What\s+type\s+of\s+venue)[^.?!]*\?)\s*$/i);
+        const followUp = followUpMatch ? followUpMatch[1].trim() : '';
+
+        if (intent && intent.type === 'specific_product' && intent.products && intent.products.length > 0 && /\b(link|url|page|where\s+can\s+i\s+(?:see|view|find)|send\s+me)\b/i.test(q)) {
+          const prod = intent.products[0];
+          if (!s.includes(prod.url)) {
+            const specSummary = [prod.power, prod.dimensions, prod.capacity].filter(Boolean).join(' · ');
+            return `Here is the official product page for the ${prod.name} (${prod.primarySku}): ${prod.url}${specSummary ? ` (${specSummary})` : ''}.` + (followUp ? ' ' + followUp : '');
+          }
+        }
+
+        if (/\b(blogs?|articles?|insights?|reading|guides?)\b/i.test(q) && !/\/blog\//i.test(s)) {
+          return `You can read all 24 of our commercial kitchen engineering, coffee machine, and hospitality procurement guides on Sip & Play Insights at ${officialUrl('/blog/')}.` + (followUp ? ' ' + followUp : '');
+        }
+
+        if (/\b(catalogue|catalog|equipment\s+list|full\s+equipment|all\s+(?:your\s+)?equipment)\b/i.test(q) && !/\/equipment\//i.test(s)) {
+          return `You can browse our interactive commercial equipment catalogue (672+ verified models with power/utility filters and schedule builder) at ${officialUrl('/equipment/')}.` + (followUp ? ' ' + followUp : '');
+        }
+
+        if (/\b(where\s+can\s+i\s+find|show\s+me|link\s+(?:to|for)|page\s+for)\b[\s\S]*\b(coffee\s+machines?|espresso\s+machines?)\b/i.test(q) && !/\/commercial-coffee-machines\//i.test(s)) {
+          return `You can explore our authorized INNOSONG and T&Z commercial espresso systems at ${officialUrl('/commercial-coffee-machines/')} or filter all beverage models in our catalogue at ${officialUrl('/equipment/')}.` + (followUp ? ' ' + followUp : '');
+        }
+
+        if (/\b(where\s+can\s+i\s+find|show\s+me|link\s+(?:to|for)|page\s+for)\b[\s\S]*\b(tea\s+machines?|tea\s+brewers?|tea\s+extractors?)\b/i.test(q) && !/\/commercial-tea-machines\//i.test(s)) {
+          return `You can explore our T&Z commercial tea extraction systems at ${officialUrl('/commercial-tea-machines/')}.` + (followUp ? ' ' + followUp : '');
+        }
+
+        if (/\b(commercial\s+kitchen\s+solutions?|kitchen\s+design\s+services?|turnkey\s+kitchen)\b/i.test(q) && !/\/commercial-kitchen-design\/|\/services\//i.test(s)) {
+          s = s.replace(/\s*$/, '');
+          const designIntro = `Explore our 2D AutoCAD / 3D BIM kitchen design & MEP engineering package at ${officialUrl('/commercial-kitchen-design/')} and turnkey hospitality services at ${officialUrl('/services/')}.`;
+          if (followUp && s.endsWith(followUp)) {
+            s = s.slice(0, s.length - followUp.length).trim() + ' ' + designIntro + ' ' + followUp;
+          } else {
+            s = s + ' ' + designIntro;
+          }
+        }
+
+        if (/\b(how\s+can\s+i\s+contact|contact\s+details|contact\s+you|get\s+in\s+touch|reach\s+(?:a\s+)?specialist|phone\s+number|email\s+address|where\s+are\s+you\s+located)\b/i.test(q)) {
+          const hasPhone = /702\s*700\s*500/.test(s);
+          const hasContactUrl = /\/contact\//.test(s);
+          if (!hasPhone || !hasContactUrl) {
+            return `You can reach our commercial kitchen & equipment specialists via our Contact & RFQ page at ${officialUrl('/contact/')}, by phone or WhatsApp on ${SIP_OFFICIAL_SITE.PHONE_DISPLAY}, by email at ${SIP_OFFICIAL_SITE.EMAIL}, or at our showroom at ${SIP_OFFICIAL_SITE.ADDRESS} (${SIP_OFFICIAL_SITE.HOURS}).` + (followUp ? ' ' + followUp : '');
+          }
+        }
+
+        return s;
+      }
+
+      /* ------------------------------------------------------------
+         MOUNT UI & CONTROLLER
+      ------------------------------------------------------------ */
+      function mountChatbot() {
+        if (document.getElementById('snpChatRoot')) return;
+
+        const catalogueIndex = buildCatalogueIndex();
+
+        const wrapper = document.createElement('div');
         wrapper.innerHTML = `
           <style>
             :root {
-              --snp-paper: #FAF7F2;
-              --snp-paper-alt: #F1ECE3;
-              --snp-espresso: #1A1715;
-              --snp-charcoal: #2C2724;
-              --snp-bronze: #B87D4B;
-              --snp-bronze-hover: #9E683B;
-              --snp-border: rgba(26, 23, 21, 0.12);
-              --snp-shadow: 0 20px 50px rgba(26, 23, 21, 0.18), 0 4px 12px rgba(26, 23, 21, 0.08);
+              --snp-black: #0A0A08;
+              --snp-white: #FFFDFE;
+              --snp-surface: #F5F4F1;
+              --snp-surface-2: #ECEAE5;
+              --snp-grey-dark: #1A1A17;
+              --snp-grey-mid: #2C2C28;
+              --snp-grey-muted: #666660;
+              --snp-border: rgba(10, 10, 8, 0.12);
+              --snp-border-strong: rgba(10, 10, 8, 0.24);
+              --snp-wa: #1E9E52;
+              --snp-wa-hover: #178443;
+              --snp-shadow: 0 22px 54px rgba(10, 10, 8, 0.24), 0 4px 14px rgba(10, 10, 8, 0.10);
             }
             .snp-chat-launcher {
               position: fixed;
@@ -1101,123 +2620,329 @@
               right: calc(20px + env(safe-area-inset-right, 0px));
               z-index: 99998;
               display: flex; align-items: center; gap: 10px;
-              background: var(--snp-espresso); color: var(--snp-paper);
-              border: 1px solid rgba(184, 125, 75, 0.45); border-radius: 999px;
-              padding: 12px 20px 12px 16px; font-family: inherit; font-size: 14px;
+              background: var(--snp-black); color: var(--snp-white);
+              border: 1px solid rgba(255, 253, 254, 0.22); border-radius: 999px;
+              padding: 12px 20px 12px 15px; font-family: inherit; font-size: 13.5px;
               font-weight: 500; letter-spacing: 0.02em; cursor: pointer;
               box-shadow: var(--snp-shadow);
               max-width: calc(100vw - 24px);
               -webkit-tap-highlight-color: transparent;
-              transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+              transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), background 0.18s ease, border-color 0.18s ease;
             }
             .snp-chat-launcher:hover {
-              transform: translateY(-2px); border-color: var(--snp-bronze); background: var(--snp-charcoal);
+              transform: translateY(-2px); background: var(--snp-grey-mid); border-color: rgba(255, 253, 254, 0.45);
             }
             .snp-launcher-dot {
-              width: 8px; height: 8px; border-radius: 50%; background: #22C55E;
-              box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2); animation: snpPulse 2s infinite; flex-shrink: 0;
+              width: 8px; height: 8px; border-radius: 50%; background: var(--snp-wa);
+              box-shadow: 0 0 0 3px rgba(30, 158, 82, 0.24); animation: snpPulse 2.2s infinite; flex-shrink: 0;
             }
-            @keyframes snpPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
-            .snp-launcher-icon { width: 18px; height: 18px; stroke: var(--snp-bronze); flex-shrink: 0; }
+            @keyframes snpPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.48; } }
+            .snp-launcher-icon { width: 17px; height: 17px; stroke: var(--snp-white); flex-shrink: 0; opacity: 0.9; }
+
             .snp-chat-window {
-              position: fixed; bottom: 84px; right: 20px; width: 375px;
-              max-width: calc(100vw - 24px); height: 530px; max-height: calc(100dvh - 110px);
-              background: var(--snp-paper); color: var(--snp-espresso);
-              border: 1px solid var(--snp-border); border-radius: 16px;
+              position: fixed; bottom: 82px; right: 20px; width: 416px;
+              max-width: calc(100vw - 24px); height: 615px; max-height: calc(100dvh - 102px);
+              background: var(--snp-white); color: var(--snp-black);
+              border: 1px solid var(--snp-border-strong); border-radius: 14px;
               box-shadow: var(--snp-shadow); display: flex; flex-direction: column;
               overflow: hidden; z-index: 99999; opacity: 0; pointer-events: none;
-              transform: translateY(14px) scale(0.98); transform-origin: bottom right;
-              transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-              font-family: inherit;
+              transform: translateY(14px) scale(0.985); transform-origin: bottom right;
+              transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+              font-family: inherit; box-sizing: border-box;
+            }
+            .snp-chat-window *, .snp-chat-window *::before, .snp-chat-window *::after {
               box-sizing: border-box;
             }
             .snp-chat-window.is-open { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+
             .snp-chat-header {
-              background: var(--snp-espresso); color: var(--snp-paper); padding: 15px 16px;
-              display: flex; align-items: center; justify-content: space-between; gap: 10px;
-              border-bottom: 1px solid rgba(184, 125, 75, 0.25);
-              flex-shrink: 0;
+              background: var(--snp-black); color: var(--snp-white); padding: 13px 14px;
+              display: flex; align-items: center; justify-content: space-between; gap: 8px;
+              border-bottom: 1px solid rgba(255, 253, 254, 0.12); flex-shrink: 0;
             }
-            .snp-header-info { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+            .snp-header-info { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
             .snp-header-info > div:last-child { min-width: 0; }
             .snp-header-badge {
-              width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0;
-              background: rgba(184, 125, 75, 0.16); border: 1px solid rgba(184, 125, 75, 0.4);
+              width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
+              background: var(--snp-grey-dark); border: 1px solid rgba(255, 253, 254, 0.24);
               display: flex; align-items: center; justify-content: center;
-              color: var(--snp-bronze); font-weight: 600; font-size: 13px;
+              color: var(--snp-white); font-weight: 600; font-size: 11.5px; letter-spacing: 0.03em;
             }
             .snp-header-title {
-              font-size: 14px; font-weight: 600; margin: 0; color: var(--snp-paper);
+              font-size: 13.5px; font-weight: 600; margin: 0; color: var(--snp-white);
               white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
             }
             .snp-header-subtitle {
-              font-size: 11.5px; color: rgba(250, 247, 242, 0.68); margin: 2px 0 0 0;
+              font-size: 11px; color: rgba(255, 253, 254, 0.66); margin: 2px 0 0 0;
               white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
             }
-            .snp-close-btn {
-              background: transparent; border: none; color: rgba(250, 247, 242, 0.78);
-              cursor: pointer; padding: 8px; border-radius: 8px; display: flex;
-              align-items: center; justify-content: center; flex-shrink: 0;
-              min-width: 36px; min-height: 36px;
+            .snp-header-actions {
+              display: flex; align-items: center; gap: 5px; flex-shrink: 0;
             }
-            .snp-close-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+            .snp-hdr-pill {
+              background: var(--snp-grey-dark); color: var(--snp-white);
+              border: 1px solid rgba(255, 253, 254, 0.22); border-radius: 999px;
+              padding: 5px 10px; font-size: 11px; font-weight: 500; font-family: inherit;
+              cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+              white-space: nowrap; transition: background 0.15s ease, border-color 0.15s ease;
+              min-height: 30px;
+            }
+            .snp-hdr-pill:hover { background: var(--snp-grey-mid); border-color: rgba(255, 253, 254, 0.45); }
+            .snp-hdr-count {
+              background: var(--snp-white); color: var(--snp-black);
+              border-radius: 999px; padding: 0 5px; font-size: 10px; font-weight: 700;
+              line-height: 16px; min-width: 16px; text-align: center; display: none;
+            }
+            .snp-hdr-count.has-items { display: inline-block; }
+            .snp-icon-btn {
+              background: transparent; border: 1px solid transparent; color: rgba(255, 253, 254, 0.78);
+              cursor: pointer; padding: 6px; border-radius: 7px; display: flex;
+              align-items: center; justify-content: center; flex-shrink: 0;
+              min-width: 32px; min-height: 32px; transition: background 0.15s ease, color 0.15s ease;
+            }
+            .snp-icon-btn:hover { color: var(--snp-white); background: rgba(255, 253, 254, 0.10); }
+
             .snp-chat-messages {
-              flex: 1; min-height: 0; padding: 14px; overflow-y: auto;
+              flex: 1; min-height: 0; padding: 13px; overflow-y: auto; overflow-x: hidden;
               -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
               display: flex; flex-direction: column; gap: 10px; scroll-behavior: smooth;
+              background: var(--snp-white);
             }
             .snp-msg {
-              max-width: 86%; padding: 10px 13px; border-radius: 13px;
-              font-size: 13.5px; line-height: 1.5; overflow-wrap: anywhere; word-break: break-word;
-              animation: snpFadeIn 0.2s ease-out;
+              max-width: 88%; padding: 10px 13px; border-radius: 12px;
+              font-size: 13px; line-height: 1.52; overflow-wrap: anywhere; word-break: break-word;
+              animation: snpFadeIn 0.18s ease-out;
             }
             @keyframes snpFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
             .snp-msg-bot {
-              align-self: flex-start; background: var(--snp-paper-alt);
-              color: var(--snp-espresso); border: 1px solid var(--snp-border); border-bottom-left-radius: 4px;
+              align-self: flex-start; background: var(--snp-surface);
+              color: var(--snp-black); border: 1px solid var(--snp-border); border-bottom-left-radius: 3px;
             }
             .snp-msg-user {
-              align-self: flex-end; background: var(--snp-espresso);
-              color: var(--snp-paper); border-bottom-right-radius: 4px;
+              align-self: flex-end; background: var(--snp-black);
+              color: var(--snp-white); border-bottom-right-radius: 3px;
             }
-            .snp-quick-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
+            .snp-inline-link {
+              color: var(--snp-black); font-weight: 600; text-decoration: underline;
+              text-underline-offset: 2px; text-decoration-thickness: 1px;
+              transition: opacity 0.15s ease;
+            }
+            .snp-inline-link:hover { opacity: 0.72; }
+
+            .snp-quick-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
             .snp-chip {
-              background: #fff; color: var(--snp-espresso); border: 1px solid var(--snp-border);
-              border-radius: 999px; padding: 8px 12px; font-size: 12.5px; font-family: inherit;
-              cursor: pointer; transition: all 0.15s ease; text-align: left;
-              max-width: 100%; line-height: 1.3;
+              background: var(--snp-white); color: var(--snp-black); border: 1px solid var(--snp-border-strong);
+              border-radius: 999px; padding: 7px 11px; font-size: 12px; font-family: inherit;
+              cursor: pointer; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+              text-align: left; max-width: 100%; line-height: 1.3;
             }
-            .snp-chip:hover { border-color: var(--snp-bronze); background: var(--snp-espresso); color: var(--snp-paper); }
-            .snp-typing { display: inline-flex; align-items: center; gap: 4px; padding: 12px 15px; }
+            .snp-chip:hover { background: var(--snp-black); color: var(--snp-white); border-color: var(--snp-black); }
+
+            /* Minimal B2B Product Recommendation Cards */
+            .snp-rec-stack {
+              display: flex; flex-direction: column; gap: 8px; width: 100%;
+              animation: snpFadeIn 0.2s ease-out;
+            }
+            .snp-prod-card {
+              background: var(--snp-white); border: 1px solid var(--snp-border-strong);
+              border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px;
+              width: 100%; min-width: 0;
+            }
+            .snp-prod-top {
+              display: flex; gap: 10px; align-items: flex-start; min-width: 0;
+            }
+            .snp-prod-thumb {
+              width: 64px; height: 64px; border-radius: 7px; object-fit: contain;
+              background: var(--snp-surface); border: 1px solid var(--snp-border);
+              flex-shrink: 0; padding: 3px;
+            }
+            .snp-prod-meta { flex: 1; min-width: 0; }
+            .snp-prod-badges {
+              display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-bottom: 3px;
+            }
+            .snp-role-tag {
+              font-size: 9.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
+              background: var(--snp-surface-2); color: var(--snp-black);
+              padding: 2px 6px; border-radius: 4px;
+            }
+            .snp-sku-tag {
+              font-size: 10px; font-weight: 600; color: var(--snp-grey-muted);
+              font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            }
+            .snp-prod-name {
+              font-size: 12.5px; font-weight: 600; color: var(--snp-black);
+              margin: 0; line-height: 1.32; overflow-wrap: anywhere;
+            }
+            .snp-prod-specs {
+              display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px;
+            }
+            .snp-spec-chip {
+              font-size: 10.5px; color: var(--snp-grey-mid); background: var(--snp-surface);
+              border: 1px solid var(--snp-border); border-radius: 4px; padding: 2px 6px;
+              max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+            }
+            .snp-prod-reason {
+              font-size: 11.5px; color: var(--snp-grey-muted); margin: 0; line-height: 1.42;
+            }
+            .snp-prod-actions {
+              display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+            }
+            .snp-btn-view, .snp-btn-add {
+              display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+              padding: 7px 9px; border-radius: 7px; font-size: 11.5px; font-weight: 500;
+              font-family: inherit; text-decoration: none; cursor: pointer;
+              min-height: 33px; text-align: center; transition: all 0.15s ease;
+            }
+            .snp-btn-view {
+              background: var(--snp-white); color: var(--snp-black); border: 1px solid var(--snp-border-strong);
+            }
+            .snp-btn-view:hover { background: var(--snp-surface); border-color: var(--snp-black); }
+            .snp-btn-add {
+              background: var(--snp-black); color: var(--snp-white); border: 1px solid var(--snp-black);
+            }
+            .snp-btn-add:hover { background: var(--snp-grey-mid); }
+            .snp-btn-add.is-selected {
+              background: var(--snp-surface-2); color: var(--snp-black); border-color: var(--snp-black); font-weight: 600;
+            }
+            .snp-cross-note {
+              font-size: 11.5px; line-height: 1.45; color: var(--snp-grey-mid);
+              background: var(--snp-surface); border-left: 2px solid var(--snp-black);
+              padding: 8px 10px; border-radius: 0 7px 7px 0;
+            }
+
+            /* Dynamic Consultation Summary & WhatsApp Handover Card */
+            .snp-summary-card {
+              background: var(--snp-white); border: 1px solid var(--snp-black);
+              border-radius: 11px; overflow: hidden; width: 100%; flex-shrink: 0;
+              animation: snpFadeIn 0.2s ease-out;
+            }
+            .snp-summary-hdr {
+              background: var(--snp-black); color: var(--snp-white);
+              padding: 9px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            }
+            .snp-summary-hdr-title {
+              font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; margin: 0;
+            }
+            .snp-summary-hdr-sub {
+              font-size: 10.5px; color: rgba(255, 253, 254, 0.7);
+            }
+            .snp-summary-body {
+              padding: 11px 12px; display: flex; flex-direction: column; gap: 8px;
+            }
+            .snp-summary-rows {
+              display: flex; flex-direction: column; gap: 5px; font-size: 11.5px;
+            }
+            .snp-summary-row {
+              display: flex; justify-content: space-between; gap: 8px;
+              border-bottom: 1px dashed var(--snp-border); padding-bottom: 4px;
+            }
+            .snp-summary-row:last-child { border-bottom: none; padding-bottom: 0; }
+            .snp-summary-lbl { color: var(--snp-grey-muted); font-weight: 500; flex-shrink: 0; }
+            .snp-summary-val { color: var(--snp-black); font-weight: 500; text-align: right; overflow-wrap: anywhere; }
+            .snp-summary-list-block {
+              background: var(--snp-surface); border-radius: 7px; padding: 7px 9px; font-size: 11.5px;
+            }
+            .snp-summary-list-title {
+              font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em;
+              color: var(--snp-grey-muted); margin-bottom: 4px;
+            }
+            .snp-summary-list {
+              margin: 0; padding-left: 15px; color: var(--snp-black); line-height: 1.42;
+            }
+            .snp-len-warn {
+              font-size: 11px; color: var(--snp-black); background: var(--snp-surface-2);
+              border: 1px solid var(--snp-border-strong); border-radius: 6px; padding: 6px 8px;
+            }
+
+            /* Inline Summary Editor */
+            .snp-summary-editor {
+              display: none; flex-direction: column; gap: 7px;
+              background: var(--snp-surface); border: 1px solid var(--snp-border);
+              border-radius: 8px; padding: 9px;
+            }
+            .snp-summary-editor.is-editing { display: flex; }
+            .snp-edit-grid {
+              display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+            }
+            .snp-edit-field { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+            .snp-edit-field.is-full { grid-column: 1 / -1; }
+            .snp-edit-field label {
+              font-size: 10px; font-weight: 600; color: var(--snp-grey-muted); text-transform: uppercase;
+            }
+            .snp-edit-field input, .snp-edit-field textarea {
+              width: 100%; border: 1px solid var(--snp-border-strong); background: var(--snp-white);
+              color: var(--snp-black); border-radius: 6px; padding: 6px 8px;
+              font-size: 12px; font-family: inherit; outline: none;
+            }
+            .snp-edit-field textarea { resize: vertical; min-height: 46px; }
+            .snp-edit-prods {
+              display: flex; flex-direction: column; gap: 4px; margin-top: 2px;
+            }
+            .snp-edit-prod-item {
+              display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--snp-black);
+            }
+            .snp-edit-save-row {
+              display: flex; justify-content: flex-end; gap: 6px; margin-top: 2px;
+            }
+
+            /* Summary Action Buttons */
+            .snp-summary-actions {
+              display: flex; flex-direction: column; gap: 6px;
+            }
+            .snp-btn-wa {
+              display: flex; align-items: center; justify-content: center; gap: 7px;
+              width: 100%; padding: 10px 12px; border-radius: 8px;
+              background: var(--snp-wa); color: var(--snp-white);
+              font-size: 12.5px; font-weight: 600; text-decoration: none; border: none;
+              cursor: pointer; transition: background 0.15s ease; text-align: center;
+            }
+            .snp-btn-wa:hover { background: var(--snp-wa-hover); color: var(--snp-white); }
+            .snp-summary-subactions {
+              display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px;
+            }
+            .snp-btn-sec {
+              background: var(--snp-white); color: var(--snp-black);
+              border: 1px solid var(--snp-border-strong); border-radius: 7px;
+              padding: 7px 9px; font-size: 11.5px; font-weight: 500; font-family: inherit;
+              cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease;
+              text-align: center; min-height: 33px;
+            }
+            .snp-btn-sec:hover { background: var(--snp-surface); border-color: var(--snp-black); }
+            .snp-btn-dark {
+              background: var(--snp-black); color: var(--snp-white);
+              border: 1px solid var(--snp-black); border-radius: 6px;
+              padding: 6px 11px; font-size: 11.5px; font-weight: 500; font-family: inherit; cursor: pointer;
+            }
+
+            .snp-typing { display: inline-flex; align-items: center; gap: 4px; padding: 11px 14px; }
             .snp-typing span {
-              width: 6px; height: 6px; background: var(--snp-bronze); border-radius: 50%;
+              width: 5.5px; height: 5.5px; background: var(--snp-grey-mid); border-radius: 50%;
               animation: snpBounce 1.2s infinite ease-in-out;
             }
             .snp-typing span:nth-child(2) { animation-delay: 0.15s; }
             .snp-typing span:nth-child(3) { animation-delay: 0.3s; }
-            @keyframes snpBounce { 0%, 80%, 100% { transform: scale(0.7); opacity: 0.45; } 40% { transform: scale(1.1); opacity: 1; } }
+            @keyframes snpBounce { 0%, 80%, 100% { transform: scale(0.7); opacity: 0.4; } 40% { transform: scale(1.1); opacity: 1; } }
+
             .snp-chat-input-bar {
-              padding: 10px 12px; background: #fff; border-top: 1px solid var(--snp-border);
+              padding: 10px 12px; background: var(--snp-white); border-top: 1px solid var(--snp-border);
               display: flex; align-items: center; gap: 8px; flex-shrink: 0; width: 100%;
-              box-sizing: border-box;
             }
             .snp-chat-input {
               flex: 1 1 auto; min-width: 0; width: 100%;
-              border: 1px solid var(--snp-border); background: var(--snp-paper);
-              color: var(--snp-espresso); border-radius: 999px; padding: 10px 14px;
-              font-size: 14px; font-family: inherit; outline: none;
-              box-sizing: border-box;
+              border: 1px solid var(--snp-border-strong); background: var(--snp-surface);
+              color: var(--snp-black); border-radius: 999px; padding: 9px 14px;
+              font-size: 13.5px; font-family: inherit; outline: none;
             }
-            .snp-chat-input:focus { border-color: var(--snp-bronze); }
+            .snp-chat-input:focus { border-color: var(--snp-black); background: var(--snp-white); }
             .snp-send-btn {
-              width: 40px; height: 40px; border-radius: 50%; background: var(--snp-bronze);
-              color: #fff; border: none; display: flex; align-items: center;
-              justify-content: center; cursor: pointer; flex-shrink: 0;
+              width: 38px; height: 38px; border-radius: 50%; background: var(--snp-black);
+              color: var(--snp-white); border: none; display: flex; align-items: center;
+              justify-content: center; cursor: pointer; flex-shrink: 0; transition: background 0.15s ease;
             }
-            .snp-send-btn:hover:not(:disabled) { background: var(--snp-bronze-hover); }
-            .snp-send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+            .snp-send-btn:hover:not(:disabled) { background: var(--snp-grey-mid); }
+            .snp-send-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-            /* Mobile Full-Screen Concierge Experience (<= 640px, down to 280px) */
+            /* Mobile Full-Screen Responsive Layout (<= 640px down to 280px) */
             @media (max-width: 640px) {
               .snp-chat-launcher {
                 right: 12px;
@@ -1227,67 +2952,37 @@
                 gap: 8px;
               }
               .snp-chat-window {
-                inset: 0 !important;
-                left: 0 !important;
-                right: 0 !important;
-                top: 0 !important;
-                bottom: 0 !important;
-                width: 100% !important;
-                max-width: 100% !important;
-                height: 100vh !important;
-                height: 100dvh !important;
-                max-height: 100dvh !important;
-                border-radius: 0 !important;
-                border: none !important;
-                transform: translateY(20px);
-                transform-origin: bottom center;
+                inset: 0 !important; left: 0 !important; right: 0 !important;
+                top: 0 !important; bottom: 0 !important;
+                width: 100% !important; max-width: 100% !important;
+                height: 100vh !important; height: 100dvh !important; max-height: 100dvh !important;
+                border-radius: 0 !important; border: none !important;
+                transform: translateY(18px); transform-origin: bottom center;
               }
-              .snp-chat-window.is-open {
-                transform: translateY(0);
-              }
+              .snp-chat-window.is-open { transform: translateY(0); }
               .snp-chat-header {
-                padding: calc(14px + env(safe-area-inset-top, 0px)) 14px 14px 14px;
+                padding: calc(12px + env(safe-area-inset-top, 0px)) 12px 12px 12px;
               }
               .snp-chat-input-bar {
-                padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)) 12px;
+                padding: 9px 11px calc(9px + env(safe-area-inset-bottom, 0px)) 11px;
               }
-              .snp-chat-input {
-                font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
-                padding: 10px 13px;
-              }
-              .snp-msg {
-                max-width: 88%;
-                font-size: 14px;
-              }
-              .snp-chip {
-                font-size: 13px;
-                padding: 9px 13px;
-              }
+              .snp-chat-input { font-size: 16px; padding: 9px 13px; }
+              .snp-edit-field input, .snp-edit-field textarea { font-size: 16px; }
+              .snp-edit-grid { grid-template-columns: 1fr; }
+              .snp-summary-subactions { grid-template-columns: 1fr 1fr; }
+              .snp-summary-subactions .snp-btn-copy { grid-column: 1 / -1; }
             }
 
-            @media (max-width: 340px) {
-              .snp-chat-launcher {
-                right: 10px;
-                bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-                padding: 9px 13px 9px 11px;
-                font-size: 12.5px;
-              }
-              .snp-header-badge {
-                width: 30px;
-                height: 30px;
-                font-size: 11.5px;
-              }
-              .snp-header-title {
-                font-size: 13px;
-              }
-              .snp-header-subtitle {
-                font-size: 10.5px;
-              }
+            @media (max-width: 355px) {
+              .snp-header-subtitle { display: none; }
+              .snp-hdr-pill span.snp-hdr-lbl { display: inline; }
+              .snp-prod-actions { grid-template-columns: 1fr; }
+              .snp-prod-thumb { width: 52px; height: 52px; }
             }
           </style>
 
           <div id="snpChatRoot">
-            <button class="snp-chat-launcher" id="snpChatToggle" aria-label="Open Equipment &amp; Kitchen Design Specialist">
+            <button type="button" class="snp-chat-launcher" id="snpChatToggle" aria-label="Open Sip &amp; Play B2B Equipment Specialist">
               <span class="snp-launcher-dot"></span>
               <svg class="snp-launcher-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
@@ -1295,39 +2990,41 @@
               <span>Ask Specialist</span>
             </button>
 
-            <div class="snp-chat-window" id="snpChatWindow" role="dialog" aria-label="Sip &amp; Play AI Concierge">
+            <div class="snp-chat-window" id="snpChatWindow" role="dialog" aria-modal="false" aria-label="Sip &amp; Play B2B Sales Consultation Assistant">
               <div class="snp-chat-header">
                 <div class="snp-header-info">
                   <div class="snp-header-badge">S&amp;P</div>
                   <div>
                     <h4 class="snp-header-title">Sip &amp; Play Specialist</h4>
-                    <p class="snp-header-subtitle">Kitchen Design &amp; Commercial Equipment</p>
+                    <p class="snp-header-subtitle">B2B Equipment &amp; Kitchen Advisory</p>
                   </div>
                 </div>
-                <button class="snp-close-btn" id="snpChatClose" aria-label="Close chat">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                  </svg>
-                </button>
+                <div class="snp-header-actions">
+                  <button type="button" class="snp-hdr-pill" id="snpOpenSummaryBtn" title="Review requirements &amp; speak to a specialist on WhatsApp">
+                    <span class="snp-hdr-lbl">Specialist</span>
+                    <span class="snp-hdr-count" id="snpEnquiryCount">0</span>
+                  </button>
+                  <button type="button" class="snp-icon-btn" id="snpResetChatBtn" title="Start a new consultation" aria-label="Start new conversation">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="1 4 1 10 7 10"></polyline>
+                      <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                    </svg>
+                  </button>
+                  <button type="button" class="snp-icon-btn" id="snpChatClose" aria-label="Close chat">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <line x1="18" y1="6" x2="6" y2="18"></line>
+                      <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                  </button>
+                </div>
               </div>
 
-              <div class="snp-chat-messages" id="snpChatMessages">
-                <div class="snp-msg snp-msg-bot">
-                  Welcome to Sip &amp; Play. Looking for commercial kitchen design, restaurant equipment, or espresso machines?
-                </div>
-                <div class="snp-quick-chips" id="snpQuickChips">
-                  <button class="snp-chip" data-prompt="Tell me about your Commercial Kitchen Design services.">Kitchen Design</button>
-                  <button class="snp-chip" data-prompt="What commercial espresso machines do you offer?">Espresso Machines</button>
-                  <button class="snp-chip" data-prompt="What partner brands (Evobot, Insong, T&amp;Z) do you carry?">Partner Brands</button>
-                  <button class="snp-chip" data-prompt="How can I request a quote or consultation?">Get a Quote</button>
-                </div>
-              </div>
+              <div class="snp-chat-messages" id="snpChatMessages" aria-live="polite"></div>
 
               <form class="snp-chat-input-bar" id="snpChatForm">
-                <input type="text" class="snp-chat-input" id="snpChatInput" placeholder="Ask about equipment, layout design, brands..." autocomplete="off" required />
+                <input type="text" class="snp-chat-input" id="snpChatInput" placeholder="Describe your venue, daily output, or model..." autocomplete="off" required />
                 <button type="submit" class="snp-send-btn" id="snpSendBtn" aria-label="Send message">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="22" y1="2" x2="11" y2="13"></line>
                     <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
                   </svg>
@@ -1339,141 +3036,808 @@
 
         document.body.appendChild(wrapper);
 
-        const API_URL = "https://sip-and-play-chat-api.ucodelk26.workers.dev";
-        const STORAGE_KEY = "snp_chat_history_v1";
+        const toggleBtn = document.getElementById('snpChatToggle');
+        const closeBtn = document.getElementById('snpChatClose');
+        const resetBtn = document.getElementById('snpResetChatBtn');
+        const openSummaryBtn = document.getElementById('snpOpenSummaryBtn');
+        const enquiryCountEl = document.getElementById('snpEnquiryCount');
+        const chatWindow = document.getElementById('snpChatWindow');
+        const messagesEl = document.getElementById('snpChatMessages');
+        const chatForm = document.getElementById('snpChatForm');
+        const chatInput = document.getElementById('snpChatInput');
+        const sendBtn = document.getElementById('snpSendBtn');
 
-        const toggleBtn = document.getElementById("snpChatToggle");
-        const closeBtn = document.getElementById("snpChatClose");
-        const chatWindow = document.getElementById("snpChatWindow");
-        const messagesEl = document.getElementById("snpChatMessages");
-        const chatForm = document.getElementById("snpChatForm");
-        const chatInput = document.getElementById("snpChatInput");
-        const sendBtn = document.getElementById("snpSendBtn");
-        const quickChips = document.getElementById("snpQuickChips");
+        let state = {
+          history: [],
+          entries: [],
+          profile: createEmptyProfile(),
+          consultationStarted: false
+        };
 
-        let history = [];
-        try {
-          const saved = sessionStorage.getItem(STORAGE_KEY);
-          if (saved) history = JSON.parse(saved);
-        } catch (e) { }
+        function saveState() {
+          try {
+            sessionStorage.setItem(STATE_STORAGE_KEY, JSON.stringify(state));
+          } catch (e) { }
+        }
 
-        function appendMessage(text, sender, scroll = true) {
-          const div = document.createElement("div");
-          div.className = "snp-msg " + (sender === "user" ? "snp-msg-user" : "snp-msg-bot");
-          div.textContent = text;
+        function loadState() {
+          try {
+            const raw = sessionStorage.getItem(STATE_STORAGE_KEY);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              if (parsed && typeof parsed === 'object') {
+                state.history = Array.isArray(parsed.history) ? parsed.history.slice(-12) : [];
+                state.entries = Array.isArray(parsed.entries) ? parsed.entries.slice(-30) : [];
+                state.profile = Object.assign(createEmptyProfile(), parsed.profile || {});
+                state.profile.equipmentRequirements = Array.isArray(state.profile.equipmentRequirements) ? state.profile.equipmentRequirements : [];
+                state.profile.specificProductsOfInterest = Array.isArray(state.profile.specificProductsOfInterest) ? state.profile.specificProductsOfInterest : [];
+                state.profile.unansweredQuestions = Array.isArray(state.profile.unansweredQuestions) ? state.profile.unansweredQuestions : [];
+                state.profile.recommendedProducts = Array.isArray(state.profile.recommendedProducts) ? state.profile.recommendedProducts : [];
+                state.profile.selectedProducts = Array.isArray(state.profile.selectedProducts) ? state.profile.selectedProducts : [];
+                state.consultationStarted = Boolean(parsed.consultationStarted);
+              }
+            }
+          } catch (e) { }
+        }
+
+        function updateHeaderBadge() {
+          const count = state.profile.selectedProducts.length;
+          enquiryCountEl.textContent = String(count);
+          enquiryCountEl.classList.toggle('has-items', count > 0);
+        }
+
+        function syncAllAddButtons() {
+          const selectedSet = new Set(state.profile.selectedProducts.map((p) => p.sku));
+          messagesEl.querySelectorAll('.snp-btn-add[data-sku]').forEach((btn) => {
+            const sku = btn.getAttribute('data-sku');
+            const isSel = selectedSet.has(sku);
+            btn.classList.toggle('is-selected', isSel);
+            btn.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+            btn.textContent = isSel ? '✓ In Enquiry' : '+ Add to Enquiry';
+          });
+          updateHeaderBadge();
+        }
+
+        function refreshOpenSummaryCard() {
+          const existing = messagesEl.querySelector('.snp-summary-card');
+          if (existing && !existing.querySelector('.snp-summary-editor.is-editing')) {
+            const fresh = createSummaryCardElement();
+            existing.replaceWith(fresh);
+          }
+        }
+
+        function renderWelcomeView() {
+          messagesEl.innerHTML = '';
+          const welcome = document.createElement('div');
+          welcome.className = 'snp-msg snp-msg-bot';
+          welcome.textContent = 'Welcome to Sip & Play. Tell me about your café, restaurant, bakery, or hotel project—or ask for a specific model—and I will match verified equipment and prepare your personalised WhatsApp quotation.';
+          messagesEl.appendChild(welcome);
+
+          const chips = document.createElement('div');
+          chips.className = 'snp-quick-chips';
+          chips.id = 'snpQuickChips';
+          const chipDefs = [
+            { label: 'New Café Setup', prompt: 'I am opening a new café and need an espresso machine recommendation.' },
+            { label: 'Complete Hotel / Restaurant Kitchen', prompt: 'We need a complete commercial kitchen setup for a hotel restaurant.' },
+            { label: 'Compare Espresso Machines', prompt: 'Compare your INNOSONG and T&Z commercial espresso machines.' },
+            { label: 'Speak to Specialist on WhatsApp', prompt: 'Please connect me with a Sip & Play specialist on WhatsApp for a quotation.' }
+          ];
+          chipDefs.forEach((c) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'snp-chip';
+            b.setAttribute('data-prompt', c.prompt);
+            b.textContent = c.label;
+            chips.appendChild(b);
+          });
+          messagesEl.appendChild(chips);
+        }
+
+        function renderRichBotTextInto(container, rawText) {
+          container.textContent = '';
+          const normalized = sanitizeBotReplyText(rawText, '', null);
+          if (!normalized) return;
+
+          // Tokenize Markdown links [Label](https://...) and bare validated URLs / official email
+          const tokenRegex = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s<>)\]]+)|(info@sipandplay\.lk)/gi;
+          let lastIdx = 0;
+          let match;
+
+          while ((match = tokenRegex.exec(normalized)) !== null) {
+            if (match.index > lastIdx) {
+              container.appendChild(document.createTextNode(normalized.slice(lastIdx, match.index)));
+            }
+
+            if (match[1] && match[2]) {
+              // Markdown link
+              const safeHref = normalizeAndValidateOfficialUrl(match[2]);
+              const a = document.createElement('a');
+              a.className = 'snp-inline-link';
+              a.href = safeHref;
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+              a.textContent = match[1];
+              container.appendChild(a);
+            } else if (match[3]) {
+              // Bare URL — separate trailing sentence punctuation cleanly
+              let urlCore = match[3];
+              let trailing = '';
+              while (/[.,;:!?]$/.test(urlCore)) {
+                trailing = urlCore.slice(-1) + trailing;
+                urlCore = urlCore.slice(0, -1);
+              }
+              const safeHref = normalizeAndValidateOfficialUrl(urlCore);
+              const a = document.createElement('a');
+              a.className = 'snp-inline-link';
+              a.href = safeHref;
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+              a.textContent = safeHref;
+              container.appendChild(a);
+              if (trailing) {
+                container.appendChild(document.createTextNode(trailing));
+              }
+            } else if (match[4]) {
+              const a = document.createElement('a');
+              a.className = 'snp-inline-link';
+              a.href = 'mailto:info@sipandplay.lk';
+              a.textContent = match[4];
+              container.appendChild(a);
+            }
+
+            lastIdx = tokenRegex.lastIndex;
+          }
+
+          if (lastIdx < normalized.length) {
+            container.appendChild(document.createTextNode(normalized.slice(lastIdx)));
+          }
+        }
+
+        function appendTextBubble(text, sender, scroll) {
+          const div = document.createElement('div');
+          div.className = 'snp-msg ' + (sender === 'user' ? 'snp-msg-user' : 'snp-msg-bot');
+          if (sender === 'user') {
+            div.textContent = text;
+          } else {
+            renderRichBotTextInto(div, text);
+          }
           messagesEl.appendChild(div);
-          if (scroll) messagesEl.scrollTop = messagesEl.scrollHeight;
+          if (scroll !== false) messagesEl.scrollTop = messagesEl.scrollHeight;
           return div;
         }
 
+        function createProductCardsElement(cardEntries, crossSellNote) {
+          const stack = document.createElement('div');
+          stack.className = 'snp-rec-stack';
+
+          cardEntries.forEach((entry) => {
+            const prod = catalogueIndex.bySku.get(String(entry.sku || '').toUpperCase());
+            if (!prod) return; // Strict catalogue validation: reject any unverified SKU
+
+            const isSelected = state.profile.selectedProducts.some((s) => s.sku === prod.primarySku);
+            const specs = [];
+            if (prod.power) specs.push(prod.power);
+            if (prod.dimensions) specs.push(prod.dimensions.split('/')[0].trim());
+            if (prod.capacity) specs.push(prod.capacity.split('+')[0].trim());
+
+            const card = document.createElement('div');
+            card.className = 'snp-prod-card';
+            card.setAttribute('data-card-sku', prod.primarySku);
+
+            card.innerHTML = `
+              <div class="snp-prod-top">
+                <img class="snp-prod-thumb" src="${escapeHtml(prod.image)}" alt="${escapeHtml(prod.name)}" loading="lazy" width="64" height="64" />
+                <div class="snp-prod-meta">
+                  <div class="snp-prod-badges">
+                    <span class="snp-role-tag">${escapeHtml(entry.role || 'Recommended')}</span>
+                    <span class="snp-sku-tag">Model: ${escapeHtml(prod.primarySku)}</span>
+                  </div>
+                  <h5 class="snp-prod-name">${escapeHtml(prod.name)}</h5>
+                  ${specs.length ? `<div class="snp-prod-specs">${specs.slice(0, 3).map((sp) => `<span class="snp-spec-chip" title="${escapeHtml(sp)}">${escapeHtml(sp)}</span>`).join('')}</div>` : ''}
+                </div>
+              </div>
+              <p class="snp-prod-reason">${escapeHtml(entry.reason || '')}</p>
+              <div class="snp-prod-actions">
+                <a class="snp-btn-view" href="${escapeHtml(prod.url)}" target="_blank" rel="noopener" data-view-sku="${escapeHtml(prod.primarySku)}">View Product ↗</a>
+                <button type="button" class="snp-btn-add ${isSelected ? 'is-selected' : ''}" data-sku="${escapeHtml(prod.primarySku)}" aria-pressed="${isSelected ? 'true' : 'false'}">${isSelected ? '✓ In Enquiry' : '+ Add to Enquiry'}</button>
+              </div>
+            `;
+            stack.appendChild(card);
+          });
+
+          if (crossSellNote) {
+            const note = document.createElement('div');
+            note.className = 'snp-cross-note';
+            note.textContent = crossSellNote;
+            stack.appendChild(note);
+          }
+
+          return stack;
+        }
+
+        function createSummaryCardElement() {
+          const p = state.profile;
+          const waMessage = buildWhatsAppMessage(p);
+          const waUrl = buildWhatsAppUrl(waMessage);
+          const isLong = waMessage.length > WA_MAX_SAFE_LENGTH;
+
+          const card = document.createElement('div');
+          card.className = 'snp-summary-card';
+
+          const summaryPairs = [];
+          const who = [p.customerName, p.businessName].filter(Boolean).join(' · ');
+          if (who) summaryPairs.push(['Client / Business', who]);
+          const venue = [p.businessType, p.businessStage].filter(Boolean).join(' (') + (p.businessType && p.businessStage ? ')' : '');
+          if (venue) summaryPairs.push(['Venue Profile', venue]);
+          if (p.location) summaryPairs.push(['Location', p.location]);
+          if (p.equipmentRequirements.length) summaryPairs.push(['Scope', p.equipmentRequirements.join(', ')]);
+          const prodCap = [p.expectedDailyProduction, p.peakHourDemand].filter(Boolean).join(' | Peak: ');
+          if (prodCap) summaryPairs.push(['Output', prodCap]);
+          if (p.availableSpace) summaryPairs.push(['Space', p.availableSpace]);
+          if (p.budgetLkr) summaryPairs.push(['Budget', p.budgetLkr]);
+          if (p.purchaseTimeline) summaryPairs.push(['Timeline', p.purchaseTimeline]);
+          const supportOps = [p.installationRequirements, p.trainingRequirements, p.maintenanceRequirements].filter(Boolean).join(' · ');
+          if (supportOps) summaryPairs.push(['Services', supportOps]);
+          if (p.additionalPreferences) summaryPairs.push(['Preferences', p.additionalPreferences]);
+
+          const selectedSet = new Set(p.selectedProducts.map((x) => x.sku));
+          const recOnly = p.recommendedProducts.filter((x) => !selectedSet.has(x.sku)).slice(0, 5);
+
+          // Combine products for editable checklist inside editor
+          const editableProductsMap = new Map();
+          p.selectedProducts.forEach((x) => editableProductsMap.set(x.sku, { sku: x.sku, name: x.name, category: x.category, checked: true }));
+          p.recommendedProducts.forEach((x) => {
+            if (!editableProductsMap.has(x.sku)) {
+              editableProductsMap.set(x.sku, { sku: x.sku, name: x.name, category: x.category, checked: false });
+            }
+          });
+          const editableProducts = Array.from(editableProductsMap.values());
+
+          card.innerHTML = `
+            <div class="snp-summary-hdr">
+              <h5 class="snp-summary-hdr-title">${p.supportMode ? 'Technical Support Summary' : 'Consultation & Quotation Summary'}</h5>
+              <span class="snp-summary-hdr-sub">+94 702 700 500</span>
+            </div>
+            <div class="snp-summary-body">
+              <div class="snp-summary-view">
+                ${summaryPairs.length ? `
+                  <div class="snp-summary-rows">
+                    ${summaryPairs.map(([lbl, val]) => `
+                      <div class="snp-summary-row">
+                        <span class="snp-summary-lbl">${escapeHtml(lbl)}</span>
+                        <span class="snp-summary-val">${escapeHtml(val)}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                ` : `
+                  <div class="snp-summary-rows">
+                    <div class="snp-summary-row">
+                      <span class="snp-summary-lbl">Status</span>
+                      <span class="snp-summary-val">Ready for direct specialist consultation</span>
+                    </div>
+                  </div>
+                `}
+
+                ${p.selectedProducts.length ? `
+                  <div class="snp-summary-list-block" style="margin-top:7px;">
+                    <div class="snp-summary-list-title">Selected for Enquiry (${p.selectedProducts.length})</div>
+                    <ul class="snp-summary-list">
+                      ${p.selectedProducts.map((item) => `<li>${escapeHtml(item.name)} <strong>(${escapeHtml(item.sku)})</strong></li>`).join('')}
+                    </ul>
+                  </div>
+                ` : ''}
+
+                ${recOnly.length ? `
+                  <div class="snp-summary-list-block" style="margin-top:7px;">
+                    <div class="snp-summary-list-title">AI-Recommended Models</div>
+                    <ul class="snp-summary-list">
+                      ${recOnly.map((item) => `<li>${escapeHtml(item.name)} (${escapeHtml(item.sku)})</li>`).join('')}
+                    </ul>
+                  </div>
+                ` : ''}
+
+                ${isLong ? `
+                  <div class="snp-len-warn" style="margin-top:7px;">
+                    Your summary is detailed—if WhatsApp truncates long links on your device, tap <strong>Copy Summary</strong> and paste directly into WhatsApp.
+                  </div>
+                ` : ''}
+              </div>
+
+              <div class="snp-summary-editor" aria-label="Edit consultation requirements">
+                <div class="snp-edit-grid">
+                  <div class="snp-edit-field">
+                    <label>Your Name</label>
+                    <input type="text" data-edit-key="customerName" value="${escapeHtml(p.customerName)}" placeholder="Optional" />
+                  </div>
+                  <div class="snp-edit-field">
+                    <label>Business Name</label>
+                    <input type="text" data-edit-key="businessName" value="${escapeHtml(p.businessName)}" placeholder="Optional" />
+                  </div>
+                  <div class="snp-edit-field">
+                    <label>Business Type</label>
+                    <input type="text" data-edit-key="businessType" value="${escapeHtml(p.businessType)}" placeholder="Café, Hotel, Bakery..." />
+                  </div>
+                  <div class="snp-edit-field">
+                    <label>Location</label>
+                    <input type="text" data-edit-key="location" value="${escapeHtml(p.location)}" placeholder="Colombo, Kandy..." />
+                  </div>
+                  <div class="snp-edit-field">
+                    <label>Daily Production</label>
+                    <input type="text" data-edit-key="expectedDailyProduction" value="${escapeHtml(p.expectedDailyProduction)}" placeholder="e.g. 120 cups/day" />
+                  </div>
+                  <div class="snp-edit-field">
+                    <label>Available Space</label>
+                    <input type="text" data-edit-key="availableSpace" value="${escapeHtml(p.availableSpace)}" placeholder="e.g. 2m counter" />
+                  </div>
+                  <div class="snp-edit-field">
+                    <label>Budget (LKR)</label>
+                    <input type="text" data-edit-key="budgetLkr" value="${escapeHtml(p.budgetLkr)}" placeholder="Optional" />
+                  </div>
+                  <div class="snp-edit-field">
+                    <label>Timeline</label>
+                    <input type="text" data-edit-key="purchaseTimeline" value="${escapeHtml(p.purchaseTimeline)}" placeholder="e.g. Next month" />
+                  </div>
+                  <div class="snp-edit-field is-full">
+                    <label>Equipment &amp; Installation Notes</label>
+                    <textarea data-edit-key="equipmentRequirementsText" placeholder="Equipment scope, installation, or questions...">${escapeHtml(p.equipmentRequirements.join(', '))}</textarea>
+                  </div>
+                </div>
+                ${editableProducts.length ? `
+                  <div class="snp-edit-prods">
+                    <label style="font-size:10px;font-weight:600;color:var(--snp-grey-muted);text-transform:uppercase;">Selected Models for Quotation</label>
+                    ${editableProducts.map((ep) => `
+                      <label class="snp-edit-prod-item">
+                        <input type="checkbox" data-edit-sku="${escapeHtml(ep.sku)}" ${ep.checked ? 'checked' : ''} />
+                        <span>${escapeHtml(ep.name)} (${escapeHtml(ep.sku)})</span>
+                      </label>
+                    `).join('')}
+                  </div>
+                ` : ''}
+                <div class="snp-edit-save-row">
+                  <button type="button" class="snp-btn-sec" data-summary-action="cancel-edit">Cancel</button>
+                  <button type="button" class="snp-btn-dark" data-summary-action="save-edit">Apply Updates</button>
+                </div>
+              </div>
+
+              <div class="snp-summary-actions">
+                <a class="snp-btn-wa" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" data-summary-action="whatsapp">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                  </svg>
+                  <span>Get a Personalised Quotation on WhatsApp</span>
+                </a>
+                <div class="snp-summary-subactions">
+                  <button type="button" class="snp-btn-sec" data-summary-action="toggle-edit">Edit Requirements</button>
+                  <button type="button" class="snp-btn-sec" data-summary-action="continue">Continue Chatting</button>
+                  <button type="button" class="snp-btn-sec snp-btn-copy" data-summary-action="copy" title="Copy consultation summary text">Copy Summary</button>
+                </div>
+              </div>
+            </div>
+          `;
+
+          return card;
+        }
+
+        function showSummaryCardInFeed(scrollToCard) {
+          // Remove older summary card instance so there is one clean live summary card at the bottom
+          const prev = messagesEl.querySelector('.snp-summary-card');
+          if (prev) prev.remove();
+          const cardEl = createSummaryCardElement();
+          messagesEl.appendChild(cardEl);
+          trackChatbotEvent('consultation_summary_generated', {
+            content_category: state.profile.supportMode ? 'after_sales_support' : 'b2b_consultation_summary',
+            scheduled_models_count: state.profile.selectedProducts.length,
+            results_count: state.profile.recommendedProducts.length
+          });
+          if (scrollToCard !== false) {
+            messagesEl.scrollTop = messagesEl.scrollHeight;
+          }
+        }
+
+        function restoreConversationUI() {
+          loadState();
+          updateHeaderBadge();
+          if (!state.entries.length) {
+            renderWelcomeView();
+            return;
+          }
+          messagesEl.innerHTML = '';
+          state.entries.forEach((entry) => {
+            if (entry.kind === 'text') {
+              appendTextBubble(entry.text, entry.sender, false);
+            } else if (entry.kind === 'cards' && Array.isArray(entry.cards) && entry.cards.length) {
+              messagesEl.appendChild(createProductCardsElement(entry.cards, entry.crossSellNote || ''));
+            } else if (entry.kind === 'summary') {
+              const prev = messagesEl.querySelector('.snp-summary-card');
+              if (prev) prev.remove();
+              messagesEl.appendChild(createSummaryCardElement());
+            }
+          });
+          messagesEl.scrollTop = messagesEl.scrollHeight;
+        }
+
         function showTyping() {
-          const div = document.createElement("div");
-          div.className = "snp-msg snp-msg-bot snp-typing";
-          div.innerHTML = "<span></span><span></span><span></span>";
+          const div = document.createElement('div');
+          div.className = 'snp-msg snp-msg-bot snp-typing';
+          div.innerHTML = '<span></span><span></span><span></span>';
           messagesEl.appendChild(div);
           messagesEl.scrollTop = messagesEl.scrollHeight;
           return div;
         }
 
-        if (history.length) {
-          if (quickChips) quickChips.style.display = "none";
-          history.forEach(item => {
-            const text = item?.parts?.[0]?.text;
-            if (text) appendMessage(text, item.role === "user" ? "user" : "bot", false);
-          });
-        }
-
-        async function sendMessage(userText) {
-          const trimmed = (userText || "").trim();
+        async function handleUserSubmission(rawText) {
+          const trimmed = String(rawText || '').trim();
           if (!trimmed) return;
 
-          if (quickChips) quickChips.style.display = "none";
-          appendMessage(trimmed, "user");
-          chatInput.value = "";
+          const quickChips = document.getElementById('snpQuickChips');
+          if (quickChips) quickChips.remove();
+
+          if (!state.consultationStarted) {
+            state.consultationStarted = true;
+            trackChatbotEvent('consultation_started', {
+              content_category: 'b2b_sales_consultation'
+            });
+          }
+
+          appendTextBubble(trimmed, 'user', true);
+          state.entries.push({ kind: 'text', sender: 'user', text: trimmed });
+          chatInput.value = '';
           sendBtn.disabled = true;
 
-          history.push({ role: "user", parts: [{ text: trimmed }] });
-          if (history.length > 6) history = history.slice(-6);
+          // 1. Update structured customer profile from message
+          const intent = classifyTurnIntent(trimmed, catalogueIndex, state.profile);
+          if (intent.type !== 'general_off_topic') {
+            if (intent.type !== 'after_sales_support' && /\b(buy|quote|new\s+cafe|new\s+hotel|recommend|machine)\b/i.test(trimmed)) {
+              state.profile.supportMode = false;
+            }
+            updateProfileFromUserMessage(state.profile, trimmed, catalogueIndex);
+          }
+
+          // 2. Match verified catalogue recommendations & consultative cross-sell
+          const recResult = pickProductsForTurn(intent, state.profile, trimmed, catalogueIndex);
+          const serializedCards = recResult.cards.map((c) => ({
+            sku: c.product.primarySku,
+            role: c.role,
+            reason: c.reason
+          }));
+
+          // Record verified recommended products in profile & fire analytics
+          recResult.cards.forEach((c) => {
+            const p = c.product;
+            if (!state.profile.recommendedProducts.some((r) => r.sku === p.primarySku)) {
+              state.profile.recommendedProducts.push({
+                sku: p.primarySku,
+                name: p.name,
+                category: p.category
+              });
+            }
+            trackChatbotEvent('product_recommended', {
+              content_category: 'ai_catalogue_recommendation',
+              equipment_category: p.category,
+              equipment_name: p.primarySku,
+              brand_name: p.brand,
+              results_count: recResult.cards.length
+            });
+          });
+
+          // 3. Determine single next relevant unanswered question
+          const nextQuestion = computeNextSingleQuestion(state.profile, intent);
+
+          // 4. Call AI Worker with verified catalogue & profile context
+          const augmentedHistory = buildAugmentedWorkerHistory(
+            state.history,
+            trimmed,
+            intent,
+            recResult,
+            nextQuestion,
+            state.profile
+          );
 
           const typingEl = showTyping();
+          let replyText = '';
 
           try {
+            const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            const timeoutId = controller ? setTimeout(() => controller.abort(), 14000) : null;
             const res = await fetch(API_URL, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ history })
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ history: augmentedHistory }),
+              signal: controller ? controller.signal : undefined
             });
+            if (timeoutId) clearTimeout(timeoutId);
             const data = await res.json();
-            typingEl.remove();
-
-            const reply = data?.reply || "Please reach out via our Contact page for direct assistance.";
-            appendMessage(reply, "bot");
-
-            history.push({ role: "model", parts: [{ text: reply }] });
-            try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(history)); } catch (e) { }
+            replyText = sanitizeBotReplyText(data && data.reply, trimmed, intent);
           } catch (err) {
-            typingEl.remove();
-            appendMessage("Connection hiccup—please try again or visit our Contact page.", "bot");
-          } finally {
-            sendBtn.disabled = false;
-            chatInput.focus();
+            replyText = '';
           }
+
+          typingEl.remove();
+
+          if (!replyText) {
+            replyText = sanitizeBotReplyText(
+              buildDeterministicFallbackReply(intent, recResult, nextQuestion, state.profile),
+              trimmed,
+              intent
+            );
+          }
+
+          appendTextBubble(replyText, 'bot', true);
+          state.entries.push({ kind: 'text', sender: 'bot', text: replyText });
+
+          state.history.push({ role: 'user', text: trimmed });
+          state.history.push({ role: 'model', text: replyText });
+          if (state.history.length > 12) state.history = state.history.slice(-12);
+
+          if (serializedCards.length > 0) {
+            const cardsEl = createProductCardsElement(serializedCards, recResult.crossSellNote);
+            messagesEl.appendChild(cardsEl);
+            state.entries.push({
+              kind: 'cards',
+              cards: serializedCards,
+              crossSellNote: recResult.crossSellNote || ''
+            });
+          }
+
+          syncAllAddButtons();
+
+          if (shouldAutoShowHandover(trimmed, intent, serializedCards.length, state.profile)) {
+            showSummaryCardInFeed(true);
+            state.entries = state.entries.filter((e) => e.kind !== 'summary');
+            state.entries.push({ kind: 'summary' });
+          } else {
+            refreshOpenSummaryCard();
+          }
+
+          if (state.entries.length > 36) state.entries = state.entries.slice(-36);
+          saveState();
+          messagesEl.scrollTop = messagesEl.scrollHeight;
+          sendBtn.disabled = false;
+          if (window.innerWidth > 640) chatInput.focus();
         }
 
+        /* ------------------------------------------------------------
+           DELEGATED INTERACTIONS (CARDS, SUMMARY EDITOR, WHATSAPP)
+        ------------------------------------------------------------ */
+        messagesEl.addEventListener('click', (e) => {
+          // Quick chip click
+          const chip = e.target.closest('.snp-chip');
+          if (chip) {
+            handleUserSubmission(chip.getAttribute('data-prompt'));
+            return;
+          }
+
+          // View Product click
+          const viewLink = e.target.closest('.snp-btn-view[data-view-sku]');
+          if (viewLink) {
+            const sku = viewLink.getAttribute('data-view-sku');
+            const prod = catalogueIndex.bySku.get(String(sku || '').toUpperCase());
+            trackChatbotEvent('product_viewed', {
+              content_category: 'ai_product_card',
+              equipment_category: prod ? prod.category : 'commercial_equipment',
+              equipment_name: sku,
+              brand_name: prod ? prod.brand : ''
+            });
+            return;
+          }
+
+          // Add to Enquiry toggle
+          const addBtn = e.target.closest('.snp-btn-add[data-sku]');
+          if (addBtn) {
+            const sku = addBtn.getAttribute('data-sku');
+            const prod = catalogueIndex.bySku.get(String(sku || '').toUpperCase());
+            if (!prod) return;
+            const existingIdx = state.profile.selectedProducts.findIndex((p) => p.sku === prod.primarySku);
+            if (existingIdx > -1) {
+              state.profile.selectedProducts.splice(existingIdx, 1);
+            } else {
+              state.profile.selectedProducts.push({
+                sku: prod.primarySku,
+                name: prod.name,
+                category: prod.category
+              });
+              trackChatbotEvent('product_added_to_enquiry', {
+                content_category: 'ai_enquiry_shortlist',
+                equipment_category: prod.category,
+                equipment_name: prod.primarySku,
+                brand_name: prod.brand,
+                scheduled_models_count: state.profile.selectedProducts.length
+              });
+            }
+            syncAllAddButtons();
+            if (messagesEl.querySelector('.snp-summary-card')) {
+              refreshOpenSummaryCard();
+            } else if (state.profile.selectedProducts.length > 0) {
+              showSummaryCardInFeed(true);
+              state.entries = state.entries.filter((en) => en.kind !== 'summary');
+              state.entries.push({ kind: 'summary' });
+            }
+            saveState();
+            return;
+          }
+
+          // Summary Card Actions
+          const summaryBtn = e.target.closest('[data-summary-action]');
+          if (summaryBtn) {
+            const action = summaryBtn.getAttribute('data-summary-action');
+            const cardEl = summaryBtn.closest('.snp-summary-card');
+            if (!cardEl) return;
+
+            if (action === 'whatsapp') {
+              trackChatbotEvent('whatsapp_handover_clicked', {
+                content_category: state.profile.supportMode ? 'after_sales_handover' : 'b2b_quotation_handover',
+                contact_method: 'whatsapp',
+                link_type: 'wa_consultation_handover',
+                scheduled_models_count: state.profile.selectedProducts.length
+              });
+              return; // Allow native anchor target="_blank" to open wa.me
+            }
+
+            if (action === 'toggle-edit') {
+              const editor = cardEl.querySelector('.snp-summary-editor');
+              if (editor) {
+                editor.classList.toggle('is-editing');
+                cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+              }
+              return;
+            }
+
+            if (action === 'cancel-edit') {
+              const editor = cardEl.querySelector('.snp-summary-editor');
+              if (editor) editor.classList.remove('is-editing');
+              return;
+            }
+
+            if (action === 'save-edit') {
+              const scalarKeys = [
+                'customerName', 'businessName', 'businessType', 'location',
+                'expectedDailyProduction', 'availableSpace', 'budgetLkr', 'purchaseTimeline'
+              ];
+              scalarKeys.forEach((k) => {
+                const inp = cardEl.querySelector(`[data-edit-key="${k}"]`);
+                if (inp) state.profile[k] = String(inp.value || '').trim().slice(0, 140);
+              });
+              const eqArea = cardEl.querySelector('[data-edit-key="equipmentRequirementsText"]');
+              if (eqArea) {
+                state.profile.equipmentRequirements = String(eqArea.value || '')
+                  .split(',')
+                  .map((s) => s.trim())
+                  .filter(Boolean)
+                  .slice(0, 10);
+              }
+              const prodChecks = cardEl.querySelectorAll('input[type="checkbox"][data-edit-sku]');
+              if (prodChecks.length > 0) {
+                const updatedSel = [];
+                prodChecks.forEach((chk) => {
+                  if (chk.checked) {
+                    const sku = chk.getAttribute('data-edit-sku');
+                    const prod = catalogueIndex.bySku.get(String(sku || '').toUpperCase());
+                    if (prod) {
+                      updatedSel.push({ sku: prod.primarySku, name: prod.name, category: prod.category });
+                    }
+                  }
+                });
+                state.profile.selectedProducts = updatedSel;
+              }
+              syncAllAddButtons();
+              saveState();
+              const fresh = createSummaryCardElement();
+              cardEl.replaceWith(fresh);
+              return;
+            }
+
+            if (action === 'continue') {
+              const editor = cardEl.querySelector('.snp-summary-editor');
+              if (editor) editor.classList.remove('is-editing');
+              chatInput.focus();
+              return;
+            }
+
+            if (action === 'copy') {
+              const textToCopy = buildWhatsAppMessage(state.profile);
+              const indicateCopied = () => {
+                const orig = summaryBtn.textContent;
+                summaryBtn.textContent = '✓ Copied';
+                setTimeout(() => { summaryBtn.textContent = orig; }, 1800);
+              };
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(textToCopy).then(indicateCopied).catch(() => {
+                  const ta = document.createElement('textarea');
+                  ta.value = textToCopy;
+                  ta.style.position = 'fixed';
+                  ta.style.opacity = '0';
+                  document.body.appendChild(ta);
+                  ta.select();
+                  try { document.execCommand('copy'); indicateCopied(); } catch (err) { }
+                  ta.remove();
+                });
+              }
+              return;
+            }
+          }
+        });
+
+        /* ------------------------------------------------------------
+           HEADER, VIEWPORT & LIFECYCLE CONTROLS
+        ------------------------------------------------------------ */
         function syncMobileChatState(isOpen) {
           if (window.innerWidth <= 640) {
-            document.body.classList.toggle("snp-chat-open-mobile", isOpen);
+            document.body.classList.toggle('snp-chat-open-mobile', isOpen);
           } else {
-            document.body.classList.remove("snp-chat-open-mobile");
+            document.body.classList.remove('snp-chat-open-mobile');
           }
         }
 
         function updateVisualViewportHeight() {
           if (window.innerWidth <= 640 && window.visualViewport) {
-            chatWindow.style.height = window.visualViewport.height + "px";
-            chatWindow.style.top = window.visualViewport.offsetTop + "px";
+            chatWindow.style.height = window.visualViewport.height + 'px';
+            chatWindow.style.top = window.visualViewport.offsetTop + 'px';
           } else {
-            chatWindow.style.height = "";
-            chatWindow.style.top = "";
+            chatWindow.style.height = '';
+            chatWindow.style.top = '';
           }
         }
 
         if (window.visualViewport) {
-          window.visualViewport.addEventListener("resize", updateVisualViewportHeight);
-          window.visualViewport.addEventListener("scroll", updateVisualViewportHeight);
+          window.visualViewport.addEventListener('resize', updateVisualViewportHeight);
+          window.visualViewport.addEventListener('scroll', updateVisualViewportHeight);
         }
-        window.addEventListener("resize", () => {
-          syncMobileChatState(chatWindow.classList.contains("is-open"));
+        window.addEventListener('resize', () => {
+          syncMobileChatState(chatWindow.classList.contains('is-open'));
           updateVisualViewportHeight();
         });
 
-        toggleBtn.addEventListener("click", () => {
-          const isOpen = chatWindow.classList.toggle("is-open");
+        toggleBtn.addEventListener('click', () => {
+          const isOpen = chatWindow.classList.toggle('is-open');
           syncMobileChatState(isOpen);
           updateVisualViewportHeight();
-          if (isOpen && window.innerWidth > 640) chatInput.focus();
+          if (isOpen) {
+            trackChatbotEvent('chatbot_opened', {
+              content_category: 'b2b_sales_assistant'
+            });
+            if (window.innerWidth > 640) chatInput.focus();
+          }
         });
 
-        closeBtn.addEventListener("click", () => {
-          chatWindow.classList.remove("is-open");
+        closeBtn.addEventListener('click', () => {
+          chatWindow.classList.remove('is-open');
           syncMobileChatState(false);
         });
 
-        chatForm.addEventListener("submit", (e) => {
-          e.preventDefault();
-          sendMessage(chatInput.value);
+        openSummaryBtn.addEventListener('click', () => {
+          const quickChips = document.getElementById('snpQuickChips');
+          if (quickChips) quickChips.remove();
+          showSummaryCardInFeed(true);
+          state.entries = state.entries.filter((e) => e.kind !== 'summary');
+          state.entries.push({ kind: 'summary' });
+          saveState();
         });
 
-        if (quickChips) {
-          quickChips.addEventListener("click", (e) => {
-            const chip = e.target.closest(".snp-chip");
-            if (chip) sendMessage(chip.getAttribute("data-prompt"));
-          });
-        }
+        resetBtn.addEventListener('click', () => {
+          state = {
+            history: [],
+            entries: [],
+            profile: createEmptyProfile(),
+            consultationStarted: false
+          };
+          try {
+            sessionStorage.removeItem(STATE_STORAGE_KEY);
+            sessionStorage.removeItem(LEGACY_STORAGE_KEY);
+          } catch (e) { }
+          updateHeaderBadge();
+          renderWelcomeView();
+        });
+
+        chatForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          handleUserSubmission(chatInput.value);
+        });
+
+        restoreConversationUI();
       }
 
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", mountChatbot);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', mountChatbot);
       } else {
         mountChatbot();
       }
